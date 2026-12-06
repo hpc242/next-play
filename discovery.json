@@ -2,158 +2,114 @@
   "updatedAt": "2026-12-06",
   "hero": {
     "pill": {
-      "en": "✦ FEATURED UPCOMING",
-      "es": "✦ DESTACADO PRÓXIMAMENTE",
-      "fr": "✦ À VENIR À LA UNE",
-      "ja": "✦ 近日登場の注目作",
-      "zh": "✦ 即将上线精选",
-      "vi": "✦ NỔI BẬT SẮP RA MẮT",
-      "ru": "✦ СКОРО В ЭФИРЕ"
+      "en": "✦ COMING TO MOBILE",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
     },
-    "title": "Project: Starfall",
+    "title": "Blasphemous 2",
     "desc": {
-      "en": "Upcoming open-world Action RPG on mobile.",
-      "es": "Próximo Action RPG de mundo abierto para móviles.",
-      "fr": "Prochain Action RPG en monde ouvert sur mobile.",
-      "ja": "モバイル向けに近日配信予定のオープンワールドAction RPG。",
-      "zh": "即将登陆移动端的开放世界 Action RPG。",
-      "vi": "Action RPG thế giới mở sắp ra mắt trên di động.",
-      "ru": "Предстоящий Action RPG в открытом мире на мобильных устройствах."
+      "en": "The Penitent One returns in a dark gothic Metroidvania arriving on iOS and Android in March 2027.",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
     },
-    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2379780/header.jpg",
-    "fallbackImage": "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=1400&q=85",
+    "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2114740/header.jpg",
+    "fallbackImage": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1400&q=85",
     "primaryLabel": {
-      "en": "Compare prices ↗",
-      "es": "Comparar precios ↗",
-      "fr": "Comparer les prix ↗",
-      "ja": "価格を比較 ↗",
-      "zh": "立即比价 ↗",
-      "vi": "So giá ngay ↗",
-      "ru": "Сравнить цены ↗"
+      "en": "Check prices ↗",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
     },
-    "query": "Balatro",
+    "query": "Blasphemous 2",
     "storeUrl": ""
   },
   "games": [
     {
-      "title": "Balatro",
+      "title": "Blasphemous 2",
       "genre": {
-        "en": "Roguelike · Deckbuilder",
-        "es": "Roguelike · Deckbuilder",
-        "fr": "Roguelike · Deckbuilder",
-        "ja": "Roguelike · Deckbuilder",
-        "zh": "Roguelike · Deckbuilder",
-        "vi": "Roguelike · Deckbuilder",
-        "ru": "Roguelike · Deckbuilder"
-      },
-      "tag": {
-        "en": "OUT NOW",
-        "es": "YA DISPONIBLE",
-        "fr": "DISPONIBLE",
-        "ja": "配信中",
-        "zh": "已上线",
-        "vi": "ĐÃ RA MẮT",
-        "ru": "УЖЕ ВЫШЛА"
-      },
-      "date": {
-        "en": "2026",
-        "es": "2026",
-        "fr": "2026",
-        "ja": "2026年",
-        "zh": "2026年",
-        "vi": "2026",
-        "ru": "2026"
-      },
-      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2379780/header.jpg",
-      "fallbackCover": "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=700&q=80",
-      "rating": {
-        "en": "Steam: 97% Overwhelmingly Positive",
-        "es": "Steam: 97% Extremadamente positivas",
-        "fr": "Steam : 97 % d'évaluations extrêmement positives",
-        "ja": "Steam：97% 圧倒的に好評",
-        "zh": "Steam：97% 好评如潮",
-        "vi": "Steam: 97% Cực kỳ tích cực",
-        "ru": "Steam: 97% Крайне положительные"
-      },
-      "steamAppId": "2379780",
-      "query": "Balatro",
-      "storeUrl": "https://apps.apple.com/us/app/balatro/id6502453075"
-    },
-    {
-      "title": "Dead Cells",
-      "genre": {
-        "en": "Action · Roguelvania",
-        "es": "Action · Roguelvania",
-        "fr": "Action · Roguelvania",
-        "ja": "Action · Roguelvania",
-        "zh": "Action · Roguelvania",
-        "vi": "Action · Roguelvania",
-        "ru": "Action · Roguelvania"
-      },
-      "tag": {
-        "en": "OUT NOW",
-        "es": "YA DISPONIBLE",
-        "fr": "DISPONIBLE",
-        "ja": "配信中",
-        "zh": "已上线",
-        "vi": "ĐÃ RA MẮT",
-        "ru": "УЖЕ ВЫШЛА"
-      },
-      "date": {
-        "en": "2026",
-        "es": "2026",
-        "fr": "2026",
-        "ja": "2026年",
-        "zh": "2026年",
-        "vi": "2026",
-        "ru": "2026"
-      },
-      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/588650/header.jpg",
-      "fallbackCover": "https://images.unsplash.com/photo-1535223289827-42f1e9919769?w=700&q=80",
-      "rating": {
-        "en": "Steam: 97% Overwhelmingly Positive",
-        "es": "Steam: 97% Extremadamente positivas",
-        "fr": "Steam : 97 % d'évaluations extrêmement positives",
-        "ja": "Steam：97% 圧倒的に好評",
-        "zh": "Steam：97% 好评如潮",
-        "vi": "Steam: 97% Cực kỳ tích cực",
-        "ru": "Steam: 97% Крайне положительные"
-      },
-      "steamAppId": "588650",
-      "query": "Dead Cells",
-      "storeUrl": ""
-    },
-    {
-      "title": "Project: Starfall",
-      "genre": {
-        "en": "Action RPG · Adventure",
-        "es": "Action RPG · Adventure",
-        "fr": "Action RPG · Adventure",
-        "ja": "Action RPG · Adventure",
-        "zh": "Action RPG · Adventure",
-        "vi": "Action RPG · Adventure",
-        "ru": "Action RPG · Adventure"
+        "en": "Metroidvania · Action",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
       },
       "tag": {
         "en": "COMING SOON",
-        "es": "PRÓXIMAMENTE",
-        "fr": "BIENTÔT DISPONIBLE",
-        "ja": "近日配信予定",
-        "zh": "即将推出",
-        "vi": "SẮP RA MẮT",
-        "ru": "СКОРО"
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
       },
       "date": {
-        "en": "Dec 18, 2026",
-        "es": "18 de dic. de 2026",
-        "fr": "18 déc. 2026",
-        "ja": "2026年12月18日",
-        "zh": "2026年12月18日",
-        "vi": "18/12/2026",
-        "ru": "18 дек. 2026"
+        "en": "Mar 2027 (Mobile)",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2114740/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "Steam: 91% Very Positive",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "steamAppId": "2114740",
+      "query": "Blasphemous 2",
+      "storeUrl": ""
+    },
+    {
+      "title": "",
+      "genre": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "date": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
       },
       "cover": "",
-      "fallbackCover": "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=700&q=80",
+      "fallbackCover": "",
       "rating": {
         "en": "",
         "es": "",
@@ -164,7 +120,51 @@
         "ru": ""
       },
       "steamAppId": "",
-      "query": "Project Starfall",
+      "query": "",
+      "storeUrl": ""
+    },
+    {
+      "title": "",
+      "genre": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "date": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "cover": "",
+      "fallbackCover": "",
+      "rating": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "steamAppId": "",
+      "query": "",
       "storeUrl": ""
     }
   ]
