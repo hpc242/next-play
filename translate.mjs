@@ -14,7 +14,7 @@ const TARGET_LANGS = {
   ru: "Russian"
 };
 
-const PRESERVE_TERMS = [
+const BASE_PRESERVE_TERMS = [
   "Blasphemous 2",
   "Blasphemous",
   "Steam",
@@ -29,9 +29,10 @@ const PRESERVE_TERMS = [
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let changed = false;
 
-function restorePreservedTerms(source, translated) {
+function restorePreservedTerms(source, translated, preserveList) {
   let result = translated;
-  for (const term of PRESERVE_TERMS) {
+  for (const term of preserveList) {
+    if (!term) continue;
     if (source.includes(term) && !result.includes(term)) {
       const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
       const regex = new RegExp(escaped, "gi");
@@ -41,17 +42,19 @@ function restorePreservedTerms(source, translated) {
   return result;
 }
 
-async function translateFieldObj(obj, label) {
+async function translateFieldObj(obj, label, extraPreserve = []) {
   if (!obj || typeof obj !== "object") return;
   const source = obj.en;
   if (!source) return;
+
+  const preserveList = [...new Set([...extraPreserve, ...BASE_PRESERVE_TERMS].filter(Boolean))];
 
   for (const [code, langName] of Object.entries(TARGET_LANGS)) {
     if (!obj[code]) {
       const prompt = [
         `Translate the following short game UI/store text into natural, concise ${langName}.`,
         `STRICT RULE: Do NOT translate game titles, proper nouns, store/platform names, or genre terms.`,
-        `Always keep exact spelling and casing for: ${PRESERVE_TERMS.join(", ")}.`,
+        `Always keep exact spelling and casing for: ${preserveList.join(", ")}.`,
         `Never translate "Blasphemous" literally or "Steam" into "Hơi nước" or any non-English word.`,
         `Keep dates/numbers accurate.`,
         `Return ONLY the translated string with no quotes or extra explanation.`,
@@ -65,7 +68,7 @@ async function translateFieldObj(obj, label) {
 
       let out = res.text?.trim();
       if (out) {
-        out = restorePreservedTerms(source, out);
+        out = restorePreservedTerms(source, out, preserveList);
         obj[code] = out;
         changed = true;
         console.log(`[${label}] -> ${code}: OK`);
@@ -75,19 +78,27 @@ async function translateFieldObj(obj, label) {
   }
 }
 
+const allGameTitles = Array.isArray(doc.games)
+  ? doc.games.map((g) => (typeof g.title === "string" ? g.title.trim() : "")).filter(Boolean)
+  : [];
+
 if (doc.hero) {
-  await translateFieldObj(doc.hero.pill, "hero.pill");
-  await translateFieldObj(doc.hero.desc, "hero.desc");
-  await translateFieldObj(doc.hero.primaryLabel, "hero.primaryLabel");
+  await translateFieldObj(doc.hero.pill, "hero.pill", allGameTitles);
+  await translateFieldObj(doc.hero.desc, "hero.desc", allGameTitles);
+  await translateFieldObj(doc.hero.primaryLabel, "hero.primaryLabel", allGameTitles);
 }
 
 if (Array.isArray(doc.games)) {
   for (const g of doc.games) {
-    const name = g.title || g.query || "game";
-    await translateFieldObj(g.genre, `${name}.genre`);
-    await translateFieldObj(g.tag, `${name}.tag`);
-    await translateFieldObj(g.date, `${name}.date`);
-    await translateFieldObj(g.rating, `${name}.rating`);
+    const titleStr = typeof g.title === "string" ? g.title.trim() : "";
+    const name = titleStr || g.query || "game";
+    const gamePreserve = titleStr ? [titleStr, ...allGameTitles] : allGameTitles;
+
+    // Không dịch g.title để giữ nguyên tên game
+    await translateFieldObj(g.genre, `${name}.genre`, gamePreserve);
+    await translateFieldObj(g.tag, `${name}.tag`, gamePreserve);
+    await translateFieldObj(g.date, `${name}.date`, gamePreserve);
+    await translateFieldObj(g.rating, `${name}.rating`, gamePreserve);
   }
 }
 
