@@ -14,8 +14,32 @@ const TARGET_LANGS = {
   ru: "Russian"
 };
 
+const PRESERVE_TERMS = [
+  "Blasphemous 2",
+  "Blasphemous",
+  "Steam",
+  "iOS",
+  "Android",
+  "Metroidvania",
+  "Roguelike",
+  "Deckbuilder",
+  "Action RPG"
+];
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let changed = false;
+
+function restorePreservedTerms(source, translated) {
+  let result = translated;
+  for (const term of PRESERVE_TERMS) {
+    if (source.includes(term) && !result.includes(term)) {
+      const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp(escaped, "gi");
+      result = result.replace(regex, term);
+    }
+  }
+  return result;
+}
 
 async function translateFieldObj(obj, label) {
   if (!obj || typeof obj !== "object") return;
@@ -26,7 +50,10 @@ async function translateFieldObj(obj, label) {
     if (!obj[code]) {
       const prompt = [
         `Translate the following short game UI/store text into natural, concise ${langName}.`,
-        `Keep game titles, proper nouns, dates/numbers, and gaming terms unchanged or natural in gaming context (e.g., Roguelike, Deckbuilder, Action RPG, Steam).`,
+        `STRICT RULE: Do NOT translate game titles, proper nouns, store/platform names, or genre terms.`,
+        `Always keep exact spelling and casing for: ${PRESERVE_TERMS.join(", ")}.`,
+        `Never translate "Blasphemous" literally or "Steam" into "Hơi nước" or any non-English word.`,
+        `Keep dates/numbers accurate.`,
         `Return ONLY the translated string with no quotes or extra explanation.`,
         `Source: ${source}`
       ].join("\n");
@@ -36,8 +63,9 @@ async function translateFieldObj(obj, label) {
         contents: prompt
       });
 
-      const out = res.text?.trim();
+      let out = res.text?.trim();
       if (out) {
+        out = restorePreservedTerms(source, out);
         obj[code] = out;
         changed = true;
         console.log(`[${label}] -> ${code}: OK`);
