@@ -77,7 +77,8 @@
       },
       "steamAppId": "2114740",
       "query": "Blasphemous 2",
-      "storeUrl": ""
+      "storeUrl": "",
+      "isHero": true
     },
     {
       "title": "Dispatch",
@@ -124,67 +125,13 @@
       "androidPackage": "com.adhoc.dispatch",
       "query": "Dispatch",
       "storeUrl": "https://play.google.com/store/apps/details?id=com.adhoc.dispatch",
-      "iosStoreUrl": "https://apps.apple.com/us/app/dispatch/id6803199638"
+      "iosStoreUrl": "https://apps.apple.com/us/app/dispatch/id6803199638",
+      "isHero": false
     },
     {
-  "title": "Darkest Dungeon II",
-  "genre": {
-    "en": "Roguelike · Turn-Based RPG",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "tag": {
-    "en": "COMING SOON",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "date": {
-    "en": "2027 (Mobile)",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1940340/header.jpg",
-  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-  "rating": {
-    "en": "Steam: 75% Mostly Positive",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "steamAppId": "1940340",
-  "query": "Darkest Dungeon II",
-  "storeUrl": "",
-  "googlePlayUrl": "",
-  "appStoreUrl": "",
-  "linkStatus": {
-    "en": "No store link yet",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "Chưa có link",
-    "ru": ""
-  }
-},
-    {
-      "title": "",
+      "title": "Darkest Dungeon II",
       "genre": {
-        "en": "",
+        "en": "Roguelike · Turn-Based RPG",
         "es": "",
         "fr": "",
         "ja": "",
@@ -193,7 +140,7 @@
         "ru": ""
       },
       "tag": {
-        "en": "",
+        "en": "COMING SOON",
         "es": "",
         "fr": "",
         "ja": "",
@@ -202,7 +149,7 @@
         "ru": ""
       },
       "date": {
-        "en": "",
+        "en": "2027 (Mobile)",
         "es": "",
         "fr": "",
         "ja": "",
@@ -210,10 +157,10 @@
         "vi": "",
         "ru": ""
       },
-      "cover": "",
-      "fallbackCover": "",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1940340/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
       "rating": {
-        "en": "",
+        "en": "Steam: 75% Mostly Positive",
         "es": "",
         "fr": "",
         "ja": "",
@@ -221,14 +168,72 @@
         "vi": "",
         "ru": ""
       },
-      "steamAppId": "",
-      "query": "",
+      "steamAppId": "1940340",
+      "query": "Darkest Dungeon II",
+      "storeUrl": "",
+      "googlePlayUrl": "",
+      "appStoreUrl": "",
+      "linkStatus": {
+        "en": "No store link yet",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "Chưa có link",
+        "ru": ""
+      },
+      "isHero": false
+    },
+    {
+      "title": "Caves of Qud",
+      "isHero": false,
+      "genre": {
+        "en": "Traditional Roguelike · Sci-Fi RPG",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "tag": {
+        "en": "WATCHLIST",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "date": {
+        "en": "TBA (Mobile)",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/333640/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "Steam: 95% Overwhelmingly Positive",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "steamAppId": "333640",
+      "query": "Caves of Qud",
       "storeUrl": ""
     },
     {
-      "title": "",
+      "title": "Dead Cells",
+      "isHero": false,
       "genre": {
-        "en": "",
+        "en": "Action Roguelike · Metroidvania",
         "es": "",
         "fr": "",
         "ja": "",
@@ -237,7 +242,7 @@
         "ru": ""
       },
       "tag": {
-        "en": "",
+        "en": "OUT ON MOBILE",
         "es": "",
         "fr": "",
         "ja": "",
@@ -246,7 +251,7 @@
         "ru": ""
       },
       "date": {
-        "en": "",
+        "en": "Released (Mobile)",
         "es": "",
         "fr": "",
         "ja": "",
@@ -254,10 +259,10 @@
         "vi": "",
         "ru": ""
       },
-      "cover": "",
-      "fallbackCover": "",
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/588650/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
       "rating": {
-        "en": "",
+        "en": "Steam: 97% Overwhelmingly Positive",
         "es": "",
         "fr": "",
         "ja": "",
@@ -265,8 +270,8 @@
         "vi": "",
         "ru": ""
       },
-      "steamAppId": "",
-      "query": "",
+      "steamAppId": "588650",
+      "query": "Dead Cells",
       "storeUrl": ""
     }
   ]
