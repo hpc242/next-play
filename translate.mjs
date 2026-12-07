@@ -1,11 +1,10 @@
-import fs from "fs";
-import { GoogleGenAI } from "@google/genai";
+import fs from "node:fs";
 
-const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-const filePath = "./discovery.json";
-const doc = JSON.parse(fs.readFileSync(filePath, "utf8"));
-
-const TARGET_LANGS = {
+const FILE = "discovery.json";
+const API_KEY = process.env.GEMINI_API_KEY;
+const TARGET_LANGS = ["en", "es", "fr", "ja", "zh", "vi", "ru"];
+const LANG_NAMES = {
+  en: "English",
   es: "Spanish",
   fr: "French",
   ja: "Japanese",
@@ -14,98 +13,142 @@ const TARGET_LANGS = {
   ru: "Russian"
 };
 
-const BASE_PRESERVE_TERMS = [
-  "Blasphemous 2",
-  "Blasphemous",
-  "Steam",
-  "iOS",
-  "Android",
-  "Metroidvania",
-  "Roguelike",
-  "Deckbuilder",
-  "Action RPG"
-];
+if (!API_KEY) {
+  console.error("Missing GEMINI_API_KEY");
+  process.exit(1);
+}
 
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const raw = fs.readFileSync(FILE, "utf8");
+const doc = JSON.parse(raw);
+
 let changed = false;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function restorePreservedTerms(source, translated, preserveList) {
-  let result = translated;
-  for (const term of preserveList) {
-    if (!term) continue;
-    if (source.includes(term) && !result.includes(term)) {
-      const escaped = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      const regex = new RegExp(escaped, "gi");
-      result = result.replace(regex, term);
-    }
-  }
-  return result;
+function isFilled(v) {
+  return typeof v === "string" && v.trim() !== "";
 }
 
-async function translateFieldObj(obj, label, extraPreserve = []) {
-  if (!obj || typeof obj !== "object") return;
-  const source = obj.en;
-  if (!source) return;
+function detectSourceLang(obj) {
+  if (isFilled(obj.en)) return "en";
+  if (isFilled(obj.vi)) return "vi";
+  for (const k of Object.keys(obj)) {
+    if (isFilled(obj[k])) return k;
+  }
+  return null;
+}
 
-  const preserveList = [...new Set([...extraPreserve, ...BASE_PRESERVE_TERMS].filter(Boolean))];
-
-  for (const [code, langName] of Object.entries(TARGET_LANGS)) {
-    if (!obj[code]) {
-      const prompt = [
-        `Translate the following short game UI/store text into natural, concise ${langName}.`,
-        `STRICT RULE: Do NOT translate game titles, proper nouns, store/platform names, or genre terms.`,
-        `Always keep exact spelling and casing for: ${preserveList.join(", ")}.`,
-        `Never translate "Blasphemous" literally or "Steam" into "Hơi nước" or any non-English word.`,
-        `Keep dates/numbers accurate.`,
-        `Return ONLY the translated string with no quotes or extra explanation.`,
-        `Source: ${source}`
-      ].join("\n");
-
-      const res = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
-        contents: prompt
-      });
-
-      let out = res.text?.trim();
-      if (out) {
-        out = restorePreservedTerms(source, out, preserveList);
-        obj[code] = out;
-        changed = true;
-        console.log(`[${label}] -> ${code}: OK`);
+function collectPreserveTerms(d) {
+  const terms = new Set(["NextPlay", "Metroidvania", "Android", "iOS", "App Store", "Google Play", "Steam", "IAP"]);
+  if (Array.isArray(d.games)) {
+    for (const g of d.games) {
+      if (g && typeof g.title === "string" && g.title.trim()) {
+        terms.add(g.title.trim());
       }
-      await sleep(4000);
+      if (g && typeof g.query === "string" && g.query.trim()) {
+        terms.add(g.query.trim());
+      }
     }
   }
+  return [...terms];
 }
 
-const allGameTitles = Array.isArray(doc.games)
-  ? doc.games.map((g) => (typeof g.title === "string" ? g.title.trim() : "")).filter(Boolean)
-  : [];
+async function translateBatch(sourceText, sourceLang, missingLangs, preserveTerms) {
+  const targetDesc = missingLangs.map((c) => `"${c}": ${LANG_NAMES[c]}`).join(", ");
+  const preserveNote = preserveTerms.length
+    ? `Keep these proper nouns, brand names, and game titles untranslated exactly as written: ${preserveTerms.join(", ")}.`
+    : "";
 
-if (doc.hero) {
-  await translateFieldObj(doc.hero.pill, "hero.pill", allGameTitles);
-  await translateFieldObj(doc.hero.desc, "hero.desc", allGameTitles);
-  await translateFieldObj(doc.hero.primaryLabel, "hero.primaryLabel", allGameTitles);
+  const prompt = [
+    `Translate the following short mobile-game storefront text from ${LANG_NAMES[sourceLang] || sourceLang} into: ${targetDesc}.`,
+    `Rules:`,
+    `- Return ONLY a valid JSON object with keys ${missingLangs.map((c) => `"${c}"`).join(", ")}.`,
+    `- Keep UI badges/tags concise and natural for mobile gamers (e.g. UPCOMING -> PRÓXIMO / À VENIR / 近日公開 / 即将推出 / SẮP RA MẮT / СКОРО).`,
+    `- Preserve punctuation, symbols (like ✦, ·, ↗), line breaks (\\n), and dates/numbers accurately.`,
+    preserveNote,
+    ``,
+    `Text: ${JSON.stringify(sourceText)}`
+  ].filter(Boolean).join("\n");
+
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(API_KEY)}`;
+
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: {
+        temperature: 0.2,
+        responseMimeType: "application/json"
+      }
+    })
+  });
+
+  if (!res.ok) {
+    const errText = await res.text();
+    throw new Error(`Gemini API ${res.status}: ${errText}`);
+  }
+
+  const data = await res.json();
+  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+  return JSON.parse(text);
 }
 
-if (Array.isArray(doc.games)) {
-  for (const g of doc.games) {
-    const titleStr = typeof g.title === "string" ? g.title.trim() : "";
-    const name = titleStr || g.query || "game";
-    const gamePreserve = titleStr ? [titleStr, ...allGameTitles] : allGameTitles;
+async function translateFieldObj(obj, label, preserveTerms) {
+  if (!obj || typeof obj !== "object" || Array.isArray(obj)) return;
 
-    // Không dịch g.title để giữ nguyên tên game
-    await translateFieldObj(g.genre, `${name}.genre`, gamePreserve);
-    await translateFieldObj(g.tag, `${name}.tag`, gamePreserve);
-    await translateFieldObj(g.date, `${name}.date`, gamePreserve);
-    await translateFieldObj(g.rating, `${name}.rating`, gamePreserve);
+  const srcLang = detectSourceLang(obj);
+  if (!srcLang) return;
+
+  const missing = TARGET_LANGS.filter((code) => !isFilled(obj[code]));
+  if (missing.length === 0) return;
+
+  console.log(`Translating [${label}] from "${srcLang}" -> [${missing.join(", ")}]`);
+  const translated = await translateBatch(obj[srcLang], srcLang, missing, preserveTerms);
+
+  for (const code of missing) {
+    if (isFilled(translated[code])) {
+      obj[code] = translated[code].trim();
+      changed = true;
+    }
+  }
+
+  await sleep(1000);
+}
+
+async function main() {
+  const allGameTitles = collectPreserveTerms(doc);
+
+  if (doc.hero) {
+    await translateFieldObj(doc.hero.pill, "hero.pill", allGameTitles);
+    await translateFieldObj(doc.hero.title, "hero.title", allGameTitles);
+    await translateFieldObj(doc.hero.desc, "hero.desc", allGameTitles);
+    await translateFieldObj(doc.hero.primaryLabel, "hero.primaryLabel", allGameTitles);
+  }
+
+  if (Array.isArray(doc.games)) {
+    for (const g of doc.games) {
+      if (!g || typeof g !== "object") continue;
+      const titleStr = typeof g.title === "string" ? g.title.trim() : "";
+      const name = titleStr || g.query || "game";
+      const gamePreserve = titleStr ? [titleStr, ...allGameTitles] : allGameTitles;
+
+      await translateFieldObj(g.genre, `${name}.genre`, gamePreserve);
+      await translateFieldObj(g.tag, `${name}.tag`, gamePreserve);
+      await translateFieldObj(g.releaseDate || g.date, `${name}.date`, gamePreserve);
+      await translateFieldObj(g.desc, `${name}.desc`, gamePreserve);
+      await translateFieldObj(g.rating, `${name}.rating`, gamePreserve);
+    }
+  }
+
+  if (changed) {
+    fs.writeFileSync(FILE, JSON.stringify(doc, null, 2) + "\n", "utf8");
+    console.log("Updated discovery.json");
+  } else {
+    console.log("No missing translations found.");
   }
 }
 
-if (changed) {
-  doc.updatedAt = new Date().toISOString().slice(0, 10);
-  fs.writeFileSync(filePath, JSON.stringify(doc, null, 2) + "\n", "utf8");
-  console.log("Đã cập nhật bản dịch cho discovery.json.");
-} else {
-  console.log("Không có trường nào cần dịch thêm.");
-}
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
