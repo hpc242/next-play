@@ -78,7 +78,7 @@
       "steamAppId": "2114740",
       "query": "Blasphemous 2",
       "storeUrl": "",
-      "isHero": true
+      "isHero": false
     },
     {
       "title": "Dispatch",
@@ -182,7 +182,7 @@
         "vi": "Chưa có link",
         "ru": ""
       },
-      "isHero": false
+      "isHero": true
     },
     {
       "title": "Caves of Qud",
