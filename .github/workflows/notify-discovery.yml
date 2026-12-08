@@ -26,7 +26,7 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: |
           npm install --no-save firebase-admin
-          node - <<'EOF'
+          node --input-type=module - <<'EOF'
           import { execSync } from "node:child_process";
           import admin from "firebase-admin";
 
@@ -85,6 +85,18 @@ jobs:
                 ? game.genre
                 : (game.genre?.en || "");
 
+            const tagText =
+              typeof game.tag === "string"
+                ? game.tag
+                : (game.tag?.en || "NEW");
+
+            const dateText =
+              typeof game.date === "string"
+                ? game.date
+                : (game.date?.en || "");
+
+            const detailLine = [rawGenre, dateText].filter(Boolean).join(" · ");
+
             const parts = rawGenre.split(/[·,|/]+/).map((s) => s.trim()).filter(Boolean);
             const topics = [...new Set(parts.map(toTopic).filter((t) => t.length > 6))];
 
@@ -94,8 +106,10 @@ jobs:
               const msgId = await admin.messaging().send({
                 topic,
                 notification: {
-                  title: `Game mới: ${title}`,
-                  body: `${title} (${rawGenre || "Cập nhật mới"}) vừa được thêm vào PriceScope.`,
+                  title: `${title} — ${tagText}`,
+                  body: detailLine
+                    ? `${detailLine}. Tap to check store links & details.`
+                    : `Tap to check store links & details.`,
                 },
                 android: {
                   priority: "high",
