@@ -95,7 +95,7 @@ jobs:
                 topic,
                 notification: {
                   title: `Game mới: ${title}`,
-                  body: `${title} (${rawGenre || "Cập nhật mới"}) vừa được thêm vào NextPlay.`,
+                  body: `${title} (${rawGenre || "Cập nhật mới"}) vừa được thêm vào PriceScope.`,
                 },
                 android: {
                   priority: "high",
