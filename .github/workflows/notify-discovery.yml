@@ -1,0 +1,102 @@
+name: Notify on discovery.json Update
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "discovery.json"
+
+jobs:
+  notify-new-games:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository with previous commit
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Detect new games and send FCM topic notifications
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          npm install --no-save firebase-admin
+          node - <<'EOF'
+          import { execSync } from "node:child_process";
+          import admin from "firebase-admin";
+
+          const rawKey = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+          if (!rawKey) {
+            throw new Error("Missing FIREBASE_SERVICE_ACCOUNT_JSON secret");
+          }
+
+          if (!admin.apps.length) {
+            admin.initializeApp({
+              credential: admin.credential.cert(JSON.parse(rawKey)),
+            });
+          }
+
+          let prevRaw = "[]";
+          try {
+            prevRaw = execSync("git show HEAD~1:discovery.json", { encoding: "utf8" });
+          } catch {
+            console.log("No previous discovery.json found in HEAD~1, skipping diff.");
+            process.exit(0);
+          }
+
+          const currRaw = execSync("git show HEAD:discovery.json", { encoding: "utf8" });
+          const prevData = JSON.parse(prevRaw);
+          const currData = JSON.parse(currRaw);
+
+          const prevGames = Array.isArray(prevData) ? prevData : (prevData.games || []);
+          const currGames = Array.isArray(currData) ? currData : (currData.games || []);
+
+          const prevTitles = new Set(
+            prevGames.map((g) => (g?.title || "").trim().toLowerCase()).filter(Boolean)
+          );
+
+          const newGames = currGames.filter((g) => {
+            const title = (g?.title || "").trim().toLowerCase();
+            return title && !prevTitles.has(title);
+          });
+
+          if (newGames.length === 0) {
+            console.log("No new game titles detected in discovery.json.");
+            process.exit(0);
+          }
+
+          const toTopic = (genre) =>
+            "genre_" +
+            String(genre || "")
+              .trim()
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, "_")
+              .replace(/^_+|_+$/g, "");
+
+          for (const game of newGames) {
+            const title = String(game.title).trim();
+            const genres = Array.isArray(game.genres) ? game.genres : [];
+            const topics = [...new Set(genres.map(toTopic).filter((t) => t.length > 6))];
+
+            console.log(`New game "${title}" -> topics:`, topics);
+
+            for (const topic of topics) {
+              const msgId = await admin.messaging().send({
+                topic,
+                notification: {
+                  title: `Game mới: ${title}`,
+                  body: `${title} vừa được cập nhật trong mục khám phá.`,
+                },
+                android: {
+                  priority: "high",
+                },
+              });
+              console.log(`Sent to ${topic}:`, msgId);
+            }
+          }
+          EOF
