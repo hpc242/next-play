@@ -432,6 +432,53 @@
   "isHero": false
 },
     {
+  "title": "Planet of Lana II: Children of the Leaf",
+  "isHero": false,
+  "releaseDate": "2027-01-26",
+  "genre": {
+    "en": "Cinematic Puzzle-Platformer · Adventure",
+    "es": "Aventura · Plataformas y puzles cinematográficos",
+    "fr": "Aventure · Plateforme et énigmes cinématographiques",
+    "vi": "Phiêu lưu · Giải đố · Đi cảnh điện ảnh",
+    "ja": "シネマティック・パズルプラットフォーマー · アドベンチャー",
+    "zh": "电影化解谜平台冒险",
+    "ru": "Кинематографичный платформер-головоломка · Приключение"
+  },
+  "releaseLabel": {
+    "en": "Jan 26, 2027 · iOS & Android",
+    "es": "26 ene 2027 · iOS y Android",
+    "fr": "26 janv. 2027 · iOS et Android",
+    "vi": "26/01/2027 · iOS & Android",
+    "ja": "2027年1月26日 · iOS・Android",
+    "zh": "2027年1月26日 · iOS 与 Android",
+    "ru": "26 января 2027 · iOS и Android"
+  },
+  "tag": {
+    "en": "UPCOMING",
+    "es": "PRÓXIMAMENTE",
+    "fr": "À VENIR",
+    "vi": "SẮP RA MẮT",
+    "ja": "近日公開",
+    "zh": "即将推出",
+    "ru": "СКОРО"
+  },
+  "image": "https://play-lh.googleusercontent.com/BiyBBIrGA4QfuOTt7mkyZR6tqKYZmHm-pw7ILV-y4bkPTJs4YncxRC15arL2_lDjkBVFApQj8Ayyv-7aIAk_yQ=w800",
+  "fallbackImage": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+  "desc": {
+    "en": "Join Lana and her loyal companion Mui on a cinematic puzzle-platforming journey across the hand-painted planet Novo. Explore frozen peaks, deep oceans and forgotten ruins, solve environmental puzzles, and uncover the truth behind Mui’s origins. Features intuitive touch controls, full controller support and cloud saving. Try the beginning for free, then unlock the complete 6–8 hour adventure with a one-time purchase.",
+    "es": "Acompaña a Lana y a su fiel compañero Mui en una aventura cinematográfica de plataformas y puzles por el planeta Novo, pintado a mano. Explora montañas heladas, océanos profundos y ruinas olvidadas, resuelve puzles ambientales y descubre el origen de Mui. Incluye controles táctiles, compatibilidad completa con mandos y guardado en la nube. Prueba el comienzo gratis y desbloquea la aventura completa de 6–8 horas con un único pago.",
+    "fr": "Accompagnez Lana et son fidèle compagnon Mui dans une aventure cinématographique mêlant plateformes et énigmes sur la planète Novo, peinte à la main. Explorez des sommets glacés, des océans profonds et des ruines oubliées, résolvez des énigmes environnementales et découvrez les origines de Mui. Commandes tactiles, prise en charge complète des manettes et sauvegarde cloud. Essayez gratuitement le début, puis débloquez l’aventure complète de 6 à 8 heures avec un achat unique.",
+    "vi": "Đồng hành cùng Lana và người bạn Mui trong chuyến phiêu lưu giải đố – đi cảnh mang phong cách điện ảnh trên hành tinh Novo được vẽ tay tuyệt đẹp. Khám phá núi băng, đại dương sâu thẳm và tàn tích cổ, giải các câu đố môi trường và tìm hiểu bí mật về nguồn gốc của Mui. Bản mobile hỗ trợ điều khiển cảm ứng, tay cầm và lưu tiến trình đám mây. Chơi thử phần mở đầu miễn phí, sau đó mở khóa toàn bộ hành trình dài khoảng 6–8 giờ bằng một lần thanh toán.",
+    "ja": "手描きの惑星ノヴォを舞台に、ラナと相棒のムイとともに映画のようなパズル・プラットフォームアドベンチャーへ。凍てつく山々、深い海、忘れられた遺跡を探索し、環境パズルを解きながらムイの起源に迫ります。タッチ操作、コントローラー、クラウドセーブに対応。序盤は無料でプレイでき、その後は一度の購入で6〜8時間の本編をアンロックできます。",
+    "zh": "与拉娜和忠实伙伴穆伊一起，在手绘风格的诺沃星球展开电影化的平台解谜冒险。探索冰封山峰、深海与遗忘的遗迹，解开环境谜题，揭开穆伊身世的真相。手机版支持触屏操作、完整手柄支持和云存档。可免费体验开头内容，再通过一次性购买解锁完整的 6–8 小时冒险。",
+    "ru": "Отправляйтесь вместе с Ланой и её верным спутником Муи в кинематографичное платформенное приключение с головоломками на нарисованной вручную планете Ново. Исследуйте ледяные вершины, глубины океана и забытые руины, решайте загадки окружения и раскройте тайну происхождения Муи. Поддерживаются сенсорное управление, контроллеры и облачные сохранения. Начало доступно бесплатно, полное приключение на 6–8 часов открывается разовой покупкой."
+  },
+  "query": "Planet of Lana II: Children of the Leaf",
+  "storeUrls": {
+    "android": "https://play.google.com/store/apps/details?id=com.snapbreak.planetoflana2",
+    "ios": "https://apps.apple.com/vn/app/planet-of-lana-ii/id6786351662"
+},
+    {
       "title": "Caves of Qud",
       "isHero": false,
       "genre": {
