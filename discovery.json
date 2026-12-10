@@ -431,55 +431,7 @@
   "appStoreUrl": "https://apps.apple.com/app/diceomancer/id6760643709",
   "isHero": false
 },
-        {
-  "title": "Planet of Lana II: Children of the Leaf",
-  "releaseDate": "2027-01-26",
-  "genre": {
-    "en": "Adventure · Puzzle-Platformer",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "Phiêu lưu · Giải đố · Đi cảnh",
-    "ru": ""
-  },
-  "tag": {
-    "en": "UPCOMING MOBILE",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "SẮP RA MẮT MOBILE",
-    "ru": ""
-  },
-  "date": {
-    "en": "Jan 26, 2027 (Mobile)",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "26/01/2027 (Mobile)",
-    "ru": ""
-  },
-  "cover": "https://play-lh.googleusercontent.com/BiyBBIrGA4QfuOTt7mkyZR6tqKYZmHm-pw7ILV-y4bkPTJs4YncxRC15arL2_lDjkBVFApQj8Ayyv-7aIAk_yQ=w800",
-  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-  "rating": {
-    "en": "Pre-Order / Pre-Register",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "Đặt trước / Đăng ký trước",
-    "ru": ""
-  },
-  "iosAppId": "6786351662",
-  "androidPackage": "com.snapbreak.planetoflana2",
-  "query": "Planet of Lana II: Children of the Leaf",
-  "iosStoreUrl": "https://apps.apple.com/vn/app/planet-of-lana-ii/id6786351662",
-  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.snapbreak.planetoflana2",
-  "appStoreUrl": "https://apps.apple.com/vn/app/planet-of-lana-ii/id6786351662",
-  "isHero": false
-},
+
     {
       "title": "Caves of Qud",
       "isHero": false,
