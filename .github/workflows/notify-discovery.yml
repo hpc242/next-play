@@ -1,3 +1,4 @@
+
 name: Notify on discovery.json Update
 
 on:
@@ -26,6 +27,7 @@ jobs:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: |
           npm install --no-save firebase-admin
+
           node --input-type=module - <<'EOF'
           import { execSync } from "node:child_process";
           import admin from "firebase-admin";
@@ -43,21 +45,33 @@ jobs:
 
           let prevRaw = "{}";
           try {
-            prevRaw = execSync("git show HEAD~1:discovery.json", { encoding: "utf8" });
+            prevRaw = execSync("git show HEAD~1:discovery.json", {
+              encoding: "utf8",
+            });
           } catch {
-            console.log("No previous discovery.json found in HEAD~1, skipping diff.");
+            console.log("No previous discovery.json found, skipping diff.");
             process.exit(0);
           }
 
-          const currRaw = execSync("git show HEAD:discovery.json", { encoding: "utf8" });
+          const currRaw = execSync("git show HEAD:discovery.json", {
+            encoding: "utf8",
+          });
+
           const prevData = JSON.parse(prevRaw);
           const currData = JSON.parse(currRaw);
 
-          const prevGames = Array.isArray(prevData) ? prevData : (prevData.games || []);
-          const currGames = Array.isArray(currData) ? currData : (currData.games || []);
+          const prevGames = Array.isArray(prevData)
+            ? prevData
+            : (prevData.games || []);
+
+          const currGames = Array.isArray(currData)
+            ? currData
+            : (currData.games || []);
 
           const prevTitles = new Set(
-            prevGames.map((g) => (g?.title || "").trim().toLowerCase()).filter(Boolean)
+            prevGames
+              .map((g) => (g?.title || "").trim().toLowerCase())
+              .filter(Boolean)
           );
 
           const newGames = currGames.filter((g) => {
@@ -66,7 +80,7 @@ jobs:
           });
 
           if (newGames.length === 0) {
-            console.log("No new game titles detected in discovery.json.");
+            console.log("No new game titles detected.");
             process.exit(0);
           }
 
@@ -80,6 +94,7 @@ jobs:
 
           for (const game of newGames) {
             const title = String(game.title).trim();
+
             const rawGenre =
               typeof game.genre === "string"
                 ? game.genre
@@ -95,12 +110,34 @@ jobs:
                 ? game.date
                 : (game.date?.en || "");
 
-            const detailLine = [rawGenre, dateText].filter(Boolean).join(" · ");
+            const detailLine = [rawGenre, dateText]
+              .filter(Boolean)
+              .join(" · ");
 
-            const parts = rawGenre.split(/[·,|/]+/).map((s) => s.trim()).filter(Boolean);
-            const topics = [...new Set(parts.map(toTopic).filter((t) => t.length > 6))];
+            const parts = rawGenre
+              .split(/[·,|/]+/)
+              .map((s) => s.trim())
+              .filter(Boolean);
 
-            console.log(`New game "${title}" -> genre "${rawGenre}" -> topics:`, topics);
+            const topics = [
+              ...new Set(parts.map(toTopic).filter((t) => t.length > 6)),
+            ];
+
+            console.log(
+              `New game "${title}" -> genre "${rawGenre}" -> topics:`,
+              topics
+            );
+
+            // FCM data values must all be strings.
+            const data = {
+              type: "discovery_game",
+              gameTitle: title,
+              query: String(game.query || ""),
+              steamAppId: String(game.steamAppId || ""),
+              iosAppId: String(game.iosAppId || ""),
+              androidPackage: String(game.androidPackage || ""),
+              releaseDate: String(game.releaseDate || ""),
+            };
 
             for (const topic of topics) {
               const msgId = await admin.messaging().send({
@@ -109,12 +146,14 @@ jobs:
                   title: `${title} — ${tagText}`,
                   body: detailLine
                     ? `${detailLine}. Tap to check store links & details.`
-                    : `Tap to check store links & details.`,
+                    : "Tap to check store links & details.",
                 },
+                data,
                 android: {
                   priority: "high",
                 },
               });
+
               console.log(`Sent to ${topic}:`, msgId);
             }
           }
