@@ -432,6 +432,57 @@
   "isHero": false
 },
     {
+  "title": "Planet of Lana II",
+  "releaseDate": "2027-01-26",
+  "genre": {
+    "en": "Adventure · Puzzle-platformer",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "tag": {
+    "en": "COMING SOON",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "date": {
+    "en": "Jan 26, 2027 (Mobile)",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2997230/7712fdf6cd6531709c16920f8b20b6ee146ac9f8/header.jpg",
+  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+  "rating": {
+    "en": "Steam: 92% Very Positive",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "steamAppId": "2997230",
+  "iosAppId": "6786351662",
+  "androidPackage": "com.snapbreak.planetoflana2",
+  "query": "Planet of Lana II",
+  "storeUrl": "https://play.google.com/store/apps/details?id=com.snapbreak.planetoflana2",
+  "iosStoreUrl": "https://apps.apple.com/us/app/planet-of-lana-ii/id6786351662",
+  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.snapbreak.planetoflana2",
+  "appStoreUrl": "https://apps.apple.com/us/app/planet-of-lana-ii/id6786351662",
+  "isHero": true
+},
+    {
       "title": "Caves of Qud",
       "isHero": false,
       "genre": {
