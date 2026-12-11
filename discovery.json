@@ -652,6 +652,66 @@
       },
       "isHero": false
     },
+    {
+    "title": "Silver Palace",
+    "genre": {
+      "en": "RPG / Strategy",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "tag": {
+      "en": "COMING SOON",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "genreTag": "RPG",
+    "date": {
+      "en": "2026-12 (iOS · Android)",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1698500/header.jpg",
+    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+    "rating": {
+      "en": "",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "steamAppId": "1698500",
+    "iosAppId": "6758292278",
+    "androidPackage": "com.elementagames.silverpalace.google",
+    "query": "Silver Palace",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.elementagames.silverpalace.google",
+    "iosStoreUrl": "https://apps.apple.com/us/app/silver-palace/id6758292278?uo=4",
+    "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.elementagames.silverpalace.google",
+    "appStoreUrl": "https://apps.apple.com/us/app/silver-palace/id6758292278?uo=4",
+    "linkStatus": {
+      "en": "Available",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "isHero": false
+  },
       {
       "title": "Caves of Qud",
       "isHero": false,
