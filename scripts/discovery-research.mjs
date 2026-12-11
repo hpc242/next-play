@@ -12,6 +12,7 @@ const DISCOVERY_FILE = path.join(ROOT, process.env.DISCOVERY_FILE || "discovery.
 const REPORT_DIR = path.join(ROOT, "reports", "daily");
 const LATEST_REPORT_FILE = path.join(ROOT, "reports", "latest.json");
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+const GEMINI_FALLBACK_MODEL = process.env.GEMINI_FALLBACK_MODEL || "gemini-2.5-flash-lite";
 const REPORT_TO = process.env.REPORT_TO || "hiepphamct@gmail.com";
 const LANGUAGES = ["en", "es", "fr", "ja", "zh", "vi", "ru"];
 const FALLBACK_COVER = "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80";
@@ -319,21 +320,25 @@ async function lookupSteamInfo(title) {
     const cover = `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${appId}/header.jpg`;
 
     let ratingText = "";
-    try {
-      const revUrl = `https://store.steampowered.com/appreviews/${encodeURIComponent(appId)}?json=1&language=all&purchase_type=all&num_per_page=0`;
-      const revRes = await fetchText(revUrl);
-      const revData = JSON.parse(revRes.html);
-      const summary = revData?.query_summary;
-      const total = Number(summary?.total_reviews || 0);
-      const positive = Number(summary?.total_positive || 0);
-      const desc = cleanString(summary?.review_score_desc);
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const revUrl = `https://store.steampowered.com/appreviews/${encodeURIComponent(appId)}?json=1&language=all&purchase_type=all&num_per_page=0`;
+        const revRes = await fetchText(revUrl, 12000);
+        const revData = JSON.parse(revRes.html);
+        const summary = revData?.query_summary;
+        const total = Number(summary?.total_reviews || 0);
+        const positive = Number(summary?.total_positive || 0);
+        const desc = cleanString(summary?.review_score_desc);
 
-      if (total > 0) {
-        const pct = Math.round((positive / total) * 100);
-        ratingText = desc ? `Steam: ${pct}% ${desc}` : `Steam: ${pct}% Positive`;
+        if (total > 0) {
+          const pct = Math.round((positive / total) * 100);
+          ratingText = desc ? `Steam: ${pct}% ${desc}` : `Steam: ${pct}% Positive`;
+        }
+        break;
+      } catch (err) {
+        console.warn(`[Steam] appreviews ${appId} attempt ${attempt} failed:`, err?.message || err);
+        if (attempt < 2) await sleep(1200);
       }
-    } catch {
-      // Ignore review fetch error if app has no reviews yet
     }
 
     return { steamAppId: appId, cover, ratingText };
@@ -934,6 +939,41 @@ async function fetchArticles() {
   return articles;
 }
 
+async function generateResearchWithFallback(ai, prompt) {
+  const primary = GEMINI_MODEL;
+  const fallback = GEMINI_FALLBACK_MODEL;
+  const models = fallback && fallback !== primary ? [primary, fallback] : [primary];
+
+  for (const model of models) {
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        return await ai.models.generateContent({
+          model,
+          contents: prompt,
+          config: {
+            temperature: 0.2,
+            responseMimeType: "application/json"
+          }
+        });
+      } catch (err) {
+        const status = err?.status ?? err?.code ?? 0;
+        const msg = String(err?.message || "");
+        const retriable =
+          status === 503 ||
+          status === 429 ||
+          status >= 500 ||
+          msg.includes("503") ||
+          msg.includes("UNAVAILABLE") ||
+          msg.includes("high demand");
+        console.warn(`[Gemini] ${model} attempt ${attempt} failed:`, status || msg);
+        if (!retriable || attempt === 2) break;
+        await sleep(2500 * attempt);
+      }
+    }
+  }
+  return null;
+}
+
 async function sendReportEmail(reportDate, reportRows, eligibleEntries, jsonReport) {
   const smtpUser =
     process.env.SMTP_USER ||
@@ -1093,17 +1133,20 @@ async function main() {
 
   const ai = new GoogleGenAI({ apiKey });
   const prompt = buildResearchPrompt(articles.slice(0, 60), reportDate);
-  const response = await ai.models.generateContent({
-    model: GEMINI_MODEL,
-    contents: prompt,
-    config: {
-      temperature: 0.2,
-      responseMimeType: "application/json"
-    }
-  });
+  const response = await generateResearchWithFallback(ai, prompt);
 
-  const parsed = extractJson(response.text);
-  const candidates = Array.isArray(parsed?.games) ? parsed.games : [];
+  let candidates = [];
+  if (response?.text) {
+    try {
+      const parsed = extractJson(response.text);
+      candidates = Array.isArray(parsed?.games) ? parsed.games : [];
+    } catch (err) {
+      console.warn("[Gemini] Failed to parse research JSON, continuing with empty candidate list:", err?.message || err);
+    }
+  } else {
+    console.warn("[Gemini] All attempts returned empty/unavailable; continuing to report existing refreshes.");
+  }
+
   console.log(`AI extracted ${candidates.length} mobile game candidates.`);
 
   const reportRows = [];
