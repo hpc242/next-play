@@ -773,65 +773,65 @@
       "isHero": false
     },
     {
-    "title": "Lost Order",
-    "genre": {
-      "en": "Strategy RPG",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
+      "title": "Lost Order",
+      "genre": {
+        "en": "Strategy RPG",
+        "es": "Strategy RPG",
+        "fr": "Strategy RPG",
+        "ja": "Strategy RPG",
+        "zh": "Strategy RPG",
+        "vi": "Strategy RPG",
+        "ru": "Strategy RPG"
+      },
+      "tag": {
+        "en": "COMING SOON",
+        "es": "PRÓXIMAMENTE",
+        "fr": "BIENTÔT DISPONIBLE",
+        "ja": "近日配信予定",
+        "zh": "即将推出",
+        "vi": "Sắp ra mắt",
+        "ru": "СКОРО"
+      },
+      "genreTag": "RPG",
+      "date": {
+        "en": "Unknown (iOS · Android)",
+        "es": "Desconocido (iOS · Android)",
+        "fr": "Inconnu (iOS · Android)",
+        "ja": "未定 (iOS · Android)",
+        "zh": "未知 (iOS · Android)",
+        "vi": "Chưa rõ (iOS · Android)",
+        "ru": "Неизвестно (iOS · Android)"
+      },
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2467240/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "steamAppId": "2467240",
+      "iosAppId": "",
+      "androidPackage": "",
+      "query": "Lost Order",
+      "storeUrl": "",
+      "iosStoreUrl": "",
+      "googlePlayUrl": "",
+      "appStoreUrl": "",
+      "linkStatus": {
+        "en": "No store link yet",
+        "es": "Aún sin enlace a la tienda",
+        "fr": "Aucun lien vers le store pour l'instant",
+        "ja": "ストアリンクなし",
+        "zh": "暂无商店链接",
+        "vi": "Chưa có liên kết cửa hàng",
+        "ru": "Ссылка на магазин пока отсутствует"
+      },
+      "isHero": false
     },
-    "tag": {
-      "en": "COMING SOON",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "genreTag": "RPG",
-    "date": {
-      "en": "Unknown (iOS · Android)",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2467240/header.jpg",
-    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-    "rating": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "steamAppId": "2467240",
-    "iosAppId": "",
-    "androidPackage": "",
-    "query": "Lost Order",
-    "storeUrl": "",
-    "iosStoreUrl": "",
-    "googlePlayUrl": "",
-    "appStoreUrl": "",
-    "linkStatus": {
-      "en": "No store link yet",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "isHero": false
-  },
     {
       "title": "Caves of Qud",
       "isHero": false,
