@@ -170,10 +170,8 @@ jobs:
             console.log(`[Reddit] Saved ${candidates.length} candidates to ${outFile}`);
           '
 
-      - name: Filter and batch-enrich multi-game candidates
+      - name: Filter and verify multi-game candidates (no Gemini call)
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: gemini-3.5-flash-lite
           DISCOVERY_FILE: discovery.json
           REDDIT_CANDIDATES_FILE: /tmp/reddit-candidates.json
           ENRICHED_CANDIDATES_FILE: /tmp/discovery-enriched-candidates.json
@@ -181,12 +179,22 @@ jobs:
         run: |
           node --input-type=module -e '
             import fs from "node:fs";
-            import { GoogleGenAI } from "@google/genai";
 
             const discoveryPath = process.env.DISCOVERY_FILE || "discovery.json";
             const redditPath = process.env.REDDIT_CANDIDATES_FILE || "/tmp/reddit-candidates.json";
             const outPath = process.env.ENRICHED_CANDIDATES_FILE || "/tmp/discovery-enriched-candidates.json";
             const maxBatch = Number(process.env.MAX_BATCH_GAMES || 8);
+
+            function normalizeGenreTag(raw = "", genres = []) {
+              const hay = `${raw} ${(genres || []).join(" ")}`.toLowerCase();
+              if (hay.includes("rpg") || hay.includes("role-playing")) return "Role-Playing (RPG)";
+              if (hay.includes("strategy") || hay.includes("tactical") || hay.includes("roguelike")) return "Strategy";
+              if (hay.includes("simulation") || hay.includes("sim")) return "Simulation";
+              if (hay.includes("puzzle")) return "Puzzle";
+              if (hay.includes("sport") || hay.includes("racing")) return "Sports & Racing";
+              if (hay.includes("adventure")) return "Adventure";
+              return "Action";
+            }
 
             // 1. Deduplicate against existing discovery.json
             let existingList = [];
@@ -200,7 +208,7 @@ jobs:
             const norm = (s = "") => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
 
             for (const g of existingList) {
-              const id = String(g?.appleId || g?.appStoreId || g?.id || "").trim();
+              const id = String(g?.appleId || g?.appStoreId || g?.id || g?.iosAppId || "").trim();
               if (id) existingIds.add(id);
               const n = norm(g?.title || g?.name || "");
               if (n) existingNames.add(n);
@@ -224,7 +232,7 @@ jobs:
               deduped.push(c);
             }
 
-            // 2. Batch iTunes Lookup (free quality & releaseDate check)
+            // 2. Batch iTunes Lookup (free quality, genreTag & releaseDate check)
             const withAppleId = deduped.filter((c) => c.appleId);
             const withoutAppleId = deduped.filter((c) => !c.appleId);
             const lookupMap = new Map();
@@ -249,7 +257,11 @@ jobs:
             for (const c of withAppleId) {
               const info = lookupMap.get(String(c.appleId));
               if (!info) {
-                filtered.push({ ...c, storeVerified: false });
+                filtered.push({
+                  ...c,
+                  genreTag: normalizeGenreTag("", []),
+                  storeVerified: false,
+                });
                 continue;
               }
               const genre = String(info.primaryGenreName || "");
@@ -269,64 +281,31 @@ jobs:
                 ? "upcoming"
                 : "released";
 
+              const genreTag = normalizeGenreTag(genre, info.genres || []);
+
               filtered.push({
                 ...c,
                 name: info.trackName || c.name,
                 price,
                 formattedPrice: info.formattedPrice || (price === 0 ? "Free" : `$${price}`),
                 genres: info.genres || [genre],
+                genreTag,
+                tags: [genreTag],
                 releaseDate: relDate,
                 status,
                 shortDescription: desc.slice(0, 400),
+                summary: desc.slice(0, 240),
                 storeVerified: true,
               });
             }
 
-            // Cap per-run count to avoid Gemini 429 limits on multi-game roundups
             const capped = [
               ...filtered.sort((a, b) => (b.price || 0) - (a.price || 0)),
               ...withoutAppleId,
             ].slice(0, maxBatch);
 
-            // 3. Single batch Gemini call for tags & concise English summary (if API key present)
-            if (process.env.GEMINI_API_KEY && capped.length > 0) {
-              try {
-                const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-                const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
-                const prompt = [
-                  "Return ONLY a valid JSON array matching the input length.",
-                  "For each item, return {\"name\": string, \"tags\": string[], \"summary\": string}.",
-                  "Keep original game names untranslated. Keep tags concise in English (1-3 tags).",
-                  JSON.stringify(capped.map((x) => ({
-                    name: x.name,
-                    price: x.formattedPrice ?? null,
-                    genres: x.genres ?? [],
-                    status: x.status ?? "unknown",
-                    hint: x.shortDescription || x.postTitle || "",
-                  }))),
-                ].join("\n");
-
-                const resp = await ai.models.generateContent({
-                  model,
-                  contents: prompt,
-                });
-                const rawText = String(resp?.text || "").replace(/^```json\s*|\s*```$/g, "").trim();
-                const parsed = JSON.parse(rawText);
-                if (Array.isArray(parsed)) {
-                  for (let i = 0; i < capped.length; i++) {
-                    if (parsed[i]) {
-                      capped[i].tags = Array.isArray(parsed[i].tags) ? parsed[i].tags : [];
-                      capped[i].summary = parsed[i].summary || "";
-                    }
-                  }
-                }
-              } catch (err) {
-                console.warn("[Gemini batch] skipped/fallback:", err?.message || err);
-              }
-            }
-
             fs.writeFileSync(outPath, JSON.stringify(capped, null, 2), "utf8");
-            console.log(`[Pipeline] Prepared ${capped.length} enriched candidates -> ${outPath}`);
+            console.log(`[Pipeline] Prepared ${capped.length} verified candidates (no Gemini) -> ${outPath}`);
           '
 
       - name: Research mobile games and send report
