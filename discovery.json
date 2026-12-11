@@ -481,7 +481,57 @@
   "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.snapbreak.planetoflana2",
   "appStoreUrl": "https://apps.apple.com/us/app/planet-of-lana-ii/id6786351662",
   "isHero": true
-},    
+},  
+    {
+    "title": "DCKO",
+    "genre": {
+      "en": "Fighting",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "tag": {
+      "en": "Action",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "date": {
+      "en": "2027 (iOS · Android)",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "cover": "https://play-lh.googleusercontent.com/6qijviwRhHDkJxCfuqkWuPDvKXvXsjuSgBDTc53JHT3be44n0L-gztzDyvWpvdgJuqd6vGBkSTzMdGmooI8wrA=s0-br30",
+    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+    "rating": {
+      "en": "",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "steamAppId": "",
+    "iosAppId": "",
+    "androidPackage": "com.dropfake.wb.dcko",
+    "query": "DCKO",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.dropfake.wb.dcko",
+    "iosStoreUrl": "",
+    "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.dropfake.wb.dcko",
+    "appStoreUrl": "",
+    "isHero": false
+  },
     {
       "title": "Caves of Qud",
       "isHero": false,
