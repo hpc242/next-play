@@ -532,7 +532,7 @@
       "appStoreUrl": "",
       "isHero": false
     },
-          {
+    {
       "title": "Petit Planet",
       "genre": {
         "en": "Simulation",
@@ -593,66 +593,66 @@
       "isHero": true
     },
     {
-    "title": "Detective Cowlington and the Secrets of Blackwood",
-    "genre": {
-      "en": "Mystery Adventure",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
+      "title": "Detective Cowlington and the Secrets of Blackwood",
+      "genre": {
+        "en": "Mystery Adventure",
+        "es": "Misterio Adventure",
+        "fr": "Mystère Adventure",
+        "ja": "ミステリー Adventure",
+        "zh": "悬疑 Adventure",
+        "vi": "Trinh thám Adventure",
+        "ru": "Детектив Adventure"
+      },
+      "tag": {
+        "en": "COMING SOON",
+        "es": "PRÓXIMAMENTE",
+        "fr": "BIENTÔT DISPONIBLE",
+        "ja": "近日配信予定",
+        "zh": "即将推出",
+        "vi": "Sắp ra mắt",
+        "ru": "СКОРО"
+      },
+      "genreTag": "Adventure",
+      "date": {
+        "en": "2026-12-18 (iOS)",
+        "es": "2026-12-18 (iOS)",
+        "fr": "2026-12-18 (iOS)",
+        "ja": "2026-12-18 (iOS)",
+        "zh": "2026-12-18 (iOS)",
+        "vi": "2026-12-18 (iOS)",
+        "ru": "2026-12-18 (iOS)"
+      },
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f8/04/dc/f804dcf7-87a6-a031-2a62-e1f4f1a8906f/Placeholder.mill/1200x630wa.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "steamAppId": "",
+      "iosAppId": "6841621175",
+      "androidPackage": "",
+      "query": "Detective Cowlington and the Secrets of Blackwood",
+      "storeUrl": "",
+      "iosStoreUrl": "https://apps.apple.com/us/app/detective-cowlington/id6841621175?uo=4",
+      "googlePlayUrl": "",
+      "appStoreUrl": "https://apps.apple.com/us/app/detective-cowlington/id6841621175?uo=4",
+      "linkStatus": {
+        "en": "Available",
+        "es": "Disponible",
+        "fr": "Disponible",
+        "ja": "配信中",
+        "zh": "可用",
+        "vi": "Khả dụng",
+        "ru": "Доступно"
+      },
+      "isHero": false
     },
-    "tag": {
-      "en": "COMING SOON",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "genreTag": "Adventure",
-    "date": {
-      "en": "2026-12-18 (iOS)",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f8/04/dc/f804dcf7-87a6-a031-2a62-e1f4f1a8906f/Placeholder.mill/1200x630wa.jpg",
-    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-    "rating": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "steamAppId": "",
-    "iosAppId": "6841621175",
-    "androidPackage": "",
-    "query": "Detective Cowlington and the Secrets of Blackwood",
-    "storeUrl": "",
-    "iosStoreUrl": "https://apps.apple.com/us/app/detective-cowlington/id6841621175?uo=4",
-    "googlePlayUrl": "",
-    "appStoreUrl": "https://apps.apple.com/us/app/detective-cowlington/id6841621175?uo=4",
-    "linkStatus": {
-      "en": "Available",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "isHero": false
-  },
-      {
+    {
       "title": "Caves of Qud",
       "isHero": false,
       "genre": {
