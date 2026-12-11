@@ -3,33 +3,33 @@
   "hero": {
     "pill": {
       "en": "✦ COMING TO MOBILE",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
+      "es": "✦ PRÓXIMAMENTE EN MÓVIL",
+      "fr": "✦ BIENTÔT SUR MOBILE",
+      "ja": "✦ モバイル版配信予定",
+      "zh": "✦ 即将登陆移动端",
+      "vi": "✦ SẮP CÓ MẶT TRÊN DI ĐỘNG",
+      "ru": "✦ СКОРО НА МОБИЛЬНЫХ"
     },
     "title": "Blasphemous 2",
     "desc": {
       "en": "The Penitent One returns in a dark gothic Metroidvania arriving on iOS and Android in March 2027.",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
+      "es": "El Penitente regresa en un oscuro Metroidvania gótico que llegará a iOS y Android en marzo de 2027.",
+      "fr": "Le Pénitent revient dans un sombre Metroidvania gothique qui arrive sur iOS et Android en mars 2027.",
+      "ja": "『Blasphemous 2』のペニテント・ワンが暗くゴシックなメトロヴァニアで帰って来る。2027年3月にiOSとAndroidで配信開始。",
+      "zh": "忏悔者在一个黑暗的哥特式类银河战士恶魔城游戏中回归，将于2027年3月登陆iOS和Android。",
+      "vi": "Kẻ Thống Hối trở lại trong tựa game Metroidvania đậm chất Gothic u tối, sẽ ra mắt trên iOS và Android vào tháng 3 năm 2027.",
+      "ru": "Кающийся возвращается в мрачной готической метроидвании, которая выйдет на iOS и Android в марте 2027 года."
     },
     "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2114740/header.jpg",
     "fallbackImage": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1400&q=85",
     "primaryLabel": {
       "en": "Check prices ↗",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
+      "es": "Consultar precios ↗",
+      "fr": "Voir les prix ↗",
+      "ja": "価格を確認 ↗",
+      "zh": "查看价格 ↗",
+      "vi": "Kiểm tra giá ↗",
+      "ru": "Узнать цены ↗"
     },
     "query": "Blasphemous 2",
     "storeUrl": ""
@@ -39,41 +39,41 @@
       "title": "Blasphemous 2",
       "genre": {
         "en": "Metroidvania · Action",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
+        "es": "Metroidvania · Action",
+        "fr": "Metroidvania · Action",
+        "ja": "メトロイドヴァニア · Action",
+        "zh": "银河战士恶魔城 · Action",
+        "vi": "Metroidvania · Action",
+        "ru": "Метроидвания · Action"
       },
       "tag": {
         "en": "COMING SOON",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
+        "es": "PRÓXIMAMENTE",
+        "fr": "BIENTÔT DISPONIBLE",
+        "ja": "近日配信予定",
+        "zh": "即将推出",
+        "vi": "Sắp ra mắt",
+        "ru": "СКОРО"
       },
       "date": {
         "en": "Mar 2027 (Mobile)",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
+        "es": "Mar 2027 (Mobile)",
+        "fr": "Mar 2027 (Mobile)",
+        "ja": "2027年3月 (Mobile)",
+        "zh": "2027年3月 (Mobile)",
+        "vi": "Th3 2027 (Mobile)",
+        "ru": "Мар 2027 (Mobile)"
       },
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2114740/header.jpg",
       "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
       "rating": {
         "en": "Steam: 91% Very Positive",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
+        "es": "Steam: 91% Muy positivas",
+        "fr": "Steam : 91% très positives",
+        "ja": "Steam: 91% 非常に好評",
+        "zh": "Steam：91% 好评如潮",
+        "vi": "Steam: 91% Rất tích cực",
+        "ru": "Steam: 91% Очень положительные"
       },
       "steamAppId": "2114740",
       "query": "Blasphemous 2",
@@ -84,41 +84,41 @@
       "title": "Dispatch",
       "genre": {
         "en": "Naplrrative · Strategy",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
+        "es": "Narrative · Strategy",
+        "fr": "Narrative · Strategy",
+        "ja": "Narrative · Strategy",
+        "zh": "Narrative · Strategy",
+        "vi": "Narrative · Strategy",
+        "ru": "Narrative · Strategy"
       },
       "tag": {
         "en": "COMING SOON",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
+        "es": "PRÓXIMAMENTE",
+        "fr": "BIENTÔT DISPONIBLE",
+        "ja": "近日配信予定",
+        "zh": "即将推出",
+        "vi": "Sắp ra mắt",
+        "ru": "СКОРО"
       },
       "date": {
         "en": "Dec 9, 2026 (Mobile)",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
+        "es": "9 dic 2026 (Móvil)",
+        "fr": "9 déc. 2026 (Mobile)",
+        "ja": "2026年12月9日 (モバイル)",
+        "zh": "2026年12月9日 (移动端)",
+        "vi": "9 Th12, 2026 (Di động)",
+        "ru": "9 дек. 2026 (Мобильные)"
       },
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2592160/header.jpg",
       "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
       "rating": {
         "en": "Steam: 97% Overwhelmingly Positive",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
+        "es": "Steam: 97% Extremadamente positivas",
+        "fr": "Steam : 97 % extrêmement positives",
+        "ja": "Steam: 97% 圧倒的好評",
+        "zh": "Steam: 97% 好评如潮",
+        "vi": "Steam: 97% Cực kỳ tích cực",
+        "ru": "Steam: 97% Крайне положительные"
       },
       "steamAppId": "2592160",
       "iosAppId": "6803199638",
@@ -132,41 +132,41 @@
       "title": "Darkest Dungeon II",
       "genre": {
         "en": "Roguelike · Turn-Based RPG",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
+        "es": "Roguelike · Turn-Based RPG",
+        "fr": "Roguelike · Turn-Based RPG",
+        "ja": "Roguelike · Turn-Based RPG",
+        "zh": "Roguelike · Turn-Based RPG",
+        "vi": "Roguelike · Turn-Based RPG",
+        "ru": "Roguelike · Turn-Based RPG"
       },
       "tag": {
         "en": "COMING SOON",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
+        "es": "PRÓXIMAMENTE",
+        "fr": "BIENTÔT DISPONIBLE",
+        "ja": "近日配信予定",
+        "zh": "即将推出",
+        "vi": "Sắp ra mắt",
+        "ru": "СКОРО"
       },
       "date": {
         "en": "2027 (Mobile)",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
+        "es": "2027 (Móvil)",
+        "fr": "2027 (Mobile)",
+        "ja": "2027 (モバイル)",
+        "zh": "2027 (移动端)",
+        "vi": "2027 (Di động)",
+        "ru": "2027 (Мобильные)"
       },
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1940340/header.jpg",
       "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
       "rating": {
         "en": "Steam: 75% Mostly Positive",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
+        "es": "Steam: 75% Mayormente positivas",
+        "fr": "Steam : 75% Plutôt positive",
+        "ja": "Steam: 75% 非常に好評",
+        "zh": "Steam：75% 多 主要是好评",
+        "vi": "Steam: 75% Đa số Tích cực",
+        "ru": "Steam: 75% В основном положительные"
       },
       "steamAppId": "1940340",
       "query": "Darkest Dungeon II",
@@ -175,403 +175,403 @@
       "appStoreUrl": "",
       "linkStatus": {
         "en": "No store link yet",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
+        "es": "Aún no hay enlace de tienda",
+        "fr": "Pas encore de lien vers la boutique",
+        "ja": "ストアリンクはまだありません",
+        "zh": "暂无商店链接",
         "vi": "Chưa có link",
-        "ru": ""
+        "ru": "Ссылка на магазин пока отсутствует"
       },
       "isHero": false
     },
     {
-  "title": "StarVaders",
-  "genre": {
-    "en": "Roguelike · Deckbuilder",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "tag": {
-    "en": "WATCHLIST",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "date": {
-    "en": "TBA (Mobile)",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2097570/header.jpg",
-  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-  "rating": {
-    "en": "Steam: Overwhelmingly Positive",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "steamAppId": "2097570",
-  "query": "StarVaders",
-  "storeUrl": "",
-  "isHero": false
-},
+      "title": "StarVaders",
+      "genre": {
+        "en": "Roguelike · Deckbuilder",
+        "es": "Roguelike · Deckbuilding",
+        "fr": "Roguelike · Deckbuilding",
+        "ja": "Roguelike · Deckbuilding",
+        "zh": "Roguelike · Deckbuilding",
+        "vi": "Roguelike · Deckbuilding",
+        "ru": "Roguelike · Deckbuilding"
+      },
+      "tag": {
+        "en": "WATCHLIST",
+        "es": "LISTA DE SEGUIMIENTO",
+        "fr": "À SUIVRE",
+        "ja": "ウォッチリスト",
+        "zh": "关注列表",
+        "vi": "DANH SÁCH THEO DÕI",
+        "ru": "В ИЗБРАННОМ"
+      },
+      "date": {
+        "en": "TBA (Mobile)",
+        "es": "Por anunciar (Móvil)",
+        "fr": "Prochainement (Mobile)",
+        "ja": "未定 (モバイル)",
+        "zh": "待定 (移动端)",
+        "vi": "Chưa công bố (Di động)",
+        "ru": "TBA (Мобильные)"
+      },
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2097570/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "Steam: Overwhelmingly Positive",
+        "es": "Steam: Extremadamente positivas",
+        "fr": "Steam : Tragiquement positives",
+        "ja": "Steam: 圧倒的に好評",
+        "zh": "Steam: 好评如潮",
+        "vi": "Steam: Cực kỳ tích cực",
+        "ru": "Steam: Крайне положительные"
+      },
+      "steamAppId": "2097570",
+      "query": "StarVaders",
+      "storeUrl": "",
+      "isHero": false
+    },
     {
-  "title": "Sol Cesto",
-  "genre": {
-    "en": "Roguelike · Strategy",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "tag": {
-    "en": "COMING SOON",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "date": {
-    "en": "Mar 2027 (iOS) · Early Access (Android)",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2738490/header.jpg",
-  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-  "rating": {
-    "en": "Steam: 90% Very Positive",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "steamAppId": "2738490",
-  "iosAppId": "6753793164",
-  "androidPackage": "com.snapbreak.solcesto",
-  "query": "Sol Cesto",
-  "storeUrl": "https://play.google.com/store/apps/details?id=com.snapbreak.solcesto",
-  "iosStoreUrl": "https://apps.apple.com/us/app/sol-cesto/id6753793164",
-  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.snapbreak.solcesto",
-  "appStoreUrl": "https://apps.apple.com/us/app/sol-cesto/id6753793164",
-  "isHero": false
-},
-     {
-  "title": "Aquila: Legion Tactics",
-  "genre": {
-    "en": "Roguelike · Strategy",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "tag": {
-    "en": "COMING SOON",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "date": {
-    "en": "Dec 10, 2026 (iOS)",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "cover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-  "rating": {
-    "en": "iOS Pre-Order ($2.99)",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "steamAppId": "",
-  "iosAppId": "6835949489",
-  "androidPackage": "",
-  "query": "Aquila: Legion Tactics",
-  "storeUrl": "https://apps.apple.com/us/app/aquila-legion-tactics/id6835949489",
-  "iosStoreUrl": "https://apps.apple.com/us/app/aquila-legion-tactics/id6835949489",
-  "googlePlayUrl": "",
-  "appStoreUrl": "https://apps.apple.com/us/app/aquila-legion-tactics/id6835949489",
-  "isHero": false
-},
+      "title": "Sol Cesto",
+      "genre": {
+        "en": "Roguelike · Strategy",
+        "es": "Roguelike · Strategy",
+        "fr": "Roguelike · Strategy",
+        "ja": "Roguelike · Strategy",
+        "zh": "Roguelike · Strategy",
+        "vi": "Roguelike · Strategy",
+        "ru": "Roguelike · Strategy"
+      },
+      "tag": {
+        "en": "COMING SOON",
+        "es": "PRÓXIMAMENTE",
+        "fr": "BIENTÔT DISPONIBLE",
+        "ja": "近日配信予定",
+        "zh": "即将推出",
+        "vi": "Sắp ra mắt",
+        "ru": "СКОРО"
+      },
+      "date": {
+        "en": "Mar 2027 (iOS) · Early Access (Android)",
+        "es": "Mar 2027 (iOS) · Acceso anticipado (Android)",
+        "fr": "Mar 2027 (iOS) · Accès anticipé (Android)",
+        "ja": "2027年3月 (iOS) · アーリーアクセス (Android)",
+        "zh": "2027年3月 (iOS) · 抢先体验 (Android)",
+        "vi": "Th3 2027 (iOS) · Truy cập sớm (Android)",
+        "ru": "Март 2027 (iOS) · Ранний доступ (Android)"
+      },
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2738490/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "Steam: 90% Very Positive",
+        "es": "Steam: 90% Muy positivas",
+        "fr": "Steam : 90 % très positif",
+        "ja": "Steam: 90% 非常に好評",
+        "zh": "Steam: 90% 好评如潮",
+        "vi": "Steam: 90% Rất tích cực",
+        "ru": "Steam: 90% Очень положительные"
+      },
+      "steamAppId": "2738490",
+      "iosAppId": "6753793164",
+      "androidPackage": "com.snapbreak.solcesto",
+      "query": "Sol Cesto",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.snapbreak.solcesto",
+      "iosStoreUrl": "https://apps.apple.com/us/app/sol-cesto/id6753793164",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.snapbreak.solcesto",
+      "appStoreUrl": "https://apps.apple.com/us/app/sol-cesto/id6753793164",
+      "isHero": false
+    },
     {
-  "title": "He is Coming",
-  "releaseDate": "2025-07-17",
-  "genre": {
-    "en": "RPG · Strategy",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "tag": {
-    "en": "EARLY ACCESS",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "date": {
-    "en": "Jul 17, 2025 (Early Access)",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2824490/header.jpg",
-  "fallbackCover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2824490/header.jpg",
-  "rating": {
-    "en": "Steam Early Access (PC)",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "steamAppId": "2824490",
-  "iosAppId": "",
-  "androidPackage": "",
-  "query": "He is Coming",
-  "storeUrl": "https://store.steampowered.com/app/2824490/He_is_Coming/",
-  "iosStoreUrl": "",
-  "googlePlayUrl": "",
-  "appStoreUrl": "",
-  "isHero": false
-},
-        {
-  "title": "Diceomancer",
-  "releaseDate": "2027-01-12",
-  "genre": {
-    "en": "Roguelike · Deckbuilder",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "tag": {
-    "en": "UPCOMING MOBILE",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "date": {
-    "en": "Jan 12, 2027 (Mobile)",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2501600/header.jpg",
-  "fallbackCover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2501600/header.jpg",
-  "rating": {
-    "en": "Pre-Order / Pre-Register",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "steamAppId": "2501600",
-  "iosAppId": "6760643709",
-  "androidPackage": "com.pid.diceomancer",
-  "query": "Diceomancer",
-  "storeUrl": "https://store.steampowered.com/app/2501600/DICEOMANCER/",
-  "iosStoreUrl": "https://apps.apple.com/app/diceomancer/id6760643709",
-  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.pid.diceomancer",
-  "appStoreUrl": "https://apps.apple.com/app/diceomancer/id6760643709",
-  "isHero": false
-},
+      "title": "Aquila: Legion Tactics",
+      "genre": {
+        "en": "Roguelike · Strategy",
+        "es": "Roguelike · Strategy",
+        "fr": "Roguelike · Strategy",
+        "ja": "Roguelike · Strategy",
+        "zh": "Roguelike · Strategy",
+        "vi": "Roguelike · Strategy",
+        "ru": "Roguelike · Strategy"
+      },
+      "tag": {
+        "en": "COMING SOON",
+        "es": "PRÓXIMAMENTE",
+        "fr": "BIENTÔT DISPONIBLE",
+        "ja": "近日配信予定",
+        "zh": "即将推出",
+        "vi": "Sắp ra mắt",
+        "ru": "СКОРО"
+      },
+      "date": {
+        "en": "Dec 10, 2026 (iOS)",
+        "es": "10 de dic. de 2026 (iOS)",
+        "fr": "10 déc. 2026 (iOS)",
+        "ja": "2026年12月10日 (iOS)",
+        "zh": "2026年12月10日 (iOS)",
+        "vi": "10 Th12, 2026 (iOS)",
+        "ru": "10 дек. 2026 г. (iOS)"
+      },
+      "cover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "iOS Pre-Order ($2.99)",
+        "es": "Reserva de iOS ($2.99)",
+        "fr": "Précommande iOS ($2.99)",
+        "ja": "iOS事前登録 ($2.99)",
+        "zh": "iOS 预订 ($2.99)",
+        "vi": "Đặt trước trên iOS ($2.99)",
+        "ru": "Предзаказ для iOS ($2.99)"
+      },
+      "steamAppId": "",
+      "iosAppId": "6835949489",
+      "androidPackage": "",
+      "query": "Aquila: Legion Tactics",
+      "storeUrl": "https://apps.apple.com/us/app/aquila-legion-tactics/id6835949489",
+      "iosStoreUrl": "https://apps.apple.com/us/app/aquila-legion-tactics/id6835949489",
+      "googlePlayUrl": "",
+      "appStoreUrl": "https://apps.apple.com/us/app/aquila-legion-tactics/id6835949489",
+      "isHero": false
+    },
     {
-  "title": "Planet of Lana II",
-  "releaseDate": "2027-01-26",
-  "genre": {
-    "en": "Adventure · Puzzle-platformer",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "tag": {
-    "en": "COMING SOON",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "date": {
-    "en": "Jan 26, 2027 (Mobile)",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2997230/7712fdf6cd6531709c16920f8b20b6ee146ac9f8/header.jpg",
-  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-  "rating": {
-    "en": "Steam: 92% Very Positive",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "steamAppId": "2997230",
-  "iosAppId": "6786351662",
-  "androidPackage": "com.snapbreak.planetoflana2",
-  "query": "Planet of Lana II",
-  "storeUrl": "https://play.google.com/store/apps/details?id=com.snapbreak.planetoflana2",
-  "iosStoreUrl": "https://apps.apple.com/us/app/planet-of-lana-ii/id6786351662",
-  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.snapbreak.planetoflana2",
-  "appStoreUrl": "https://apps.apple.com/us/app/planet-of-lana-ii/id6786351662",
-  "isHero": true
-},  
-     {
-    "title": "DCKO",
-    "genre": {
-      "en": "Fighting",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
+      "title": "He is Coming",
+      "releaseDate": "2025-07-17",
+      "genre": {
+        "en": "RPG · Strategy",
+        "es": "RPG · Strategy",
+        "fr": "RPG · Strategy",
+        "ja": "RPG · Strategy",
+        "zh": "RPG · Strategy",
+        "vi": "RPG · Strategy",
+        "ru": "RPG · Strategy"
+      },
+      "tag": {
+        "en": "EARLY ACCESS",
+        "es": "ACCESO ANTICIPADO",
+        "fr": "ACCÈS ANTICIPÉ",
+        "ja": "アーリーアクセス",
+        "zh": "抢先体验",
+        "vi": "TRUY CẬP SỚM",
+        "ru": "РАННИЙ ДОСТУП"
+      },
+      "date": {
+        "en": "Jul 17, 2025 (Early Access)",
+        "es": "17 jul. 2025 (Acceso anticipado)",
+        "fr": "17 juill. 2025 (Accès anticipé)",
+        "ja": "2025年7月17日 (アーリーアクセス)",
+        "zh": "2025年7月17日 (抢先体验)",
+        "vi": "17 Th7, 2025 (Truy cập sớm)",
+        "ru": "17 июл. 2025 г. (Ранний доступ)"
+      },
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2824490/header.jpg",
+      "fallbackCover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2824490/header.jpg",
+      "rating": {
+        "en": "Steam Early Access (PC)",
+        "es": "Steam Early Access (PC)",
+        "fr": "Steam Early Access (PC)",
+        "ja": "Steam Early Access (PC)",
+        "zh": "Steam Early Access (PC)",
+        "vi": "Steam Early Access (PC)",
+        "ru": "Steam Early Access (PC)"
+      },
+      "steamAppId": "2824490",
+      "iosAppId": "",
+      "androidPackage": "",
+      "query": "He is Coming",
+      "storeUrl": "https://store.steampowered.com/app/2824490/He_is_Coming/",
+      "iosStoreUrl": "",
+      "googlePlayUrl": "",
+      "appStoreUrl": "",
+      "isHero": false
     },
-    "tag": {
-      "en": "Action",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
+    {
+      "title": "Diceomancer",
+      "releaseDate": "2027-01-12",
+      "genre": {
+        "en": "Roguelike · Deckbuilder",
+        "es": "Roguelike · Deckbuilding",
+        "fr": "Roguelike · Deckbuilding",
+        "ja": "Roguelike · Deckbuilding",
+        "zh": "Roguelike · Deckbuilding",
+        "vi": "Roguelike · Deckbuilding",
+        "ru": "Roguelike · Deckbuilding"
+      },
+      "tag": {
+        "en": "UPCOMING MOBILE",
+        "es": "PRÓXIMAMENTE MÓVIL",
+        "fr": "MOBILE À VENIR",
+        "ja": "モバイル近日登場",
+        "zh": "移动端即将推出",
+        "vi": "SẮP RA MẮT TRÊN DI ĐỘNG",
+        "ru": "СКОРО НА МОБИЛЬНЫХ"
+      },
+      "date": {
+        "en": "Jan 12, 2027 (Mobile)",
+        "es": "12 ene 2027 (Móvil)",
+        "fr": "12 janv. 2027 (Mobile)",
+        "ja": "2027年1月12日 (モバイル)",
+        "zh": "2027年1月12日 (移动端)",
+        "vi": "12 Th1 2027 (Di động)",
+        "ru": "12 янв. 2027 г. (Мобильные)"
+      },
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2501600/header.jpg",
+      "fallbackCover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2501600/header.jpg",
+      "rating": {
+        "en": "Pre-Order / Pre-Register",
+        "es": "Reserva / Preinscripción",
+        "fr": "Précommander / Pré-enregistrer",
+        "ja": "予約注文 / 事前登録",
+        "zh": "预订 / 预注册",
+        "vi": "Đặt trước / Đăng ký trước",
+        "ru": "Предзаказ / Предрегистрация"
+      },
+      "steamAppId": "2501600",
+      "iosAppId": "6760643709",
+      "androidPackage": "com.pid.diceomancer",
+      "query": "Diceomancer",
+      "storeUrl": "https://store.steampowered.com/app/2501600/DICEOMANCER/",
+      "iosStoreUrl": "https://apps.apple.com/app/diceomancer/id6760643709",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.pid.diceomancer",
+      "appStoreUrl": "https://apps.apple.com/app/diceomancer/id6760643709",
+      "isHero": false
     },
-    "date": {
-      "en": "2027 (iOS · Android)",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
+    {
+      "title": "Planet of Lana II",
+      "releaseDate": "2027-01-26",
+      "genre": {
+        "en": "Adventure · Puzzle-platformer",
+        "es": "Adventure · Puzzle-platformer",
+        "fr": "Adventure · Puzzle-platformer",
+        "ja": "Adventure · Puzzle-platformer",
+        "zh": "Adventure · Puzzle-platformer",
+        "vi": "Adventure · Puzzle-platformer",
+        "ru": "Adventure · Puzzle-platformer"
+      },
+      "tag": {
+        "en": "COMING SOON",
+        "es": "PRÓXIMAMENTE",
+        "fr": "BIENTÔT DISPONIBLE",
+        "ja": "近日配信予定",
+        "zh": "即将推出",
+        "vi": "Sắp ra mắt",
+        "ru": "СКОРО"
+      },
+      "date": {
+        "en": "Jan 26, 2027 (Mobile)",
+        "es": "26 ene 2027 (Móvil)",
+        "fr": "26 janv. 2027 (Mobile)",
+        "ja": "2027年1月26日 (モバイル)",
+        "zh": "2027年1月26日 (移动端)",
+        "vi": "26 Th01, 2027 (Di động)",
+        "ru": "26 янв. 2027 г. (Мобильные)"
+      },
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2997230/7712fdf6cd6531709c16920f8b20b6ee146ac9f8/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "Steam: 92% Very Positive",
+        "es": "Steam: 92% Muy positivas",
+        "fr": "Steam : 92 % Très positif",
+        "ja": "Steam: 92% 非常に好評",
+        "zh": "Steam: 92% 好评如潮",
+        "vi": "Steam: 92% Rất tích cực",
+        "ru": "Steam: 92% Очень положительные"
+      },
+      "steamAppId": "2997230",
+      "iosAppId": "6786351662",
+      "androidPackage": "com.snapbreak.planetoflana2",
+      "query": "Planet of Lana II",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.snapbreak.planetoflana2",
+      "iosStoreUrl": "https://apps.apple.com/us/app/planet-of-lana-ii/id6786351662",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.snapbreak.planetoflana2",
+      "appStoreUrl": "https://apps.apple.com/us/app/planet-of-lana-ii/id6786351662",
+      "isHero": true
     },
-    "cover": "https://play-lh.googleusercontent.com/6qijviwRhHDkJxCfuqkWuPDvKXvXsjuSgBDTc53JHT3be44n0L-gztzDyvWpvdgJuqd6vGBkSTzMdGmooI8wrA=s0-br30",
-    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-    "rating": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
+    {
+      "title": "DCKO",
+      "genre": {
+        "en": "Fighting",
+        "es": "Lucha",
+        "fr": "Combat",
+        "ja": "対戦格闘",
+        "zh": "格斗",
+        "vi": "Đối kháng",
+        "ru": "Файтинг"
+      },
+      "tag": {
+        "en": "Action",
+        "es": "Action",
+        "fr": "Action",
+        "ja": "Action",
+        "zh": "Action",
+        "vi": "Action",
+        "ru": "Action"
+      },
+      "date": {
+        "en": "2027 (iOS · Android)",
+        "es": "2027 (iOS · Android)",
+        "fr": "2027 (iOS · Android)",
+        "ja": "2027年 (iOS · Android)",
+        "zh": "2027年 (iOS · Android)",
+        "vi": "2027 (iOS · Android)",
+        "ru": "2027 (iOS · Android)"
+      },
+      "cover": "https://play-lh.googleusercontent.com/6qijviwRhHDkJxCfuqkWuPDvKXvXsjuSgBDTc53JHT3be44n0L-gztzDyvWpvdgJuqd6vGBkSTzMdGmooI8wrA=s0-br30",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "steamAppId": "",
+      "iosAppId": "",
+      "androidPackage": "com.dropfake.wb.dcko",
+      "query": "DCKO",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.dropfake.wb.dcko",
+      "iosStoreUrl": "",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.dropfake.wb.dcko",
+      "appStoreUrl": "",
+      "isHero": false
     },
-    "steamAppId": "",
-    "iosAppId": "",
-    "androidPackage": "com.dropfake.wb.dcko",
-    "query": "DCKO",
-    "storeUrl": "https://play.google.com/store/apps/details?id=com.dropfake.wb.dcko",
-    "iosStoreUrl": "",
-    "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.dropfake.wb.dcko",
-    "appStoreUrl": "",
-    "isHero": false
-  },
     {
       "title": "Caves of Qud",
       "isHero": false,
       "genre": {
         "en": "Traditional Roguelike · Sci-Fi RPG",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
+        "es": "Roguelike Tradicional · Sci-Fi RPG",
+        "fr": "Roguelike Traditionnel · Sci-Fi RPG",
+        "ja": "トラディショナル Roguelike · Sci-Fi RPG",
+        "zh": "传统 Roguelike · Sci-Fi RPG",
+        "vi": "Roguelike Truyền thống · Sci-Fi RPG",
+        "ru": "Традиционный Roguelike · Sci-Fi RPG"
       },
       "tag": {
         "en": "WATCHLIST",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
+        "es": "LISTA DE SEGUIMIENTO",
+        "fr": "LISTE DE SUIVI",
+        "ja": "ウォッチリスト",
+        "zh": "关注列表",
+        "vi": "DANH SÁCH THEO DÕI",
+        "ru": "В ИЗБРАННОМ"
       },
       "date": {
         "en": "TBA (Mobile)",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
+        "es": "Por anunciar (Mobile)",
+        "fr": "Prochainement (Mobile)",
+        "ja": "未定 (Mobile)",
+        "zh": "待定 (Mobile)",
+        "vi": "Chưa công bố (Mobile)",
+        "ru": "ТВА (Mobile)"
       },
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/333640/header.jpg",
       "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
       "rating": {
         "en": "Steam: 95% Overwhelmingly Positive",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
+        "es": "Steam: 95% Abrumadoramente positivas",
+        "fr": "Steam : 95 % extrêmement positives",
+        "ja": "Steam: 95% 圧倒的に好評",
+        "zh": "Steam: 95% 好评如潮",
+        "vi": "Steam: 95% Cực kỳ Tích cực",
+        "ru": "Steam: 95% Крайне положительные"
       },
       "steamAppId": "333640",
       "query": "Caves of Qud",
@@ -582,41 +582,41 @@
       "isHero": false,
       "genre": {
         "en": "Action Roguelike · Metroidvania",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
+        "es": "Action Roguelike · Metroidvania",
+        "fr": "Action Roguelike · Metroidvania",
+        "ja": "Action Roguelike · Metroidvania",
+        "zh": "Action Roguelike · Metroidvania",
+        "vi": "Action Roguelike · Metroidvania",
+        "ru": "Action Roguelike · Metroidvania"
       },
       "tag": {
         "en": "OUT ON MOBILE",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
+        "es": "YA DISPONIBLE EN MÓVIL",
+        "fr": "DISPONIBLE SUR MOBILE",
+        "ja": "モバイル版配信中",
+        "zh": "现已登录移动端",
+        "vi": "ĐÃ CÓ TRÊN DI ĐỘNG",
+        "ru": "УЖЕ НА МОБИЛЬНЫХ"
       },
       "date": {
         "en": "Released (Mobile)",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
+        "es": "Lanzamiento (Móvil)",
+        "fr": "Sortie (Mobile)",
+        "ja": "配信開始 (モバイル)",
+        "zh": "上线时间 (移动端)",
+        "vi": "Phát hành (Di động)",
+        "ru": "Выход (Мобильные)"
       },
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/588650/header.jpg",
       "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
       "rating": {
         "en": "Steam: 97% Overwhelmingly Positive",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
+        "es": "Steam: 97% Extremadamente positivas",
+        "fr": "Steam : 97 % extrêmement positives",
+        "ja": "Steam: 97% 圧倒的に好評",
+        "zh": "Steam：97% 好评如潮",
+        "vi": "Steam: 97% Cực kỳ tích cực",
+        "ru": "Steam: 97% Крайне положительные"
       },
       "steamAppId": "588650",
       "query": "Dead Cells",
