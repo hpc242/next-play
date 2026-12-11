@@ -184,6 +184,51 @@ function emptyStoreResult(platform) {
   };
 }
 
+// STEAM LOOKUP & RATING
+async function lookupSteamInfo(title) {
+  const empty = { steamAppId: "", cover: "", ratingText: "" };
+  const cleanTitle = cleanString(title);
+  if (!cleanTitle) return empty;
+
+  try {
+    const searchUrl = new URL("https://store.steampowered.com/api/storesearch/");
+    searchUrl.searchParams.set("term", cleanTitle);
+    searchUrl.searchParams.set("l", "english");
+    searchUrl.searchParams.set("cc", "US");
+
+    const res = await fetchText(searchUrl.href);
+    const data = JSON.parse(res.html);
+    const items = Array.isArray(data?.items) ? data.items : [];
+    const matched = items.find((item) => titlesMatch(item.name, cleanTitle)) || items[0];
+    if (!matched?.id) return empty;
+
+    const appId = String(matched.id);
+    const cover = `https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/${appId}/header.jpg`;
+
+    let ratingText = "";
+    try {
+      const revUrl = `https://store.steampowered.com/appreviews/${encodeURIComponent(appId)}?json=1&language=all&purchase_type=all&num_per_page=0`;
+      const revRes = await fetchText(revUrl);
+      const revData = JSON.parse(revRes.html);
+      const summary = revData?.query_summary;
+      const total = Number(summary?.total_reviews || 0);
+      const positive = Number(summary?.total_positive || 0);
+      const desc = cleanString(summary?.review_score_desc);
+
+      if (total > 0) {
+        const pct = Math.round((positive / total) * 100);
+        ratingText = desc ? `Steam: ${pct}% ${desc}` : `Steam: ${pct}% Positive`;
+      }
+    } catch {
+      // Ignore review fetch error if app has no reviews yet
+    }
+
+    return { steamAppId: appId, cover, ratingText };
+  } catch {
+    return empty;
+  }
+}
+
 // APP STORE
 async function appleLookupById(id, country) {
   const url = `https://itunes.apple.com/lookup?id=${encodeURIComponent(id)}&country=${encodeURIComponent(country)}`;
@@ -504,16 +549,23 @@ function getReleaseDecision(game, apple, google, reportDate) {
   return { keep: true, reason: "Timing is uncertain; retained for human review rather than assumed to be an old release." };
 }
 
-function makeDiscoveryEntry(game, apple, google) {
+function makeDiscoveryEntry(game, apple, google, steam) {
   const iosUrl = normalizeUrl(game.iosStoreUrl) || (apple?.status !== "NOT_FOUND" ? normalizeUrl(apple?.url) : "");
   const androidUrl = normalizeUrl(game.googlePlayUrl) || (google?.status !== "NOT_FOUND" ? normalizeUrl(google?.url) : "");
   const iosId = cleanString(game.iosAppId) || extractAppleId(iosUrl);
   const androidPackage = cleanString(game.androidPackage) || extractAndroidPackage(androidUrl);
-  const cover = normalizeUrl(game.coverUrl) || normalizeUrl(apple?.cover) || normalizeUrl(google?.cover) || FALLBACK_COVER;
+  const steamAppId = cleanString(game.steamAppId) || steam?.steamAppId || "";
+  const cover =
+    normalizeUrl(game.coverUrl) ||
+    normalizeUrl(apple?.cover) ||
+    normalizeUrl(google?.cover) ||
+    normalizeUrl(steam?.cover) ||
+    FALLBACK_COVER;
   const dateText = cleanString(game.releaseDate) || "Release date TBA";
   const statusTag = game.status === "RECENT_RELEASE" ? "NEW RELEASE" : "COMING SOON";
   const platformText = (Array.isArray(game.platforms) ? game.platforms : []).join(" · ");
   const date = platformText ? `${dateText} (${platformText})` : dateText;
+
   return {
     title: cleanString(game.title),
     genre: localized(game.genre || "Mobile game"),
@@ -521,12 +573,12 @@ function makeDiscoveryEntry(game, apple, google) {
     date: localized(date),
     cover,
     fallbackCover: FALLBACK_COVER,
-    rating: localized(""),
-    steamAppId: "",
+    rating: localized(steam?.ratingText || ""),
+    steamAppId,
     iosAppId: iosId,
     androidPackage,
     query: cleanString(game.title),
-    storeUrl: "",
+    storeUrl: androidUrl,
     iosStoreUrl: iosUrl,
     googlePlayUrl: androidUrl,
     appStoreUrl: iosUrl,
@@ -534,7 +586,7 @@ function makeDiscoveryEntry(game, apple, google) {
   };
 }
 
-function buildJsonReport(reportDate, reportRows, verifiedEntries) {
+function buildJsonReport(reportDate, reportRows, eligibleEntries) {
   const keptCount = reportRows.filter((row) => row.decision?.keep).length;
   const excludedCount = reportRows.length - keptCount;
   const appleFoundCount = reportRows.filter((row) => row.apple?.listingFound).length;
@@ -547,12 +599,12 @@ function buildJsonReport(reportDate, reportRows, verifiedEntries) {
       totalCandidates: reportRows.length,
       kept: keptCount,
       excluded: excludedCount,
-      savedToDiscovery: verifiedEntries.length,
+      eligibleJsonCount: eligibleEntries.length,
       appleFound: appleFoundCount,
       googleFound: googleFoundCount
     },
-    discoveryEntries: verifiedEntries,
-    items: reportRows.map(({ game, apple, google, decision }) => ({
+    eligibleDiscoveryJson: eligibleEntries,
+    items: reportRows.map(({ game, apple, google, steam, decision }) => ({
       title: cleanString(game.title),
       platforms: Array.isArray(game.platforms) ? game.platforms : [],
       aiStatus: cleanString(game.status),
@@ -560,6 +612,7 @@ function buildJsonReport(reportDate, reportRows, verifiedEntries) {
       genre: cleanString(game.genre),
       monetization: cleanString(game.monetization),
       confidence: cleanString(game.confidence),
+      steamRating: cleanString(steam?.ratingText),
       sourceTitle: cleanString(game.sourceTitle),
       sourceUrl: normalizeUrl(game.sourceUrl),
       decision: {
@@ -614,7 +667,7 @@ async function fetchArticles() {
   return articles;
 }
 
-async function sendReportEmail(reportDate, reportRows, verifiedEntries, jsonReport) {
+async function sendReportEmail(reportDate, reportRows, eligibleEntries, jsonReport) {
   const smtpUser =
     process.env.SMTP_USER ||
     process.env.MAIL_USER ||
@@ -646,9 +699,10 @@ async function sendReportEmail(reportDate, reportRows, verifiedEntries, jsonRepo
     }
   });
 
-  const discoveryJsonString = JSON.stringify(verifiedEntries, null, 2);
+  const eligibleJsonString = JSON.stringify(eligibleEntries, null, 2);
 
-  const rowsHtml = reportRows.map(({ game, apple, google, decision }) => {
+  // Hiển thị TẤT CẢ game (cả KEPT và EXCLUDED) trong bảng để dễ rà lại
+  const rowsHtml = reportRows.map(({ game, apple, google, steam, decision }) => {
     const statusBadge = decision.keep
       ? `<span style="color:#16a34a;font-weight:bold;">KEPT</span>`
       : `<span style="color:#dc2626;font-weight:bold;">EXCLUDED</span>`;
@@ -665,11 +719,16 @@ async function sendReportEmail(reportDate, reportRows, verifiedEntries, jsonRepo
       ? `<br><a href="${escapeHtml(game.sourceUrl)}">${escapeHtml(game.sourceTitle || "Source")}</a>`
       : "";
 
+    const steamInfo = steam?.ratingText
+      ? `<br><small style="color:#2563eb;">${escapeHtml(steam.ratingText)}</small>`
+      : "";
+
     return `
       <tr>
         <td style="padding:8px;border:1px solid #ddd;">
           <strong>${escapeHtml(game.title)}</strong><br>
           <small>${escapeHtml(game.genre || "")} · ${escapeHtml(game.monetization || "")}</small>
+          ${steamInfo}
           ${sourceLink}
         </td>
         <td style="padding:8px;border:1px solid #ddd;">${escapeHtml(game.status)}<br><small>${escapeHtml(game.releaseDate || "Unknown")}</small></td>
@@ -683,7 +742,10 @@ async function sendReportEmail(reportDate, reportRows, verifiedEntries, jsonRepo
   const htmlBody = `
     <div style="font-family:sans-serif;line-height:1.5;color:#222;">
       <h2>PriceScope Discovery Report — ${escapeHtml(reportDate)}</h2>
-      <p>Total candidates analyzed: <strong>${reportRows.length}</strong> | Verified &amp; saved: <strong>${verifiedEntries.length}</strong></p>
+      <p>
+        Total candidates (all shown in table): <strong>${reportRows.length}</strong> |
+        Eligible for JSON: <strong>${eligibleEntries.length}</strong>
+      </p>
       <table style="border-collapse:collapse;width:100%;font-size:13px;">
         <thead>
           <tr style="background:#f3f4f6;text-align:left;">
@@ -699,20 +761,20 @@ async function sendReportEmail(reportDate, reportRows, verifiedEntries, jsonRepo
         </tbody>
       </table>
 
-      <h3 style="margin-top:24px;">JSON cho discovery.json (copy dán trực tiếp)</h3>
-      <pre style="background:#f6f8fa;padding:12px;border:1px solid #d0d7de;border-radius:6px;font-size:12px;white-space:pre-wrap;word-break:break-word;">${escapeHtml(discoveryJsonString)}</pre>
+      <h3 style="margin-top:24px;">JSON chỉ gồm game đủ điều kiện (copy dán vào discovery.json)</h3>
+      <pre style="background:#f6f8fa;padding:12px;border:1px solid #d0d7de;border-radius:6px;font-size:12px;white-space:pre-wrap;word-break:break-word;">${escapeHtml(eligibleJsonString)}</pre>
     </div>
   `;
 
   await transporter.sendMail({
     from: `"PriceScope Discovery" <${smtpUser}>`,
     to: REPORT_TO,
-    subject: `[PriceScope] Discovery Report (${reportDate}) — ${verifiedEntries.length} games`,
+    subject: `[PriceScope] Discovery Report (${reportDate}) — ${eligibleEntries.length} eligible games`,
     html: htmlBody,
     attachments: [
       {
-        filename: `discovery-${reportDate}.json`,
-        content: discoveryJsonString,
+        filename: `discovery-eligible-${reportDate}.json`,
+        content: eligibleJsonString,
         contentType: "application/json"
       },
       {
@@ -724,7 +786,7 @@ async function sendReportEmail(reportDate, reportRows, verifiedEntries, jsonRepo
   });
 
   console.log(`Report email sent successfully to ${REPORT_TO}`);
-  console.log("\n=== DISCOVERY JSON START ===\n" + discoveryJsonString + "\n=== DISCOVERY JSON END ===\n");
+  console.log("\n=== ELIGIBLE DISCOVERY JSON START ===\n" + eligibleJsonString + "\n=== ELIGIBLE DISCOVERY JSON END ===\n");
 }
 
 async function main() {
@@ -750,31 +812,32 @@ async function main() {
 
   console.log(`Gemini extracted ${candidates.length} candidate games.`);
 
-  const verifiedEntries = [];
+  const eligibleEntries = [];
   const reportRows = [];
 
   for (const game of candidates) {
     const apple = await checkAppleStore(game);
     const google = await checkGooglePlayStore(game);
+    const steam = await lookupSteamInfo(game.title);
     const decision = getReleaseDecision(game, apple, google, reportDate);
 
-    reportRows.push({ game, apple, google, decision });
+    reportRows.push({ game, apple, google, steam, decision });
+
     if (decision.keep) {
-      verifiedEntries.push(makeDiscoveryEntry(game, apple, google));
+      eligibleEntries.push(makeDiscoveryEntry(game, apple, google, steam));
     }
   }
 
-  const jsonReport = buildJsonReport(reportDate, reportRows, verifiedEntries);
+  const jsonReport = buildJsonReport(reportDate, reportRows, eligibleEntries);
 
   await fs.mkdir(REPORT_DIR, { recursive: true });
   const reportPath = path.join(REPORT_DIR, `${reportDate}.json`);
   await fs.writeFile(reportPath, JSON.stringify(jsonReport, null, 2), "utf8");
   await fs.writeFile(LATEST_REPORT_FILE, JSON.stringify(jsonReport, null, 2), "utf8");
-  await fs.writeFile(DISCOVERY_FILE, JSON.stringify(verifiedEntries, null, 2), "utf8");
+  await fs.writeFile(DISCOVERY_FILE, JSON.stringify(eligibleEntries, null, 2), "utf8");
 
-  console.log(`Saved ${verifiedEntries.length} verified games to ${DISCOVERY_FILE} and report to ${reportPath}`);
-
-  await sendReportEmail(reportDate, reportRows, verifiedEntries, jsonReport);
+  console.log(`Total rows in report: ${reportRows.length} | Eligible JSON entries: ${eligibleEntries.length}`);
+  await sendReportEmail(reportDate, reportRows, eligibleEntries, jsonReport);
 }
 
 main().catch((err) => {
