@@ -100,9 +100,11 @@ jobs:
                 : (game.tag?.en || "");
 
             const rawGenre =
-              typeof game.genre === "string"
-                ? game.genre
-                : (game.genre?.en || "");
+              typeof game.genreTag === "string" && game.genreTag.trim()
+                ? game.genreTag.trim()
+                : typeof game.genre === "string"
+                  ? game.genre
+                  : (game.genre?.en || "");
 
             const tagText = rawTag || "NEW";
             const dateText =
@@ -114,7 +116,7 @@ jobs:
               .filter(Boolean)
               .join(" · ");
 
-            const topicSource = rawTag || rawGenre;
+            const topicSource = rawGenre || rawTag;
             const parts = topicSource
               .split(/[·,|/]+/)
               .map((s) => s.trim())
