@@ -174,6 +174,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.5-flash-lite
+          GEMINI_FALLBACK_MODEL: gemini-2.5-flash-lite
           DISCOVERY_FILE: discovery.json
           REDDIT_CANDIDATES_FILE: /tmp/reddit-candidates.json
           ENRICHED_CANDIDATES_FILE: /tmp/discovery-enriched-candidates.json
@@ -207,6 +208,30 @@ jobs:
               if (hay.includes("sport") || hay.includes("racing")) return "Sports & Racing";
               if (hay.includes("adventure")) return "Adventure";
               return "Action";
+            }
+
+            async function generateWithFallback(ai, params) {
+              const primary = params.model || process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+              const fallback = process.env.GEMINI_FALLBACK_MODEL || "gemini-2.5-flash-lite";
+              const models = fallback && fallback !== primary ? [primary, fallback] : [primary];
+              let lastErr;
+              for (const model of models) {
+                for (let attempt = 1; attempt <= 3; attempt++) {
+                  try {
+                    return await ai.models.generateContent({ ...params, model });
+                  } catch (err) {
+                    lastErr = err;
+                    const status = err?.status ?? err?.code ?? 0;
+                    const msg = String(err?.message || "");
+                    const retriable =
+                      status === 503 || status === 429 || status >= 500 ||
+                      msg.includes("503") || msg.includes("UNAVAILABLE") || msg.includes("high demand");
+                    if (!retriable || attempt === 3) break;
+                    await new Promise((r) => setTimeout(r, 2000 * Math.pow(2, attempt - 1)));
+                  }
+                }
+              }
+              throw lastErr;
             }
 
             let existingList = [];
@@ -328,7 +353,7 @@ jobs:
                   }))),
                 ].join("\n");
 
-                const resp = await ai.models.generateContent({
+                const resp = await generateWithFallback(ai, {
                   model,
                   contents: prompt,
                 });
@@ -358,6 +383,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.5-flash-lite
+          GEMINI_FALLBACK_MODEL: gemini-2.5-flash-lite
           SMTP_USER: ${{ secrets.SMTP_USER }}
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           REPORT_TO: hiepphamct@gmail.com
