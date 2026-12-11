@@ -712,66 +712,66 @@
       },
       "isHero": false
     },
-     {
-    "title": "Ghost on the Shore",
-    "genre": {
-      "en": "Narrative story adventure",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
+    {
+      "title": "Ghost on the Shore",
+      "genre": {
+        "en": "Narrative story adventure",
+        "es": "Aventura narrativa",
+        "fr": "Aventure narrative",
+        "ja": "ナラティブストーリーアドベンチャー",
+        "zh": "叙事剧情冒险",
+        "vi": "Phiêu lưu cốt truyện tường thuật",
+        "ru": "Сюжетное приключение"
+      },
+      "tag": {
+        "en": "RELEASED",
+        "es": "LANZADO",
+        "fr": "DISPONIBLE",
+        "ja": "配信中",
+        "zh": "已上线",
+        "vi": "Đã ra mắt",
+        "ru": "ВЫШЕЛ"
+      },
+      "genreTag": "Adventure",
+      "date": {
+        "en": "2026-12 (iOS)",
+        "es": "2026-12 (iOS)",
+        "fr": "2026-12 (iOS)",
+        "ja": "2026-12 (iOS)",
+        "zh": "2026-12 (iOS)",
+        "vi": "2026-12 (iOS)",
+        "ru": "2026-12 (iOS)"
+      },
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1211930/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "steamAppId": "1211930",
+      "iosAppId": "1535605629",
+      "androidPackage": "",
+      "query": "Ghost on the Shore",
+      "storeUrl": "",
+      "iosStoreUrl": "https://apps.apple.com/us/app/ghost-on-the-shore-mobile/id1535605629?uo=4",
+      "googlePlayUrl": "",
+      "appStoreUrl": "https://apps.apple.com/us/app/ghost-on-the-shore-mobile/id1535605629?uo=4",
+      "linkStatus": {
+        "en": "Available",
+        "es": "Disponible",
+        "fr": "Disponible",
+        "ja": "利用可能",
+        "zh": "可用",
+        "vi": "Có sẵn",
+        "ru": "Доступно"
+      },
+      "isHero": false
     },
-    "tag": {
-      "en": "RELEASED",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "genreTag": "Adventure",
-    "date": {
-      "en": "2026-12 (iOS)",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1211930/header.jpg",
-    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-    "rating": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "steamAppId": "1211930",
-    "iosAppId": "1535605629",
-    "androidPackage": "",
-    "query": "Ghost on the Shore",
-    "storeUrl": "",
-    "iosStoreUrl": "https://apps.apple.com/us/app/ghost-on-the-shore-mobile/id1535605629?uo=4",
-    "googlePlayUrl": "",
-    "appStoreUrl": "https://apps.apple.com/us/app/ghost-on-the-shore-mobile/id1535605629?uo=4",
-    "linkStatus": {
-      "en": "Available",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "isHero": false
-  },
     {
       "title": "Caves of Qud",
       "isHero": false,
