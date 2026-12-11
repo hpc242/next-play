@@ -1,4 +1,3 @@
-
 name: Daily Mobile Game Discovery Research
 
 on:
@@ -31,6 +30,305 @@ jobs:
       - name: Install dependencies
         run: npm install --no-save @google/genai nodemailer rss-parser
 
+      - name: Fetch Reddit game discovery candidates
+        env:
+          REDDIT_ENABLED: "true"
+          REDDIT_MAX_AGE_DAYS: "14"
+          REDDIT_CANDIDATES_FILE: /tmp/reddit-candidates.json
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+
+            const enabled = process.env.REDDIT_ENABLED !== "false";
+            const maxAgeDays = Number(process.env.REDDIT_MAX_AGE_DAYS || 14);
+            const outFile = process.env.REDDIT_CANDIDATES_FILE || "/tmp/reddit-candidates.json";
+
+            if (!enabled) {
+              fs.writeFileSync(outFile, "[]", "utf8");
+              process.exit(0);
+            }
+
+            const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+            const headers = {
+              "User-Agent": "PriceScopeDiscoveryBot/1.0 (github-actions)",
+              "Accept": "application/json",
+            };
+
+            function parseAppStoreLinks(selftext = "") {
+              const items = [];
+              const seen = new Set();
+              const re = /(?:\[([^\]]+)\]\((https?:\/\/apps\.apple\.com\/[^)\s]+)\)|(https?:\/\/apps\.apple\.com\/[^\s)\]]+))/gi;
+              let m;
+              while ((m = re.exec(selftext)) !== null) {
+                const url = (m[2] || m[3] || "").trim();
+                const idMatch = url.match(/\/id(\d+)/i);
+                if (!idMatch) continue;
+                const appleId = idMatch[1];
+                if (seen.has(appleId)) continue;
+                seen.add(appleId);
+
+                let name = (m[1] || "").trim();
+                if (!name || name.toLowerCase().startsWith("http")) {
+                  const lineStart = selftext.lastIndexOf("\n", m.index);
+                  name = selftext
+                    .slice(lineStart + 1, m.index)
+                    .replace(/^[\s\-*•\d.)]+/, "")
+                    .replace(/[-–—:|]+\s*$/, "")
+                    .trim();
+                }
+                items.push({ appleId, name: name || null, appStoreUrl: url });
+              }
+              return items;
+            }
+
+            const upcomingKeywords = [
+              "upcoming", "coming soon", "release date", "launches",
+              "launching", "demo", "announced", "mobile", "ios", "android"
+            ];
+            const noisePrefixes = [
+              "[help]", "[question]", "[discussion]", "psa:",
+              "why ", "how do i", "what game"
+            ];
+
+            const candidates = [];
+            const nowSec = Math.floor(Date.now() / 1000);
+            const roundupCutoff = nowSec - maxAgeDays * 86400;
+            const upcomingCutoff = nowSec - 3 * 86400;
+
+            // 1. r/iosgaming roundup: "New Games Out now on App Store:"
+            try {
+              const res = await fetch("https://www.reddit.com/r/iosgaming/new.json?limit=50", { headers });
+              if (res.ok) {
+                const json = await res.json();
+                for (const child of json?.data?.children ?? []) {
+                  const post = child?.data;
+                  if (!post || (post.created_utc ?? 0) < roundupCutoff) continue;
+                  if (!String(post.title || "").toLowerCase().includes("new games out now on app store")) continue;
+
+                  const items = parseAppStoreLinks(post.selftext || "");
+                  for (const item of items) {
+                    candidates.push({
+                      source: "reddit:r/iosgaming:roundup",
+                      name: item.name,
+                      appleId: item.appleId,
+                      appStoreUrl: item.appStoreUrl,
+                      postTitle: String(post.title || "").trim(),
+                      sourceUrl: `https://www.reddit.com${post.permalink}`,
+                      discoveredAt: new Date((post.created_utc || 0) * 1000).toISOString(),
+                    });
+                  }
+                }
+              } else {
+                console.warn(`[Reddit] r/iosgaming roundup HTTP ${res.status}`);
+              }
+            } catch (err) {
+              console.warn("[Reddit] r/iosgaming roundup error:", err?.message || err);
+            }
+
+            await sleep(1500);
+
+            // 2. Upcoming / new release signals on related subs
+            for (const sub of ["IndieGaming", "roguelites", "AndroidGaming"]) {
+              try {
+                const res = await fetch(`https://www.reddit.com/r/${sub}/new.json?limit=30`, { headers });
+                if (!res.ok) {
+                  console.warn(`[Reddit] r/${sub} HTTP ${res.status}`);
+                } else {
+                  const json = await res.json();
+                  for (const child of json?.data?.children ?? []) {
+                    const post = child?.data;
+                    if (!post || post.stickied || (post.created_utc ?? 0) < upcomingCutoff) continue;
+                    const title = String(post.title || "").trim();
+                    const lower = title.toLowerCase();
+                    if (noisePrefixes.some((p) => lower.startsWith(p))) continue;
+                    if (!upcomingKeywords.some((k) => lower.includes(k))) continue;
+
+                    const text = `${post.url || ""} ${post.selftext || ""}`;
+                    const appleMatch = text.match(/https?:\/\/apps\.apple\.com\/[^)\s]+/i);
+                    const idMatch = appleMatch ? appleMatch[0].match(/\/id(\d+)/i) : null;
+                    const gpMatch = text.match(/https?:\/\/play\.google\.com\/store\/apps\/details\?id=([a-zA-Z0-9._-]+)/i);
+
+                    candidates.push({
+                      source: `reddit:r/${sub}`,
+                      name: title,
+                      appleId: idMatch ? idMatch[1] : null,
+                      appStoreUrl: appleMatch ? appleMatch[0] : null,
+                      googlePlayPackage: gpMatch ? gpMatch[1] : null,
+                      postTitle: title,
+                      sourceUrl: `https://www.reddit.com${post.permalink}`,
+                      discoveredAt: new Date((post.created_utc || 0) * 1000).toISOString(),
+                    });
+                  }
+                }
+              } catch (err) {
+                console.warn(`[Reddit] r/${sub} error:`, err?.message || err);
+              }
+              await sleep(1500);
+            }
+
+            fs.writeFileSync(outFile, JSON.stringify(candidates, null, 2), "utf8");
+            console.log(`[Reddit] Saved ${candidates.length} candidates to ${outFile}`);
+          '
+
+      - name: Filter and batch-enrich multi-game candidates
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.5-flash-lite
+          DISCOVERY_FILE: discovery.json
+          REDDIT_CANDIDATES_FILE: /tmp/reddit-candidates.json
+          ENRICHED_CANDIDATES_FILE: /tmp/discovery-enriched-candidates.json
+          MAX_BATCH_GAMES: "8"
+        run: |
+          node --input-type=module -e '
+            import fs from "node:fs";
+            import { GoogleGenAI } from "@google/genai";
+
+            const discoveryPath = process.env.DISCOVERY_FILE || "discovery.json";
+            const redditPath = process.env.REDDIT_CANDIDATES_FILE || "/tmp/reddit-candidates.json";
+            const outPath = process.env.ENRICHED_CANDIDATES_FILE || "/tmp/discovery-enriched-candidates.json";
+            const maxBatch = Number(process.env.MAX_BATCH_GAMES || 8);
+
+            // 1. Deduplicate against existing discovery.json
+            let existingList = [];
+            if (fs.existsSync(discoveryPath)) {
+              const raw = JSON.parse(fs.readFileSync(discoveryPath, "utf8"));
+              existingList = Array.isArray(raw) ? raw : Array.isArray(raw?.games) ? raw.games : [];
+            }
+
+            const existingIds = new Set();
+            const existingNames = new Set();
+            const norm = (s = "") => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+            for (const g of existingList) {
+              const id = String(g?.appleId || g?.appStoreId || g?.id || "").trim();
+              if (id) existingIds.add(id);
+              const n = norm(g?.title || g?.name || "");
+              if (n) existingNames.add(n);
+            }
+
+            const rawCandidates = fs.existsSync(redditPath)
+              ? JSON.parse(fs.readFileSync(redditPath, "utf8"))
+              : [];
+
+            const deduped = [];
+            const seenBatchIds = new Set();
+            const seenBatchNames = new Set();
+
+            for (const c of rawCandidates) {
+              const id = c?.appleId ? String(c.appleId).trim() : "";
+              const n = norm(c?.name || "");
+              if (id && (existingIds.has(id) || seenBatchIds.has(id))) continue;
+              if (!id && n && (existingNames.has(n) || seenBatchNames.has(n))) continue;
+              if (id) seenBatchIds.add(id);
+              if (n) seenBatchNames.add(n);
+              deduped.push(c);
+            }
+
+            // 2. Batch iTunes Lookup (free quality & releaseDate check)
+            const withAppleId = deduped.filter((c) => c.appleId);
+            const withoutAppleId = deduped.filter((c) => !c.appleId);
+            const lookupMap = new Map();
+
+            for (let i = 0; i < withAppleId.length; i += 30) {
+              const chunk = withAppleId.slice(i, i + 30);
+              const ids = chunk.map((x) => x.appleId).join(",");
+              try {
+                const res = await fetch(`https://itunes.apple.com/lookup?id=${ids}&country=us`);
+                if (res.ok) {
+                  const data = await res.json();
+                  for (const item of data?.results ?? []) {
+                    if (item?.trackId) lookupMap.set(String(item.trackId), item);
+                  }
+                }
+              } catch (err) {
+                console.warn("[iTunes] Batch lookup error:", err?.message || err);
+              }
+            }
+
+            const filtered = [];
+            for (const c of withAppleId) {
+              const info = lookupMap.get(String(c.appleId));
+              if (!info) {
+                filtered.push({ ...c, storeVerified: false });
+                continue;
+              }
+              const genre = String(info.primaryGenreName || "");
+              const isGame = genre === "Games" || (info.genres || []).includes("Games");
+              if (!isGame) continue;
+
+              const price = Number(info.price ?? 0);
+              const desc = String(info.description || "");
+              const hasQualitySignal =
+                price > 0 ||
+                /full game|no ads|premium|controller|roguelike|tactical|strategy|rpg/i.test(desc);
+
+              if (!hasQualitySignal) continue;
+
+              const relDate = info.currentVersionReleaseDate || info.releaseDate || null;
+              const status = relDate && new Date(relDate).getTime() > Date.now()
+                ? "upcoming"
+                : "released";
+
+              filtered.push({
+                ...c,
+                name: info.trackName || c.name,
+                price,
+                formattedPrice: info.formattedPrice || (price === 0 ? "Free" : `$${price}`),
+                genres: info.genres || [genre],
+                releaseDate: relDate,
+                status,
+                shortDescription: desc.slice(0, 400),
+                storeVerified: true,
+              });
+            }
+
+            // Cap per-run count to avoid Gemini 429 limits on multi-game roundups
+            const capped = [
+              ...filtered.sort((a, b) => (b.price || 0) - (a.price || 0)),
+              ...withoutAppleId,
+            ].slice(0, maxBatch);
+
+            // 3. Single batch Gemini call for tags & concise English summary (if API key present)
+            if (process.env.GEMINI_API_KEY && capped.length > 0) {
+              try {
+                const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+                const model = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+                const prompt = [
+                  "Return ONLY a valid JSON array matching the input length.",
+                  "For each item, return {\"name\": string, \"tags\": string[], \"summary\": string}.",
+                  "Keep original game names untranslated. Keep tags concise in English (1-3 tags).",
+                  JSON.stringify(capped.map((x) => ({
+                    name: x.name,
+                    price: x.formattedPrice ?? null,
+                    genres: x.genres ?? [],
+                    status: x.status ?? "unknown",
+                    hint: x.shortDescription || x.postTitle || "",
+                  }))),
+                ].join("\n");
+
+                const resp = await ai.models.generateContent({
+                  model,
+                  contents: prompt,
+                });
+                const rawText = String(resp?.text || "").replace(/^```json\s*|\s*```$/g, "").trim();
+                const parsed = JSON.parse(rawText);
+                if (Array.isArray(parsed)) {
+                  for (let i = 0; i < capped.length; i++) {
+                    if (parsed[i]) {
+                      capped[i].tags = Array.isArray(parsed[i].tags) ? parsed[i].tags : [];
+                      capped[i].summary = parsed[i].summary || "";
+                    }
+                  }
+                }
+              } catch (err) {
+                console.warn("[Gemini batch] skipped/fallback:", err?.message || err);
+              }
+            }
+
+            fs.writeFileSync(outPath, JSON.stringify(capped, null, 2), "utf8");
+            console.log(`[Pipeline] Prepared ${capped.length} enriched candidates -> ${outPath}`);
+          '
+
       - name: Research mobile games and send report
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -39,6 +337,8 @@ jobs:
           SMTP_PASS: ${{ secrets.SMTP_PASS }}
           REPORT_TO: hiepphamct@gmail.com
           DISCOVERY_FILE: discovery.json
+          REDDIT_CANDIDATES_FILE: /tmp/reddit-candidates.json
+          ENRICHED_CANDIDATES_FILE: /tmp/discovery-enriched-candidates.json
         run: node scripts/discovery-research.mjs
 
       - name: Save report as workflow artifact
