@@ -486,16 +486,21 @@ function getReleaseDecision(game, apple, google, reportDate) {
   if (releaseDate) {
     if (releaseDate > report) return { keep: true, reason: "Upcoming mobile release date is in the future." };
     if (releaseDate >= cutoff) return { keep: true, reason: "Mobile release date is within the last 30 days." };
-    if (appleStatus === "RELEASED" || googleStatus === "RELEASED") {
+    if (game.status !== "UPCOMING" && (appleStatus === "RELEASED" || googleStatus === "RELEASED")) {
       return { keep: false, reason: "Excluded: store indicates released, but the stated release date is more than 30 days old." };
     }
   }
+
+  const yearMatch = cleanString(game.releaseDate).match(/\b(20\d{2})\b/);
+  const futureYear = yearMatch ? Number(yearMatch[1]) > report.getUTCFullYear() : false;
+  if (game.status === "UPCOMING" || futureYear) {
+    return { keep: true, reason: "Kept: marked as UPCOMING / future release window." };
+  }
+
   if (appleStatus === "RELEASED" || googleStatus === "RELEASED") {
     return { keep: false, reason: "Excluded: store indicates released, but no reliable full mobile release date proves it is within 30 days." };
   }
-  if (game.status === "UPCOMING") {
-    return { keep: true, reason: "Research identifies an upcoming mobile release; store status is not confirmed as released." };
-  }
+
   return { keep: true, reason: "Timing is uncertain; retained for human review rather than assumed to be an old release." };
 }
 
