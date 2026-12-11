@@ -43,8 +43,10 @@ const SEARCHES = [
   'site:toucharcade.com upcoming OR release iOS game when:7d',
   'site:androidpolice.com upcoming OR release Android game when:7d',
   '"indie game" "iOS" "Android" release date when:7d',
+  '"indie" mobile game upcoming OR launch iOS Android when:7d',
   '"premium mobile game" upcoming OR release iOS Android when:7d',
-  '"mobile port" "App Store" "Google Play" when:7d'
+  '"mobile port" "App Store" "Google Play" when:7d',
+  '"roguelike" OR "deckbuilder" iOS Android upcoming OR release when:7d'
 ];
 
 const parser = new Parser({
@@ -75,14 +77,17 @@ function normalizeTitle(value) {
 
 function normalizeStoreTitle(value) {
   return normalizeTitle(value)
-    .replace(/\s+(on the app store|apps on google play|on google play)$/i, "")
+    .replace(/\s+(on the app store|apps on google play|on google play|mobile|pocket edition)$/i, "")
     .trim();
 }
 
 function titlesMatch(a, b) {
   const x = normalizeStoreTitle(a);
   const y = normalizeStoreTitle(b);
-  return Boolean(x && y && x === y);
+  if (!x || !y) return false;
+  if (x === y) return true;
+  if (x.length >= 5 && y.length >= 5 && (x.includes(y) || y.includes(x))) return true;
+  return false;
 }
 
 function finalizeTag(candidateTag) {
@@ -397,7 +402,7 @@ async function checkAppleStore(game) {
       }
     }
     if (!app) {
-      result.evidence = "No exact matching App Store listing found in checked storefronts.";
+      result.evidence = "No matching App Store listing found in checked storefronts.";
       return result;
     }
     const listingUrl = normalizeUrl(app.trackViewUrl);
@@ -522,7 +527,7 @@ async function checkGooglePlayStore(game) {
       }
     }
     if (!listing) {
-      result.evidence = "No exact matching Google Play listing found in checked storefronts.";
+      result.evidence = "No matching Google Play listing found in checked storefronts.";
       return result;
     }
     result.listingFound = true;
@@ -557,7 +562,7 @@ function buildResearchPrompt(articles, reportDate) {
     )
     .join("\n\n");
   return `
-You are researching a broad international catalog of MOBILE VIDEO GAMES for iOS and Android from the provided news articles.
+You are researching a broad international catalog of MOBILE VIDEO GAMES (including indie games, mobile ports, and upcoming releases) for iOS and Android from the provided news articles.
 
 REPORT DATE: ${reportDate}
 RECENT RELEASE WINDOW: Already-released mobile games must be within the last ${RECENT_RELEASE_DAYS} days of ${reportDate}.
@@ -694,6 +699,111 @@ function getReleaseDecision(game, apple, google, reportDate) {
   };
 }
 
+// Kiểm tra các game đã có trong discovery.json nhưng chưa có ngày phát hành rõ ràng
+function hasMissingReleaseDate(entry) {
+  const enDate = cleanString(entry?.date?.en || entry?.releaseDate?.en || "");
+  if (!enDate) return true;
+  return /\b(tba|unknown|coming soon)\b/i.test(enDate) && !/\b20\d{2}\b/.test(enDate);
+}
+
+// Kiểm tra các game đã có trong discovery.json nhưng còn thiếu link store
+function hasMissingStoreLinks(entry) {
+  const hasIos = Boolean(cleanString(entry?.iosStoreUrl || entry?.appStoreUrl));
+  const hasAndroid = Boolean(cleanString(entry?.googlePlayUrl || entry?.storeUrl));
+  return !hasIos || !hasAndroid;
+}
+
+function formatDateField(existingEnDate, newDateStr) {
+  const cleanNew = cleanString(newDateStr);
+  if (!cleanNew) return "";
+  const suffixMatch = cleanString(existingEnDate).match(/(\([^)]+\))\s*$/);
+  return suffixMatch ? `${cleanNew} ${suffixMatch[1]}` : cleanNew;
+}
+
+// Cập nhật ngày phát hành còn thiếu và điền bổ sung link Store/Pre-Order còn thiếu cho game đã có sẵn
+async function refreshExistingEntries(existingList) {
+  let updatedDatesCount = 0;
+  let updatedLinksCount = 0;
+
+  for (const item of existingList) {
+    if (!item || typeof item !== "object") continue;
+    const needDate = hasMissingReleaseDate(item);
+    const needLinks = hasMissingStoreLinks(item);
+    if (!needDate && !needLinks) continue;
+
+    const title = cleanString(item.title || item.query);
+    if (!title) continue;
+
+    const [apple, google] = await Promise.all([
+      checkAppleStore({
+        title,
+        iosAppId: item.iosAppId,
+        iosStoreUrl: item.iosStoreUrl || item.appStoreUrl
+      }),
+      checkGooglePlayStore({
+        title,
+        androidPackage: item.androidPackage,
+        googlePlayUrl: item.googlePlayUrl || item.storeUrl
+      })
+    ]);
+
+    let itemModified = false;
+
+    if (needDate) {
+      const foundDate = parseAnyDate(apple?.releaseDate) || parseAnyDate(google?.releaseDate);
+      if (foundDate) {
+        const formatted = formatDateField(item.date?.en, foundDate.toISOString().slice(0, 10));
+        if (formatted) {
+          item.date = localized(formatted);
+          updatedDatesCount++;
+          itemModified = true;
+          console.log(`Updated release date for existing game [${title}] -> ${formatted}`);
+        }
+      }
+    }
+
+    if (needLinks) {
+      const foundIosUrl = apple?.listingFound ? normalizeUrl(apple?.url) : "";
+      const foundAndroidUrl = google?.listingFound ? normalizeUrl(google?.url) : "";
+
+      if (foundIosUrl && !cleanString(item.iosStoreUrl)) {
+        item.iosStoreUrl = foundIosUrl;
+        item.appStoreUrl = foundIosUrl;
+        if (apple?.id) item.iosAppId = cleanString(apple.id);
+        itemModified = true;
+        updatedLinksCount++;
+        console.log(`Added App Store link for existing game [${title}] -> ${foundIosUrl}`);
+      }
+
+      if (foundAndroidUrl && !cleanString(item.googlePlayUrl)) {
+        item.googlePlayUrl = foundAndroidUrl;
+        if (!cleanString(item.storeUrl)) item.storeUrl = foundAndroidUrl;
+        if (google?.id) item.androidPackage = cleanString(google.id);
+        itemModified = true;
+        updatedLinksCount++;
+        console.log(`Added Google Play link for existing game [${title}] -> ${foundAndroidUrl}`);
+      }
+
+      const hasAnyLinkNow = Boolean(
+        cleanString(item.iosStoreUrl || item.appStoreUrl) ||
+          cleanString(item.googlePlayUrl || item.storeUrl)
+      );
+      if (hasAnyLinkNow && item.linkStatus && typeof item.linkStatus === "object") {
+        if (!cleanString(item.linkStatus.en) || /no store link/i.test(item.linkStatus.en)) {
+          item.linkStatus.en = "Available";
+          itemModified = true;
+        }
+      }
+    }
+
+    if (itemModified) {
+      await sleep(500);
+    }
+  }
+
+  return { updatedDatesCount, updatedLinksCount };
+}
+
 function makeDiscoveryEntry(game, apple, google, steam) {
   const iosUrl = normalizeUrl(game.iosStoreUrl) || (apple?.status !== "NOT_FOUND" ? normalizeUrl(apple?.url) : "");
   const androidUrl = normalizeUrl(game.googlePlayUrl) || (google?.status !== "NOT_FOUND" ? normalizeUrl(google?.url) : "");
@@ -735,11 +845,13 @@ function makeDiscoveryEntry(game, apple, google, steam) {
   };
 }
 
-function buildJsonReport(reportDate, reportRows, eligibleEntries) {
+function buildJsonReport(reportDate, reportRows, eligibleEntries, refreshedStats = {}) {
   const keptCount = reportRows.filter((row) => row.decision?.keep).length;
   const excludedCount = reportRows.length - keptCount;
   const appleFoundCount = reportRows.filter((row) => row.apple?.listingFound).length;
   const googleFoundCount = reportRows.filter((row) => row.google?.listingFound).length;
+  const refreshedDates = Number(refreshedStats.updatedDatesCount || 0);
+  const refreshedLinks = Number(refreshedStats.updatedLinksCount || 0);
 
   return {
     reportDate,
@@ -749,6 +861,8 @@ function buildJsonReport(reportDate, reportRows, eligibleEntries) {
       kept: keptCount,
       excluded: excludedCount,
       eligibleJsonCount: eligibleEntries.length,
+      refreshedExistingDates: refreshedDates,
+      refreshedExistingLinks: refreshedLinks,
       appleFound: appleFoundCount,
       googleFound: googleFoundCount
     },
@@ -901,7 +1015,9 @@ async function sendReportEmail(reportDate, reportRows, eligibleEntries, jsonRepo
       <h2>PriceScope Discovery Report — ${escapeHtml(reportDate)}</h2>
       <p>
         All games listed in table (KEPT + EXCLUDED): <strong>${reportRows.length}</strong> |
-        Eligible games in JSON below: <strong>${eligibleEntries.length}</strong>
+        Eligible new games in JSON below: <strong>${eligibleEntries.length}</strong> |
+        Refreshed existing dates: <strong>${jsonReport.summary.refreshedExistingDates}</strong> |
+        Refreshed existing links: <strong>${jsonReport.summary.refreshedExistingLinks}</strong>
       </p>
       <table style="border-collapse:collapse;width:100%;font-size:13px;">
         <thead>
@@ -918,7 +1034,7 @@ async function sendReportEmail(reportDate, reportRows, eligibleEntries, jsonRepo
         </tbody>
       </table>
 
-      <h3 style="margin-top:24px;">JSON chỉ gồm ${eligibleEntries.length} game đủ điều kiện (copy dán vào discovery.json)</h3>
+      <h3 style="margin-top:24px;">JSON chỉ gồm ${eligibleEntries.length} game mới đủ điều kiện (copy dán vào discovery.json)</h3>
       <pre style="background:#f9fafb;padding:12px;border:1px solid #e5e7eb;overflow:auto;font-size:12px;">${escapeHtml(eligibleJsonString)}</pre>
     </div>
   `;
@@ -945,11 +1061,29 @@ async function main() {
   }
 
   const reportDate = getVietnamDate();
+
+  let existingRaw = null;
+  let existingList = [];
+  let existingTitles = new Set();
+  let refreshedStats = { updatedDatesCount: 0, updatedLinksCount: 0 };
+
+  try {
+    existingRaw = JSON.parse(await fs.readFile(DISCOVERY_FILE, "utf8"));
+    existingList = Array.isArray(existingRaw) ? existingRaw : existingRaw?.games || [];
+    existingTitles = new Set(existingList.map((g) => normalizeTitle(g?.title)).filter(Boolean));
+    refreshedStats = await refreshExistingEntries(existingList);
+    if (refreshedStats.updatedDatesCount > 0 || refreshedStats.updatedLinksCount > 0) {
+      await fs.writeFile(DISCOVERY_FILE, JSON.stringify(existingRaw, null, 2) + "\n", "utf8");
+    }
+  } catch {
+    // Ignore if discovery.json does not exist yet
+  }
+
   const articles = await fetchArticles();
   console.log(`Fetched ${articles.length} unique articles.`);
 
   if (!articles.length) {
-    const emptyReport = buildJsonReport(reportDate, [], []);
+    const emptyReport = buildJsonReport(reportDate, [], [], refreshedStats);
     await fs.mkdir(REPORT_DIR, { recursive: true });
     await fs.writeFile(path.join(REPORT_DIR, `${reportDate}.json`), JSON.stringify(emptyReport, null, 2), "utf8");
     await fs.writeFile(LATEST_REPORT_FILE, JSON.stringify(emptyReport, null, 2), "utf8");
@@ -972,21 +1106,17 @@ async function main() {
   const candidates = Array.isArray(parsed?.games) ? parsed.games : [];
   console.log(`AI extracted ${candidates.length} mobile game candidates.`);
 
-  let existingTitles = new Set();
-  try {
-    const existingRaw = JSON.parse(await fs.readFile(DISCOVERY_FILE, "utf8"));
-    const existingList = Array.isArray(existingRaw) ? existingRaw : existingRaw?.games || [];
-    existingTitles = new Set(existingList.map((g) => normalizeTitle(g?.title)).filter(Boolean));
-  } catch {
-    // Ignore if discovery.json does not exist yet
-  }
-
   const reportRows = [];
   const eligibleEntries = [];
 
   for (const game of candidates) {
     const title = cleanString(game?.title);
     if (!title) continue;
+
+    // Đã có trong discovery.json thì không thêm lại vào danh sách game mới
+    if (existingTitles.has(normalizeTitle(title))) {
+      continue;
+    }
 
     const [apple, google, steam] = await Promise.all([
       checkAppleStore(game),
@@ -997,17 +1127,19 @@ async function main() {
     const decision = getReleaseDecision(game, apple, google, reportDate);
     reportRows.push({ game, apple, google, steam, decision });
 
-    if (decision.keep && !existingTitles.has(normalizeTitle(title))) {
+    if (decision.keep) {
       eligibleEntries.push(makeDiscoveryEntry(game, apple, google, steam));
     }
   }
 
-  const jsonReport = buildJsonReport(reportDate, reportRows, eligibleEntries);
+  const jsonReport = buildJsonReport(reportDate, reportRows, eligibleEntries, refreshedStats);
   await fs.mkdir(REPORT_DIR, { recursive: true });
   await fs.writeFile(path.join(REPORT_DIR, `${reportDate}.json`), JSON.stringify(jsonReport, null, 2), "utf8");
   await fs.writeFile(LATEST_REPORT_FILE, JSON.stringify(jsonReport, null, 2), "utf8");
   await sendReportEmail(reportDate, reportRows, eligibleEntries, jsonReport);
-  console.log(`Completed report for ${reportDate}. Eligible new games: ${eligibleEntries.length}`);
+  console.log(
+    `Completed report for ${reportDate}. Eligible new games: ${eligibleEntries.length}, refreshed dates: ${refreshedStats.updatedDatesCount}, refreshed links: ${refreshedStats.updatedLinksCount}`
+  );
 }
 
 main().catch((err) => {
