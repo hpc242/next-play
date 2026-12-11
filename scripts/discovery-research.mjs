@@ -18,7 +18,7 @@ const FALLBACK_COVER = "https://images.unsplash.com/photo-1518709268805-4e9042af
 const COUNTRIES = ["us", "vn"];
 const RECENT_RELEASE_DAYS = 30;
 
-// Danh sách tag chuẩn (không trùng lặp)
+// 9 tag thể loại chuẩn — giữ nguyên tiếng Anh
 const ALLOWED_TAGS = [
   "Action",
   "RPG",
@@ -33,20 +33,18 @@ const ALLOWED_TAGS = [
 const DEFAULT_FALLBACK_TAG = "Action";
 
 const SEARCHES = [
-  '"upcoming mobile games" iOS Android',
-  '"coming to iOS" mobile game 2027',
-  '"coming to Android" mobile game 2027',
-  '"iOS" "Google Play" upcoming games',
-  '"mobile game" "pre-register" iOS Android',
-  '"mobile game" "pre-order" App Store',
-  '"upcoming iPhone games" 2027',
-  '"upcoming Android games" 2027',
-  'site:pocketgamer.com upcoming mobile games',
-  'site:toucharcade.com upcoming iOS games',
-  'site:androidpolice.com upcoming Android games',
-  '"indie game" "iOS" "Android" mobile release',
-  '"premium mobile game" upcoming iOS Android',
-  '"mobile port" "App Store" "Google Play" upcoming'
+  '"upcoming mobile games" iOS Android when:7d',
+  '"coming to iOS" mobile game 2026 OR 2027 when:7d',
+  '"coming to Android" mobile game 2026 OR 2027 when:7d',
+  '"iOS" "Google Play" upcoming games when:7d',
+  '"mobile game" "pre-register" iOS Android when:7d',
+  '"mobile game" "pre-order" App Store when:7d',
+  'site:pocketgamer.com upcoming OR release mobile game when:7d',
+  'site:toucharcade.com upcoming OR release iOS game when:7d',
+  'site:androidpolice.com upcoming OR release Android game when:7d',
+  '"indie game" "iOS" "Android" release date when:7d',
+  '"premium mobile game" upcoming OR release iOS Android when:7d',
+  '"mobile port" "App Store" "Google Play" when:7d'
 ];
 
 const parser = new Parser({
@@ -54,25 +52,36 @@ const parser = new Parser({
   headers: { "User-Agent": "Mozilla/5.0 PriceScope Discovery Research" }
 });
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-const cleanString = (value) => value == null ? "" : String(value).trim();
+const cleanString = (value) => (value == null ? "" : String(value).trim());
 
 function getVietnamDate() {
   return new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Ho_Chi_Minh", year: "numeric", month: "2-digit", day: "2-digit"
+    timeZone: "Asia/Ho_Chi_Minh",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit"
   }).format(new Date());
 }
 
 function normalizeTitle(value) {
-  return cleanString(value).normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase().replace(/[’']/g, "").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  return cleanString(value)
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[’']/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
 }
 
 function normalizeStoreTitle(value) {
-  return normalizeTitle(value).replace(/\s+(on the app store|apps on google play|on google play)$/i, "").trim();
+  return normalizeTitle(value)
+    .replace(/\s+(on the app store|apps on google play|on google play)$/i, "")
+    .trim();
 }
 
 function titlesMatch(a, b) {
-  const x = normalizeStoreTitle(a), y = normalizeStoreTitle(b);
+  const x = normalizeStoreTitle(a);
+  const y = normalizeStoreTitle(b);
   return Boolean(x && y && x === y);
 }
 
@@ -116,13 +125,34 @@ function normalizeGameTag(rawGenre, rawTag) {
   return finalizeTag(matched);
 }
 
+function resolveStatusTag(game, apple, google) {
+  const appleStatus = apple?.status || "UNKNOWN";
+  const googleStatus = google?.status || "UNKNOWN";
+  if (appleStatus === "PRE_ORDER" || googleStatus === "PRE_REGISTER") {
+    return "PRE-ORDER";
+  }
+  if (game?.status === "UPCOMING") {
+    return "COMING SOON";
+  }
+  if (appleStatus === "RELEASED" || googleStatus === "RELEASED" || game?.status === "RECENT_RELEASE") {
+    return "RELEASED";
+  }
+  return "COMING SOON";
+}
+
 function localized(value = "") {
-  return Object.fromEntries(LANGUAGES.map((language) => [language, language === "en" ? cleanString(value) : ""]));
+  return Object.fromEntries(
+    LANGUAGES.map((language) => [language, language === "en" ? cleanString(value) : ""])
+  );
 }
 
 function escapeHtml(value) {
-  return cleanString(value).replace(/&/g, "&amp;").replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#039;");
+  return cleanString(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
 }
 
 function normalizeUrl(value) {
@@ -137,11 +167,19 @@ function normalizeUrl(value) {
 }
 
 function isAppleUrl(value) {
-  try { return new URL(value).hostname === "apps.apple.com"; } catch { return false; }
+  try {
+    return new URL(value).hostname === "apps.apple.com";
+  } catch {
+    return false;
+  }
 }
 
 function isGooglePlayUrl(value) {
-  try { return new URL(value).hostname === "play.google.com"; } catch { return false; }
+  try {
+    return new URL(value).hostname === "play.google.com";
+  } catch {
+    return false;
+  }
 }
 
 function extractAppleId(value) {
@@ -150,20 +188,33 @@ function extractAppleId(value) {
 }
 
 function extractAndroidPackage(value) {
-  try { return new URL(value).searchParams.get("id") || ""; } catch { return ""; }
+  try {
+    return new URL(value).searchParams.get("id") || "";
+  } catch {
+    return "";
+  }
 }
 
 function decodeHtml(value) {
-  return cleanString(value).replace(/&amp;/g, "&").replace(/&quot;/g, '"')
-    .replace(/&#39;|&#x27;/g, "'").replace(/&apos;/g, "'")
-    .replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+  return cleanString(value)
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&#x27;/g, "'")
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)));
 }
 
 function stripHtml(value) {
-  return decodeHtml(cleanString(value).replace(/<script[\s\S]*?<\/script>/gi, " ")
-    .replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ").replace(/\s+/g, " "));
+  return decodeHtml(
+    cleanString(value)
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<style[\s\S]*?<\/style>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ")
+  );
 }
 
 function extractMeta(html, key) {
@@ -233,6 +284,8 @@ function emptyStoreResult(platform) {
     url: "",
     id: "",
     country: "",
+    releaseDate: "",
+    cover: "",
     evidence: "",
     checkedAt: new Date().toISOString(),
     error: ""
@@ -307,9 +360,12 @@ async function appleSearchByName(title, country) {
 async function checkAppleStore(game) {
   const result = emptyStoreResult("ios");
   try {
-    const suppliedUrl = normalizeUrl(game.store_links?.ios || game.store_links?.app_store);
-    const suppliedId = cleanString(game.iosAppId || game.ios_app_id || (isAppleUrl(suppliedUrl) ? extractAppleId(suppliedUrl) : ""));
-    let app = null, matchedCountry = "";
+    const suppliedUrl = normalizeUrl(game.store_links?.ios || game.store_links?.app_store || game.iosStoreUrl);
+    const suppliedId = cleanString(
+      game.iosAppId || game.ios_app_id || (isAppleUrl(suppliedUrl) ? extractAppleId(suppliedUrl) : "")
+    );
+    let app = null;
+    let matchedCountry = "";
     if (suppliedId) {
       for (const country of COUNTRIES) {
         await sleep(900);
@@ -354,23 +410,26 @@ async function checkAppleStore(game) {
     result.url = listingUrl;
     result.id = cleanString(app.trackId);
     result.country = matchedCountry.toUpperCase();
+    result.releaseDate = cleanString(app.releaseDate);
+    result.cover = normalizeUrl(app.artworkUrl512 || app.artworkUrl100);
+
     if (app.isPreorder === true || app.isPreOrder === true) {
       result.status = "PRE_ORDER";
       result.evidence = "Apple API reports this app as a preorder.";
-      result.releaseDate = cleanString(app.releaseDate);
-      result.cover = normalizeUrl(app.artworkUrl512 || app.artworkUrl100);
       return result;
     }
     try {
       const page = await fetchText(listingUrl);
       const action = detectStoreAction(getInteractiveLabels(page.html), "ios");
       result.status = action;
-      result.evidence = action === "PRE_ORDER" ? "Pre-Order text detected on the App Store page."
-        : action === "RELEASED" ? "Get/Open/Update action detected on the App Store page."
-        : "Listing matched, but preorder/release action could not be confirmed.";
-      result.cover = normalizeUrl(extractMeta(page.html, "og:image")) || normalizeUrl(app.artworkUrl512 || app.artworkUrl100);
+      result.evidence =
+        action === "PRE_ORDER"
+          ? "Pre-Order text detected on the App Store page."
+          : action === "RELEASED"
+            ? "Get/Open/Update action detected on the App Store page."
+            : "Listing matched, but preorder/release action could not be confirmed.";
+      result.cover = normalizeUrl(extractMeta(page.html, "og:image")) || result.cover;
       result.pageTitle = extractMeta(page.html, "og:title") || cleanString(app.trackName);
-      result.releaseDate = cleanString(app.releaseDate);
     } catch (error) {
       result.status = "UNKNOWN";
       result.evidence = `Listing found through Apple API, but page inspection failed: ${error.message}`;
@@ -401,7 +460,10 @@ async function searchGooglePlay(title, country) {
     if (!packageName) continue;
     const context = html.slice(Math.max(0, match.index - 1200), Math.min(html.length, match.index + 1800));
     if (normalizeTitle(stripHtml(context)).includes(normalizeTitle(title))) {
-      matches.push({ packageName, url: `https://play.google.com/store/apps/details?id=${encodeURIComponent(packageName)}` });
+      matches.push({
+        packageName,
+        url: `https://play.google.com/store/apps/details?id=${encodeURIComponent(packageName)}`
+      });
     }
   }
   if (!matches.length) {
@@ -409,7 +471,10 @@ async function searchGooglePlay(title, country) {
     while ((match = fallbackPattern.exec(html)) !== null) {
       const context = html.slice(Math.max(0, match.index - 1800), Math.min(html.length, match.index + 2200));
       if (normalizeTitle(stripHtml(context)).includes(normalizeTitle(title))) {
-        matches.push({ packageName: decodeURIComponent(match[2]), url: `https://play.google.com/store/apps/details?id=${encodeURIComponent(decodeURIComponent(match[2]))}` });
+        matches.push({
+          packageName: decodeURIComponent(match[2]),
+          url: `https://play.google.com/store/apps/details?id=${encodeURIComponent(decodeURIComponent(match[2]))}`
+        });
       }
     }
   }
@@ -419,9 +484,12 @@ async function searchGooglePlay(title, country) {
 async function checkGooglePlayStore(game) {
   const result = emptyStoreResult("android");
   try {
-    const suppliedUrl = normalizeUrl(game.store_links?.android || game.store_links?.google_play);
-    const suppliedPackage = cleanString(game.androidPackage || game.android_package || (isGooglePlayUrl(suppliedUrl) ? extractAndroidPackage(suppliedUrl) : ""));
-    let listing = null, matchedCountry = "";
+    const suppliedUrl = normalizeUrl(game.store_links?.android || game.store_links?.google_play || game.googlePlayUrl);
+    const suppliedPackage = cleanString(
+      game.androidPackage || game.android_package || (isGooglePlayUrl(suppliedUrl) ? extractAndroidPackage(suppliedUrl) : "")
+    );
+    let listing = null;
+    let matchedCountry = "";
     if (suppliedPackage) {
       for (const country of COUNTRIES) {
         try {
@@ -464,9 +532,12 @@ async function checkGooglePlayStore(game) {
     result.country = matchedCountry.toUpperCase();
     const action = detectStoreAction(getInteractiveLabels(listing.html), "android");
     result.status = action;
-    result.evidence = action === "PRE_REGISTER" ? "Pre-register text detected on Google Play."
-      : action === "RELEASED" ? "Install/Open/Update action detected on Google Play."
-      : "Listing matched, but pre-registration/release action could not be confirmed.";
+    result.evidence =
+      action === "PRE_REGISTER"
+        ? "Pre-register text detected on Google Play."
+        : action === "RELEASED"
+          ? "Install/Open/Update action detected on Google Play."
+          : "Listing matched, but pre-registration/release action could not be confirmed.";
     result.cover = normalizeUrl(extractMeta(listing.html, "og:image"));
     result.releaseDate = extractMeta(listing.html, "releaseDate") || "";
     return result;
@@ -479,26 +550,29 @@ async function checkGooglePlayStore(game) {
 }
 
 function buildResearchPrompt(articles, reportDate) {
-  const articleText = articles.map((article, index) =>
-    `${index + 1}. ${article.title}\nSource: ${article.source}\nPublished: ${article.published || "Unknown"}\nURL: ${article.link}\nSummary: ${article.summary}`
-  ).join("\n\n");
+  const articleText = articles
+    .map(
+      (article, index) =>
+        `${index + 1}. ${article.title}\nSource: ${article.source}\nPublished: ${article.published || "Unknown"}\nURL: ${article.link}\nSummary: ${article.summary}`
+    )
+    .join("\n\n");
   return `
 You are researching a broad international catalog of MOBILE VIDEO GAMES for iOS and Android from the provided news articles.
 
 REPORT DATE: ${reportDate}
-RECENT RELEASE WINDOW: Already-released mobile games are ideally within the last ${RECENT_RELEASE_DAYS} days of ${reportDate}.
+RECENT RELEASE WINDOW: Already-released mobile games must be within the last ${RECENT_RELEASE_DAYS} days of ${reportDate}.
 
 IMPORTANT REPORTING BEHAVIOR:
-- Extract ALL distinct mobile game candidates mentioned in the articles (upcoming, recent releases, older releases, or uncertain mobile titles) so the human reviewer can see both eligible and ineligible games in the review table.
-- Do NOT drop a game from "games" just because it might be older than 30 days or has an unclear date; still state its exact status and releaseDate accurately so the filter can evaluate it.
-- Exclude pure PC/console-only games that have zero mention or evidence of iOS/Android.
+- Extract distinct mobile game candidates mentioned in the articles (upcoming or released within the last ${RECENT_RELEASE_DAYS} days) so the human reviewer can see both kept and excluded games in the review table.
+- Exclude games that were already released more than ${RECENT_RELEASE_DAYS} days ago or pure PC/console-only games with zero mention or evidence of iOS/Android.
+- Keep "title" in its original English name without translating it.
 - For "tag", choose the single closest category from: ${ALLOWED_TAGS.join(", ")}.
 
 Return ONLY valid JSON, no markdown fences, in this exact shape:
 {
   "games": [
     {
-      "title": "Official game title",
+      "title": "Official English game title",
       "platforms": ["iOS", "Android"],
       "status": "UPCOMING or RECENT_RELEASE or OLD_RELEASE or UNCERTAIN",
       "releaseDate": "YYYY-MM-DD or window or Unknown",
@@ -525,8 +599,11 @@ ${articleText}
 }
 
 function extractJson(textValue) {
-  const text = cleanString(textValue).replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "");
-  const start = text.indexOf("{"), end = text.lastIndexOf("}");
+  const text = cleanString(textValue)
+    .replace(/^```(?:json)?\s*/i, "")
+    .replace(/\s*```$/i, "");
+  const start = text.indexOf("{");
+  const end = text.lastIndexOf("}");
   if (start < 0 || end <= start) throw new Error("Gemini did not return a JSON object.");
   return JSON.parse(text.slice(start, end + 1));
 }
@@ -539,12 +616,16 @@ function parseFullDate(value) {
     const date = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
     return Number.isNaN(date.getTime()) ? null : date;
   }
-  match = text.match(/\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(\d{1,2}),?\s+(20\d{2})\b/i);
+  match = text.match(
+    /\b(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(\d{1,2}),?\s+(20\d{2})\b/i
+  );
   if (match) {
     const date = new Date(`${match[1]} ${match[2]}, ${match[3]} UTC`);
     return Number.isNaN(date.getTime()) ? null : date;
   }
-  match = text.match(/\b(\d{1,2})\s+(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(20\d{2})\b/i);
+  match = text.match(
+    /\b(\d{1,2})\s+(Jan(?:uary)?|Feb(?:ruary)?|Mar(?:ch)?|Apr(?:il)?|May|Jun(?:e)?|Jul(?:y)?|Aug(?:ust)?|Sep(?:tember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)\s+(20\d{2})\b/i
+  );
   if (match) {
     const date = new Date(`${match[2]} ${match[1]}, ${match[3]} UTC`);
     return Number.isNaN(date.getTime()) ? null : date;
@@ -552,34 +633,65 @@ function parseFullDate(value) {
   return null;
 }
 
+function parseAnyDate(value) {
+  const text = cleanString(value);
+  if (!text) return null;
+  const isoMatch = text.match(/^(\d{4})-(\d{2})-(\d{2})T/);
+  if (isoMatch) {
+    const d = new Date(Date.UTC(Number(isoMatch[1]), Number(isoMatch[2]) - 1, Number(isoMatch[3])));
+    return Number.isNaN(d.getTime()) ? null : d;
+  }
+  return parseFullDate(text);
+}
+
 function getReleaseDecision(game, apple, google, reportDate) {
   const report = new Date(`${reportDate}T00:00:00Z`);
   const cutoff = new Date(report.getTime() - RECENT_RELEASE_DAYS * 86400000);
+
   const appleStatus = apple?.status || "UNKNOWN";
   const googleStatus = google?.status || "UNKNOWN";
-  const preorder = appleStatus === "PRE_ORDER" || googleStatus === "PRE_REGISTER";
-  if (preorder) return { keep: true, reason: "Official store indicates preorder or pre-registration." };
 
-  const releaseDate = parseFullDate(game.releaseDate);
-  if (releaseDate) {
-    if (releaseDate > report) return { keep: true, reason: "Upcoming mobile release date is in the future." };
-    if (releaseDate >= cutoff) return { keep: true, reason: "Mobile release date is within the last 30 days." };
-    if (game.status !== "UPCOMING" && (appleStatus === "RELEASED" || googleStatus === "RELEASED")) {
-      return { keep: false, reason: "Excluded: store indicates released, but the stated release date is more than 30 days old." };
+  if (appleStatus === "PRE_ORDER" || googleStatus === "PRE_REGISTER") {
+    return { keep: true, reason: "Official store indicates active Pre-Order or Pre-Register." };
+  }
+
+  const storeDate = parseAnyDate(apple?.releaseDate) || parseAnyDate(google?.releaseDate);
+  const aiDate = parseAnyDate(game.releaseDate);
+  const effectiveDate = storeDate || aiDate;
+
+  if (effectiveDate) {
+    if (effectiveDate > report) {
+      return { keep: true, reason: `Scheduled future release (${effectiveDate.toISOString().slice(0, 10)}).` };
     }
+    if (effectiveDate >= cutoff) {
+      return {
+        keep: true,
+        reason: `Released within last ${RECENT_RELEASE_DAYS} days (${effectiveDate.toISOString().slice(0, 10)}).`
+      };
+    }
+    return {
+      keep: false,
+      reason: `Excluded: release date (${effectiveDate.toISOString().slice(0, 10)}) is older than ${RECENT_RELEASE_DAYS} days.`
+    };
+  }
+
+  if (appleStatus === "RELEASED" || googleStatus === "RELEASED") {
+    return {
+      keep: false,
+      reason: "Excluded: store shows RELEASED without a confirmed release date in the last 30 days."
+    };
   }
 
   const yearMatch = cleanString(game.releaseDate).match(/\b(20\d{2})\b/);
   const futureYear = yearMatch ? Number(yearMatch[1]) > report.getUTCFullYear() : false;
   if (game.status === "UPCOMING" || futureYear) {
-    return { keep: true, reason: "Kept: marked as UPCOMING / future release window." };
+    return { keep: true, reason: "Kept: confirmed upcoming announcement with no prior store release." };
   }
 
-  if (appleStatus === "RELEASED" || googleStatus === "RELEASED") {
-    return { keep: false, reason: "Excluded: store indicates released, but no reliable full mobile release date proves it is within 30 days." };
-  }
-
-  return { keep: true, reason: "Timing is uncertain; retained for review." };
+  return {
+    keep: false,
+    reason: "Excluded: release date/status is uncertain and no active pre-order listing was found."
+  };
 }
 
 function makeDiscoveryEntry(game, apple, google, steam) {
@@ -589,20 +701,23 @@ function makeDiscoveryEntry(game, apple, google, steam) {
   const androidPackage = cleanString(game.androidPackage) || extractAndroidPackage(androidUrl);
   const steamAppId = cleanString(game.steamAppId) || steam?.steamAppId || "";
   const cover =
+    normalizeUrl(steam?.cover) ||
     normalizeUrl(game.coverUrl) ||
     normalizeUrl(apple?.cover) ||
     normalizeUrl(google?.cover) ||
-    normalizeUrl(steam?.cover) ||
     FALLBACK_COVER;
   const dateText = cleanString(game.releaseDate) || "Release date TBA";
   const normalizedTag = normalizeGameTag(game.genre, game.tag);
+  const statusTag = resolveStatusTag(game, apple, google);
   const platformText = (Array.isArray(game.platforms) ? game.platforms : []).join(" · ");
   const date = platformText ? `${dateText} (${platformText})` : dateText;
+  const hasAnyLink = Boolean(iosUrl || androidUrl);
 
   return {
     title: cleanString(game.title),
-    genre: localized(game.genre || "Mobile game"),
-    tag: localized(normalizedTag),
+    genre: localized(game.genre || normalizedTag),
+    tag: localized(statusTag),
+    genreTag: normalizedTag,
     date: localized(date),
     cover,
     fallbackCover: FALLBACK_COVER,
@@ -615,6 +730,7 @@ function makeDiscoveryEntry(game, apple, google, steam) {
     iosStoreUrl: iosUrl,
     googlePlayUrl: androidUrl,
     appStoreUrl: iosUrl,
+    linkStatus: localized(hasAnyLink ? "Available" : "No store link yet"),
     isHero: false
   };
 }
@@ -644,6 +760,7 @@ function buildJsonReport(reportDate, reportRows, eligibleEntries) {
       releaseDate: cleanString(game.releaseDate),
       genre: cleanString(game.genre),
       normalizedTag: normalizeGameTag(game.genre, game.tag),
+      statusTag: resolveStatusTag(game, apple, google),
       monetization: cleanString(game.monetization),
       confidence: cleanString(game.confidence),
       steamRating: cleanString(steam?.ratingText),
@@ -659,6 +776,7 @@ function buildJsonReport(reportDate, reportRows, eligibleEntries) {
         id: cleanString(apple?.id),
         country: cleanString(apple?.country),
         url: normalizeUrl(apple?.url),
+        releaseDate: cleanString(apple?.releaseDate),
         evidence: cleanString(apple?.evidence)
       },
       google: {
@@ -667,6 +785,7 @@ function buildJsonReport(reportDate, reportRows, eligibleEntries) {
         id: cleanString(google?.id),
         country: cleanString(google?.country),
         url: normalizeUrl(google?.url),
+        releaseDate: cleanString(google?.releaseDate),
         evidence: cleanString(google?.evidence)
       }
     }))
@@ -735,34 +854,36 @@ async function sendReportEmail(reportDate, reportRows, eligibleEntries, jsonRepo
 
   const eligibleJsonString = JSON.stringify(eligibleEntries, null, 2);
 
-  const rowsHtml = reportRows.map(({ game, apple, google, steam, decision }) => {
-    const statusBadge = decision.keep
-      ? `<span style="color:#16a34a;font-weight:bold;">KEPT</span>`
-      : `<span style="color:#dc2626;font-weight:bold;">EXCLUDED</span>`;
+  const rowsHtml = reportRows
+    .map(({ game, apple, google, steam, decision }) => {
+      const statusBadge = decision.keep
+        ? `<span style="color:#16a34a;font-weight:bold;">KEPT</span>`
+        : `<span style="color:#dc2626;font-weight:bold;">EXCLUDED</span>`;
 
-    const normalizedTag = normalizeGameTag(game.genre, game.tag);
+      const normalizedTag = normalizeGameTag(game.genre, game.tag);
+      const statusTag = resolveStatusTag(game, apple, google);
 
-    const iosInfo = apple?.listingFound
-      ? `<a href="${escapeHtml(apple.url)}">${escapeHtml(apple.status)}</a> (${escapeHtml(apple.country)})`
-      : escapeHtml(apple?.status || "NOT_FOUND");
+      const iosInfo = apple?.listingFound
+        ? `<a href="${escapeHtml(apple.url)}">${escapeHtml(apple.status)}</a> (${escapeHtml(apple.country)})`
+        : escapeHtml(apple?.status || "NOT_FOUND");
 
-    const androidInfo = google?.listingFound
-      ? `<a href="${escapeHtml(google.url)}">${escapeHtml(google.status)}</a> (${escapeHtml(google.country)})`
-      : escapeHtml(google?.status || "NOT_FOUND");
+      const androidInfo = google?.listingFound
+        ? `<a href="${escapeHtml(google.url)}">${escapeHtml(google.status)}</a> (${escapeHtml(google.country)})`
+        : escapeHtml(google?.status || "NOT_FOUND");
 
-    const sourceLink = game.sourceUrl
-      ? `<br><a href="${escapeHtml(game.sourceUrl)}">${escapeHtml(game.sourceTitle || "Source")}</a>`
-      : "";
+      const sourceLink = game.sourceUrl
+        ? `<br><a href="${escapeHtml(game.sourceUrl)}">${escapeHtml(game.sourceTitle || "Source")}</a>`
+        : "";
 
-    const steamInfo = steam?.ratingText
-      ? `<br><small style="color:#2563eb;">${escapeHtml(steam.ratingText)}</small>`
-      : "";
+      const steamInfo = steam?.ratingText
+        ? `<br><small style="color:#2563eb;">${escapeHtml(steam.ratingText)}</small>`
+        : "";
 
-    return `
+      return `
       <tr>
         <td style="padding:8px;border:1px solid #ddd;">
           <strong>${escapeHtml(game.title)}</strong><br>
-          <small>${escapeHtml(game.genre || "")} · Tag: <b>${escapeHtml(normalizedTag)}</b> · ${escapeHtml(game.monetization || "")}</small>
+          <small>${escapeHtml(game.genre || "")} · Tag: <b>${escapeHtml(normalizedTag)}</b> · Status: <b>${escapeHtml(statusTag)}</b> · ${escapeHtml(game.monetization || "")}</small>
           ${steamInfo}
           ${sourceLink}
         </td>
@@ -772,7 +893,8 @@ async function sendReportEmail(reportDate, reportRows, eligibleEntries, jsonRepo
         <td style="padding:8px;border:1px solid #ddd;">${statusBadge}<br><small>${escapeHtml(decision.reason)}</small></td>
       </tr>
     `;
-  }).join("");
+    })
+    .join("");
 
   const htmlBody = `
     <div style="font-family:sans-serif;line-height:1.5;color:#222;">
@@ -797,21 +919,16 @@ async function sendReportEmail(reportDate, reportRows, eligibleEntries, jsonRepo
       </table>
 
       <h3 style="margin-top:24px;">JSON chỉ gồm ${eligibleEntries.length} game đủ điều kiện (copy dán vào discovery.json)</h3>
-      <pre style="background:#f6f8fa;padding:12px;border:1px solid #d0d7de;border-radius:6px;font-size:12px;white-space:pre-wrap;word-break:break-word;">${escapeHtml(eligibleJsonString)}</pre>
+      <pre style="background:#f9fafb;padding:12px;border:1px solid #e5e7eb;overflow:auto;font-size:12px;">${escapeHtml(eligibleJsonString)}</pre>
     </div>
   `;
 
   await transporter.sendMail({
     from: `"PriceScope Discovery" <${smtpUser}>`,
     to: REPORT_TO,
-    subject: `[PriceScope] Discovery Report (${reportDate}) — ${eligibleEntries.length} eligible games`,
+    subject: `PriceScope Discovery Report — ${reportDate} (${eligibleEntries.length} eligible)`,
     html: htmlBody,
     attachments: [
-      {
-        filename: `discovery-eligible-${reportDate}.json`,
-        content: eligibleJsonString,
-        contentType: "application/json"
-      },
       {
         filename: `discovery-report-${reportDate}.json`,
         content: JSON.stringify(jsonReport, null, 2),
@@ -819,63 +936,81 @@ async function sendReportEmail(reportDate, reportRows, eligibleEntries, jsonRepo
       }
     ]
   });
-
-  console.log(`Report email sent successfully to ${REPORT_TO}`);
-  console.log("\n=== ELIGIBLE DISCOVERY JSON START ===\n" + eligibleJsonString + "\n=== ELIGIBLE DISCOVERY JSON END ===\n");
 }
 
 async function main() {
-  const reportDate = getVietnamDate();
-  console.log(`[${reportDate}] Starting mobile game discovery...`);
+  const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
+  if (!apiKey) {
+    throw new Error("Missing GEMINI_API_KEY or GOOGLE_API_KEY");
+  }
 
+  const reportDate = getVietnamDate();
   const articles = await fetchArticles();
   console.log(`Fetched ${articles.length} unique articles.`);
 
-  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-  let candidates = [];
-
-  if (articles.length > 0) {
-    const prompt = buildResearchPrompt(articles.slice(0, 80), reportDate);
-    const response = await ai.models.generateContent({
-      model: GEMINI_MODEL,
-      contents: prompt
-    });
-
-    const parsed = extractJson(response.text);
-    candidates = Array.isArray(parsed.games) ? parsed.games : [];
+  if (!articles.length) {
+    const emptyReport = buildJsonReport(reportDate, [], []);
+    await fs.mkdir(REPORT_DIR, { recursive: true });
+    await fs.writeFile(path.join(REPORT_DIR, `${reportDate}.json`), JSON.stringify(emptyReport, null, 2), "utf8");
+    await fs.writeFile(LATEST_REPORT_FILE, JSON.stringify(emptyReport, null, 2), "utf8");
+    await sendReportEmail(reportDate, [], [], emptyReport);
+    return;
   }
 
-  console.log(`Gemini extracted ${candidates.length} candidate games.`);
+  const ai = new GoogleGenAI({ apiKey });
+  const prompt = buildResearchPrompt(articles.slice(0, 60), reportDate);
+  const response = await ai.models.generateContent({
+    model: GEMINI_MODEL,
+    contents: prompt,
+    config: {
+      temperature: 0.2,
+      responseMimeType: "application/json"
+    }
+  });
 
-  const eligibleEntries = [];
+  const parsed = extractJson(response.text);
+  const candidates = Array.isArray(parsed?.games) ? parsed.games : [];
+  console.log(`AI extracted ${candidates.length} mobile game candidates.`);
+
+  let existingTitles = new Set();
+  try {
+    const existingRaw = JSON.parse(await fs.readFile(DISCOVERY_FILE, "utf8"));
+    const existingList = Array.isArray(existingRaw) ? existingRaw : existingRaw?.games || [];
+    existingTitles = new Set(existingList.map((g) => normalizeTitle(g?.title)).filter(Boolean));
+  } catch {
+    // Ignore if discovery.json does not exist yet
+  }
+
   const reportRows = [];
+  const eligibleEntries = [];
 
   for (const game of candidates) {
-    const apple = await checkAppleStore(game);
-    const google = await checkGooglePlayStore(game);
-    const steam = await lookupSteamInfo(game.title);
-    const decision = getReleaseDecision(game, apple, google, reportDate);
+    const title = cleanString(game?.title);
+    if (!title) continue;
 
+    const [apple, google, steam] = await Promise.all([
+      checkAppleStore(game),
+      checkGooglePlayStore(game),
+      lookupSteamInfo(title)
+    ]);
+
+    const decision = getReleaseDecision(game, apple, google, reportDate);
     reportRows.push({ game, apple, google, steam, decision });
 
-    if (decision.keep) {
+    if (decision.keep && !existingTitles.has(normalizeTitle(title))) {
       eligibleEntries.push(makeDiscoveryEntry(game, apple, google, steam));
     }
   }
 
   const jsonReport = buildJsonReport(reportDate, reportRows, eligibleEntries);
-
   await fs.mkdir(REPORT_DIR, { recursive: true });
-  const reportPath = path.join(REPORT_DIR, `${reportDate}.json`);
-  await fs.writeFile(reportPath, JSON.stringify(jsonReport, null, 2), "utf8");
+  await fs.writeFile(path.join(REPORT_DIR, `${reportDate}.json`), JSON.stringify(jsonReport, null, 2), "utf8");
   await fs.writeFile(LATEST_REPORT_FILE, JSON.stringify(jsonReport, null, 2), "utf8");
-  await fs.writeFile(DISCOVERY_FILE, JSON.stringify(eligibleEntries, null, 2), "utf8");
-
-  console.log(`Total rows in report: ${reportRows.length} | Eligible JSON entries: ${eligibleEntries.length}`);
   await sendReportEmail(reportDate, reportRows, eligibleEntries, jsonReport);
+  console.log(`Completed report for ${reportDate}. Eligible new games: ${eligibleEntries.length}`);
 }
 
 main().catch((err) => {
-  console.error("Fatal error:", err);
+  console.error("Discovery script failed:", err);
   process.exit(1);
 });
