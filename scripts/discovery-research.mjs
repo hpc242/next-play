@@ -528,7 +528,6 @@ function makeDiscoveryEntry(game, apple, google) {
   };
 }
 
-// PHẦN BỔ SUNG ĐỂ FILE CHẠY ĐƯỢC HOÀN CHỈNH
 async function fetchArticles() {
   const articles = [];
   const seenUrls = new Set();
@@ -557,23 +556,122 @@ async function fetchArticles() {
   return articles;
 }
 
+async function sendReportEmail(reportDate, reportRows, verifiedCount) {
+  const smtpUser =
+    process.env.SMTP_USER ||
+    process.env.MAIL_USER ||
+    process.env.EMAIL_USER ||
+    process.env.GMAIL_USER;
+
+  const smtpPass =
+    process.env.SMTP_PASS ||
+    process.env.MAIL_PASS ||
+    process.env.EMAIL_PASS ||
+    process.env.GMAIL_APP_PASSWORD ||
+    process.env.SMTP_PASSWORD;
+
+  if (!smtpUser || !smtpPass) {
+    console.warn("Missing SMTP credentials in environment variables. Skipping email report.");
+    return;
+  }
+
+  const smtpHost = process.env.SMTP_HOST || "smtp.gmail.com";
+  const smtpPort = Number(process.env.SMTP_PORT || 465);
+
+  const transporter = nodemailer.createTransport({
+    host: smtpHost,
+    port: smtpPort,
+    secure: smtpPort === 465,
+    auth: {
+      user: smtpUser,
+      pass: smtpPass
+    }
+  });
+
+  const rowsHtml = reportRows.map(({ game, apple, google, decision }) => {
+    const statusBadge = decision.keep
+      ? `<span style="color:#16a34a;font-weight:bold;">KEPT</span>`
+      : `<span style="color:#dc2626;font-weight:bold;">EXCLUDED</span>`;
+
+    const iosInfo = apple?.listingFound
+      ? `<a href="${escapeHtml(apple.url)}">${escapeHtml(apple.status)}</a> (${escapeHtml(apple.country)})`
+      : escapeHtml(apple?.status || "NOT_FOUND");
+
+    const androidInfo = google?.listingFound
+      ? `<a href="${escapeHtml(google.url)}">${escapeHtml(google.status)}</a> (${escapeHtml(google.country)})`
+      : escapeHtml(google?.status || "NOT_FOUND");
+
+    const sourceLink = game.sourceUrl
+      ? `<br><a href="${escapeHtml(game.sourceUrl)}">${escapeHtml(game.sourceTitle || "Source")}</a>`
+      : "";
+
+    return `
+      <tr>
+        <td style="padding:8px;border:1px solid #ddd;">
+          <strong>${escapeHtml(game.title)}</strong><br>
+          <small>${escapeHtml(game.genre || "")} · ${escapeHtml(game.monetization || "")}</small>
+          ${sourceLink}
+        </td>
+        <td style="padding:8px;border:1px solid #ddd;">${escapeHtml(game.status)}<br><small>${escapeHtml(game.releaseDate || "Unknown")}</small></td>
+        <td style="padding:8px;border:1px solid #ddd;">${iosInfo}</td>
+        <td style="padding:8px;border:1px solid #ddd;">${androidInfo}</td>
+        <td style="padding:8px;border:1px solid #ddd;">${statusBadge}<br><small>${escapeHtml(decision.reason)}</small></td>
+      </tr>
+    `;
+  }).join("");
+
+  const htmlBody = `
+    <div style="font-family:sans-serif;line-height:1.5;color:#222;">
+      <h2>PriceScope Discovery Report — ${escapeHtml(reportDate)}</h2>
+      <p>Total candidates analyzed: <strong>${reportRows.length}</strong> | Verified &amp; saved: <strong>${verifiedCount}</strong></p>
+      <table style="border-collapse:collapse;width:100%;font-size:13px;">
+        <thead>
+          <tr style="background:#f3f4f6;text-align:left;">
+            <th style="padding:8px;border:1px solid #ddd;">Game</th>
+            <th style="padding:8px;border:1px solid #ddd;">AI Status / Date</th>
+            <th style="padding:8px;border:1px solid #ddd;">App Store</th>
+            <th style="padding:8px;border:1px solid #ddd;">Google Play</th>
+            <th style="padding:8px;border:1px solid #ddd;">Decision</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rowsHtml || `<tr><td colspan="5" style="padding:8px;border:1px solid #ddd;">No candidates found today.</td></tr>`}
+        </tbody>
+      </table>
+    </div>
+  `;
+
+  await transporter.sendMail({
+    from: `"PriceScope Discovery" <${smtpUser}>`,
+    to: REPORT_TO,
+    subject: `[PriceScope] Discovery Report (${reportDate}) — ${verifiedCount} games`,
+    html: htmlBody
+  });
+
+  console.log(`Report email sent successfully to ${REPORT_TO}`);
+}
+
 async function main() {
   const reportDate = getVietnamDate();
   console.log(`[${reportDate}] Starting mobile game discovery...`);
 
   const articles = await fetchArticles();
   console.log(`Fetched ${articles.length} unique articles.`);
-  if (!articles.length) return;
 
   const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
-  const prompt = buildResearchPrompt(articles.slice(0, 80), reportDate);
-  const response = await ai.models.generateContent({
-    model: GEMINI_MODEL,
-    contents: prompt
-  });
+  let candidates = [];
 
-  const parsed = extractJson(response.text);
-  const candidates = Array.isArray(parsed.games) ? parsed.games : [];
+  if (articles.length > 0) {
+    const prompt = buildResearchPrompt(articles.slice(0, 80), reportDate);
+    const response = await ai.models.generateContent({
+      model: GEMINI_MODEL,
+      contents: prompt
+    });
+
+    const parsed = extractJson(response.text);
+    candidates = Array.isArray(parsed.games) ? parsed.games : [];
+  }
+
   console.log(`Gemini extracted ${candidates.length} candidate games.`);
 
   const verifiedEntries = [];
@@ -596,6 +694,8 @@ async function main() {
   await fs.writeFile(DISCOVERY_FILE, JSON.stringify(verifiedEntries, null, 2), "utf8");
 
   console.log(`Saved ${verifiedEntries.length} verified games to ${DISCOVERY_FILE}`);
+
+  await sendReportEmail(reportDate, reportRows, verifiedEntries.length);
 }
 
 main().catch((err) => {
