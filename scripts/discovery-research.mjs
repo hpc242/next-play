@@ -17,6 +17,21 @@ const LANGUAGES = ["en", "es", "fr", "ja", "zh", "vi", "ru"];
 const FALLBACK_COVER = "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80";
 const COUNTRIES = ["us", "vn"];
 const RECENT_RELEASE_DAYS = 30;
+
+// Danh sách tag chuẩn (không trùng lặp)
+const ALLOWED_TAGS = [
+  "Action",
+  "RPG",
+  "Strategy",
+  "Roguelike",
+  "Puzzle",
+  "Simulation",
+  "Adventure",
+  "Arcade",
+  "Deckbuilding"
+];
+const DEFAULT_FALLBACK_TAG = "Action";
+
 const SEARCHES = [
   '"upcoming mobile games" iOS Android',
   '"coming to iOS" mobile game 2027',
@@ -59,6 +74,46 @@ function normalizeStoreTitle(value) {
 function titlesMatch(a, b) {
   const x = normalizeStoreTitle(a), y = normalizeStoreTitle(b);
   return Boolean(x && y && x === y);
+}
+
+function finalizeTag(candidateTag) {
+  const clean = cleanString(candidateTag);
+  const found = ALLOWED_TAGS.find((tag) => tag.toLowerCase() === clean.toLowerCase());
+  return found || DEFAULT_FALLBACK_TAG;
+}
+
+function normalizeGameTag(rawGenre, rawTag) {
+  const combined = `${cleanString(rawTag)} ${cleanString(rawGenre)}`.toLowerCase();
+
+  let matched = "";
+  if (/\b(deckbuilder|deck-builder|deckbuilding|deck\s*building|card|trading card|tcg)\b/.test(combined)) {
+    matched = "Deckbuilding";
+  } else if (/\b(roguelike|roguelite)\b/.test(combined)) {
+    matched = "Roguelike";
+  } else if (/\b(rpg|role[\s-]?playing|action rpg|jrpg|mmorpg)\b/.test(combined)) {
+    matched = "RPG";
+  } else if (/\b(strategy|tactical|tactics|4x|tower defense|auto battler)\b/.test(combined)) {
+    matched = "Strategy";
+  } else if (/\b(puzzle|match[\s-]?3|word|logic)\b/.test(combined)) {
+    matched = "Puzzle";
+  } else if (/\b(simulation|sim|management|tycoon|life sim|city builder)\b/.test(combined)) {
+    matched = "Simulation";
+  } else if (/\b(adventure|narrative|visual novel|story|mystery)\b/.test(combined)) {
+    matched = "Adventure";
+  } else if (/\b(arcade|rhythm|runner|casual|pinball)\b/.test(combined)) {
+    matched = "Arcade";
+  } else if (/\b(fighting|fighter|brawler|action|shooter|fps|tps|slash|platformer|combat|racing|race|driving)\b/.test(combined)) {
+    matched = "Action";
+  } else {
+    for (const allowed of ALLOWED_TAGS) {
+      if (combined.includes(allowed.toLowerCase())) {
+        matched = allowed;
+        break;
+      }
+    }
+  }
+
+  return finalizeTag(matched);
 }
 
 function localized(value = "") {
@@ -428,39 +483,16 @@ function buildResearchPrompt(articles, reportDate) {
     `${index + 1}. ${article.title}\nSource: ${article.source}\nPublished: ${article.published || "Unknown"}\nURL: ${article.link}\nSummary: ${article.summary}`
   ).join("\n\n");
   return `
-You are researching a broad international catalog of MOBILE VIDEO GAMES for iOS and Android.
+You are researching a broad international catalog of MOBILE VIDEO GAMES for iOS and Android from the provided news articles.
 
 REPORT DATE: ${reportDate}
-RECENT RELEASE WINDOW: A game that has already launched on iOS or Android is eligible only if its actual mobile release date is within the last ${RECENT_RELEASE_DAYS} days (including today).
+RECENT RELEASE WINDOW: Already-released mobile games are ideally within the last ${RECENT_RELEASE_DAYS} days of ${reportDate}.
 
-SCOPE:
-- Include games for iPhone/iPad (iOS) and Android phones/tablets.
-- Include every genre and business model: premium, free-to-play, gacha, subscription, ad-supported, indie, AAA, casual, strategy, RPG, roguelike, puzzle, simulation, etc.
-- Do not filter by personal taste, monetization, price, or genre.
-- Exclude PC/console-only games unless there is credible evidence of a mobile version.
-
-ELIGIBILITY — FOLLOW CAREFULLY:
-1. UPCOMING / NOT YET RELEASED:
-  - Include a mobile game if its iOS or Android release is still in the future, announced, planned, or awaiting a confirmed mobile launch.
-  - The announcement article may be old. Do NOT reject a game just because its article was published more than 30 days ago. The 30-day rule applies ONLY to games that have already released.
-  - Distinguish mobile launch dates from PC/console release dates.
-2. ALREADY RELEASED:
-  - Include only if the actual iOS or Android release date is known and falls between ${reportDate} and 30 days before ${reportDate}.
-  - Exclude games released more than 30 days before the report date, even if an article about them was published recently.
-  - Do not use the article publication date as the game release date.
-3. UNCERTAIN:
-  - Do not invent a release date, year, platform, store listing, app ID, package ID, or URL.
-  - If a game plausibly has an upcoming mobile launch but the exact date is unknown, it may be included with releaseDate "Unknown" and a clear explanation.
-  - If you cannot establish that an already released game is within the 30-day window, do not present it as a recent release.
-
-RESEARCH QUALITY:
-- Prefer official developer/publisher announcements, official store listings, and reputable mobile gaming publications.
-- Verify that each candidate is a distinct game and is actually relevant to iOS or Android.
-- Do not confuse similarly named games, DLC, expansions, ports, or sequels.
-- Avoid duplicate articles about the same game.
-- Be broad and international; do not focus only on one country.
-- Include a useful source URL for every candidate.
-- Include store URLs only when they are official and exact.
+IMPORTANT REPORTING BEHAVIOR:
+- Extract ALL distinct mobile game candidates mentioned in the articles (upcoming, recent releases, older releases, or uncertain mobile titles) so the human reviewer can see both eligible and ineligible games in the review table.
+- Do NOT drop a game from "games" just because it might be older than 30 days or has an unclear date; still state its exact status and releaseDate accurately so the filter can evaluate it.
+- Exclude pure PC/console-only games that have zero mention or evidence of iOS/Android.
+- For "tag", choose the single closest category from: ${ALLOWED_TAGS.join(", ")}.
 
 Return ONLY valid JSON, no markdown fences, in this exact shape:
 {
@@ -468,9 +500,10 @@ Return ONLY valid JSON, no markdown fences, in this exact shape:
     {
       "title": "Official game title",
       "platforms": ["iOS", "Android"],
-      "status": "UPCOMING or RECENT_RELEASE",
-      "releaseDate": "YYYY-MM-DD or a clearly stated window or Unknown",
+      "status": "UPCOMING or RECENT_RELEASE or OLD_RELEASE or UNCERTAIN",
+      "releaseDate": "YYYY-MM-DD or window or Unknown",
       "genre": "Short genre description",
+      "tag": "One of: ${ALLOWED_TAGS.join(" / ")}",
       "monetization": "Premium / Free-to-play / Ads / Subscription / Unknown",
       "description": "One or two factual sentences",
       "sourceTitle": "Article or announcement title",
@@ -481,7 +514,7 @@ Return ONLY valid JSON, no markdown fences, in this exact shape:
       "androidPackage": "Exact package name or empty",
       "coverUrl": "Official cover image URL or empty",
       "confidence": "High / Medium / Low",
-      "verification": "Explain the evidence for mobile eligibility and timing. For released games, state the actual mobile release date and why it is within 30 days."
+      "verification": "Explain mobile eligibility and release date evidence."
     }
   ]
 }
@@ -546,7 +579,7 @@ function getReleaseDecision(game, apple, google, reportDate) {
     return { keep: false, reason: "Excluded: store indicates released, but no reliable full mobile release date proves it is within 30 days." };
   }
 
-  return { keep: true, reason: "Timing is uncertain; retained for human review rather than assumed to be an old release." };
+  return { keep: true, reason: "Timing is uncertain; retained for review." };
 }
 
 function makeDiscoveryEntry(game, apple, google, steam) {
@@ -562,14 +595,14 @@ function makeDiscoveryEntry(game, apple, google, steam) {
     normalizeUrl(steam?.cover) ||
     FALLBACK_COVER;
   const dateText = cleanString(game.releaseDate) || "Release date TBA";
-  const statusTag = game.status === "RECENT_RELEASE" ? "NEW RELEASE" : "COMING SOON";
+  const normalizedTag = normalizeGameTag(game.genre, game.tag);
   const platformText = (Array.isArray(game.platforms) ? game.platforms : []).join(" · ");
   const date = platformText ? `${dateText} (${platformText})` : dateText;
 
   return {
     title: cleanString(game.title),
     genre: localized(game.genre || "Mobile game"),
-    tag: localized(statusTag),
+    tag: localized(normalizedTag),
     date: localized(date),
     cover,
     fallbackCover: FALLBACK_COVER,
@@ -610,6 +643,7 @@ function buildJsonReport(reportDate, reportRows, eligibleEntries) {
       aiStatus: cleanString(game.status),
       releaseDate: cleanString(game.releaseDate),
       genre: cleanString(game.genre),
+      normalizedTag: normalizeGameTag(game.genre, game.tag),
       monetization: cleanString(game.monetization),
       confidence: cleanString(game.confidence),
       steamRating: cleanString(steam?.ratingText),
@@ -701,11 +735,12 @@ async function sendReportEmail(reportDate, reportRows, eligibleEntries, jsonRepo
 
   const eligibleJsonString = JSON.stringify(eligibleEntries, null, 2);
 
-  // Hiển thị TẤT CẢ game (cả KEPT và EXCLUDED) trong bảng để dễ rà lại
   const rowsHtml = reportRows.map(({ game, apple, google, steam, decision }) => {
     const statusBadge = decision.keep
       ? `<span style="color:#16a34a;font-weight:bold;">KEPT</span>`
       : `<span style="color:#dc2626;font-weight:bold;">EXCLUDED</span>`;
+
+    const normalizedTag = normalizeGameTag(game.genre, game.tag);
 
     const iosInfo = apple?.listingFound
       ? `<a href="${escapeHtml(apple.url)}">${escapeHtml(apple.status)}</a> (${escapeHtml(apple.country)})`
@@ -727,7 +762,7 @@ async function sendReportEmail(reportDate, reportRows, eligibleEntries, jsonRepo
       <tr>
         <td style="padding:8px;border:1px solid #ddd;">
           <strong>${escapeHtml(game.title)}</strong><br>
-          <small>${escapeHtml(game.genre || "")} · ${escapeHtml(game.monetization || "")}</small>
+          <small>${escapeHtml(game.genre || "")} · Tag: <b>${escapeHtml(normalizedTag)}</b> · ${escapeHtml(game.monetization || "")}</small>
           ${steamInfo}
           ${sourceLink}
         </td>
@@ -743,8 +778,8 @@ async function sendReportEmail(reportDate, reportRows, eligibleEntries, jsonRepo
     <div style="font-family:sans-serif;line-height:1.5;color:#222;">
       <h2>PriceScope Discovery Report — ${escapeHtml(reportDate)}</h2>
       <p>
-        Total candidates (all shown in table): <strong>${reportRows.length}</strong> |
-        Eligible for JSON: <strong>${eligibleEntries.length}</strong>
+        All games listed in table (KEPT + EXCLUDED): <strong>${reportRows.length}</strong> |
+        Eligible games in JSON below: <strong>${eligibleEntries.length}</strong>
       </p>
       <table style="border-collapse:collapse;width:100%;font-size:13px;">
         <thead>
@@ -761,7 +796,7 @@ async function sendReportEmail(reportDate, reportRows, eligibleEntries, jsonRepo
         </tbody>
       </table>
 
-      <h3 style="margin-top:24px;">JSON chỉ gồm game đủ điều kiện (copy dán vào discovery.json)</h3>
+      <h3 style="margin-top:24px;">JSON chỉ gồm ${eligibleEntries.length} game đủ điều kiện (copy dán vào discovery.json)</h3>
       <pre style="background:#f6f8fa;padding:12px;border:1px solid #d0d7de;border-radius:6px;font-size:12px;white-space:pre-wrap;word-break:break-word;">${escapeHtml(eligibleJsonString)}</pre>
     </div>
   `;
