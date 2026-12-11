@@ -10,6 +10,7 @@ const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, "..");
 const DISCOVERY_FILE = path.join(ROOT, process.env.DISCOVERY_FILE || "discovery.json");
 const REPORT_DIR = path.join(ROOT, "reports", "daily");
+const LATEST_REPORT_FILE = path.join(ROOT, "reports", "latest.json");
 const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
 const REPORT_TO = process.env.REPORT_TO || "hiepphamct@gmail.com";
 const LANGUAGES = ["en", "es", "fr", "ja", "zh", "vi", "ru"];
@@ -528,6 +529,58 @@ function makeDiscoveryEntry(game, apple, google) {
   };
 }
 
+function buildJsonReport(reportDate, reportRows, verifiedEntries) {
+  const keptCount = reportRows.filter((row) => row.decision?.keep).length;
+  const excludedCount = reportRows.length - keptCount;
+  const appleFoundCount = reportRows.filter((row) => row.apple?.listingFound).length;
+  const googleFoundCount = reportRows.filter((row) => row.google?.listingFound).length;
+
+  return {
+    reportDate,
+    generatedAt: new Date().toISOString(),
+    summary: {
+      totalCandidates: reportRows.length,
+      kept: keptCount,
+      excluded: excludedCount,
+      savedToDiscovery: verifiedEntries.length,
+      appleFound: appleFoundCount,
+      googleFound: googleFoundCount
+    },
+    discoveryEntries: verifiedEntries,
+    items: reportRows.map(({ game, apple, google, decision }) => ({
+      title: cleanString(game.title),
+      platforms: Array.isArray(game.platforms) ? game.platforms : [],
+      aiStatus: cleanString(game.status),
+      releaseDate: cleanString(game.releaseDate),
+      genre: cleanString(game.genre),
+      monetization: cleanString(game.monetization),
+      confidence: cleanString(game.confidence),
+      sourceTitle: cleanString(game.sourceTitle),
+      sourceUrl: normalizeUrl(game.sourceUrl),
+      decision: {
+        keep: Boolean(decision?.keep),
+        reason: cleanString(decision?.reason)
+      },
+      apple: {
+        listingFound: Boolean(apple?.listingFound),
+        status: cleanString(apple?.status),
+        id: cleanString(apple?.id),
+        country: cleanString(apple?.country),
+        url: normalizeUrl(apple?.url),
+        evidence: cleanString(apple?.evidence)
+      },
+      google: {
+        listingFound: Boolean(google?.listingFound),
+        status: cleanString(google?.status),
+        id: cleanString(google?.id),
+        country: cleanString(google?.country),
+        url: normalizeUrl(google?.url),
+        evidence: cleanString(google?.evidence)
+      }
+    }))
+  };
+}
+
 async function fetchArticles() {
   const articles = [];
   const seenUrls = new Set();
@@ -556,7 +609,7 @@ async function fetchArticles() {
   return articles;
 }
 
-async function sendReportEmail(reportDate, reportRows, verifiedCount) {
+async function sendReportEmail(reportDate, reportRows, verifiedEntries, jsonReport) {
   const smtpUser =
     process.env.SMTP_USER ||
     process.env.MAIL_USER ||
@@ -587,6 +640,8 @@ async function sendReportEmail(reportDate, reportRows, verifiedCount) {
       pass: smtpPass
     }
   });
+
+  const discoveryJsonString = JSON.stringify(verifiedEntries, null, 2);
 
   const rowsHtml = reportRows.map(({ game, apple, google, decision }) => {
     const statusBadge = decision.keep
@@ -623,7 +678,7 @@ async function sendReportEmail(reportDate, reportRows, verifiedCount) {
   const htmlBody = `
     <div style="font-family:sans-serif;line-height:1.5;color:#222;">
       <h2>PriceScope Discovery Report — ${escapeHtml(reportDate)}</h2>
-      <p>Total candidates analyzed: <strong>${reportRows.length}</strong> | Verified &amp; saved: <strong>${verifiedCount}</strong></p>
+      <p>Total candidates analyzed: <strong>${reportRows.length}</strong> | Verified &amp; saved: <strong>${verifiedEntries.length}</strong></p>
       <table style="border-collapse:collapse;width:100%;font-size:13px;">
         <thead>
           <tr style="background:#f3f4f6;text-align:left;">
@@ -638,17 +693,33 @@ async function sendReportEmail(reportDate, reportRows, verifiedCount) {
           ${rowsHtml || `<tr><td colspan="5" style="padding:8px;border:1px solid #ddd;">No candidates found today.</td></tr>`}
         </tbody>
       </table>
+
+      <h3 style="margin-top:24px;">JSON cho discovery.json (copy dán trực tiếp)</h3>
+      <pre style="background:#f6f8fa;padding:12px;border:1px solid #d0d7de;border-radius:6px;font-size:12px;white-space:pre-wrap;word-break:break-word;">${escapeHtml(discoveryJsonString)}</pre>
     </div>
   `;
 
   await transporter.sendMail({
     from: `"PriceScope Discovery" <${smtpUser}>`,
     to: REPORT_TO,
-    subject: `[PriceScope] Discovery Report (${reportDate}) — ${verifiedCount} games`,
-    html: htmlBody
+    subject: `[PriceScope] Discovery Report (${reportDate}) — ${verifiedEntries.length} games`,
+    html: htmlBody,
+    attachments: [
+      {
+        filename: `discovery-${reportDate}.json`,
+        content: discoveryJsonString,
+        contentType: "application/json"
+      },
+      {
+        filename: `discovery-report-${reportDate}.json`,
+        content: JSON.stringify(jsonReport, null, 2),
+        contentType: "application/json"
+      }
+    ]
   });
 
   console.log(`Report email sent successfully to ${REPORT_TO}`);
+  console.log("\n=== DISCOVERY JSON START ===\n" + discoveryJsonString + "\n=== DISCOVERY JSON END ===\n");
 }
 
 async function main() {
@@ -688,14 +759,17 @@ async function main() {
     }
   }
 
+  const jsonReport = buildJsonReport(reportDate, reportRows, verifiedEntries);
+
   await fs.mkdir(REPORT_DIR, { recursive: true });
   const reportPath = path.join(REPORT_DIR, `${reportDate}.json`);
-  await fs.writeFile(reportPath, JSON.stringify({ reportDate, results: reportRows }, null, 2), "utf8");
+  await fs.writeFile(reportPath, JSON.stringify(jsonReport, null, 2), "utf8");
+  await fs.writeFile(LATEST_REPORT_FILE, JSON.stringify(jsonReport, null, 2), "utf8");
   await fs.writeFile(DISCOVERY_FILE, JSON.stringify(verifiedEntries, null, 2), "utf8");
 
-  console.log(`Saved ${verifiedEntries.length} verified games to ${DISCOVERY_FILE}`);
+  console.log(`Saved ${verifiedEntries.length} verified games to ${DISCOVERY_FILE} and report to ${reportPath}`);
 
-  await sendReportEmail(reportDate, reportRows, verifiedEntries.length);
+  await sendReportEmail(reportDate, reportRows, verifiedEntries, jsonReport);
 }
 
 main().catch((err) => {
