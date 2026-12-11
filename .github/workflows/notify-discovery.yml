@@ -1,4 +1,3 @@
-
 name: Notify on discovery.json Update
 
 on:
@@ -95,26 +94,28 @@ jobs:
           for (const game of newGames) {
             const title = String(game.title).trim();
 
+            const rawTag =
+              typeof game.tag === "string"
+                ? game.tag
+                : (game.tag?.en || "");
+
             const rawGenre =
               typeof game.genre === "string"
                 ? game.genre
                 : (game.genre?.en || "");
 
-            const tagText =
-              typeof game.tag === "string"
-                ? game.tag
-                : (game.tag?.en || "NEW");
-
+            const tagText = rawTag || "NEW";
             const dateText =
               typeof game.date === "string"
                 ? game.date
                 : (game.date?.en || "");
 
-            const detailLine = [rawGenre, dateText]
+            const detailLine = [rawTag, rawGenre, dateText]
               .filter(Boolean)
               .join(" · ");
 
-            const parts = rawGenre
+            const topicSource = rawTag || rawGenre;
+            const parts = topicSource
               .split(/[·,|/]+/)
               .map((s) => s.trim())
               .filter(Boolean);
@@ -124,7 +125,7 @@ jobs:
             ];
 
             console.log(
-              `New game "${title}" -> genre "${rawGenre}" -> topics:`,
+              `New game "${title}" -> tag "${rawTag}", genre "${rawGenre}" -> topics:`,
               topics
             );
 
