@@ -185,14 +185,50 @@ jobs:
             const outPath = process.env.ENRICHED_CANDIDATES_FILE || "/tmp/discovery-enriched-candidates.json";
             const maxBatch = Number(process.env.MAX_BATCH_GAMES || 8);
 
+            const ALLOWED_TAGS = [
+              "Action",
+              "RPG",
+              "Strategy",
+              "Roguelike",
+              "Puzzle",
+              "Simulation",
+              "Adventure",
+              "Arcade",
+              "Deckbuilding"
+            ];
+
             function normalizeGenreTag(raw = "", genres = []) {
               const hay = `${raw} ${(genres || []).join(" ")}`.toLowerCase();
-              if (hay.includes("rpg") || hay.includes("role-playing")) return "Role-Playing (RPG)";
-              if (hay.includes("strategy") || hay.includes("tactical") || hay.includes("roguelike")) return "Strategy";
-              if (hay.includes("simulation") || hay.includes("sim")) return "Simulation";
-              if (hay.includes("puzzle")) return "Puzzle";
-              if (hay.includes("sport") || hay.includes("racing")) return "Sports & Racing";
-              if (hay.includes("adventure")) return "Adventure";
+              if (/\b(deckbuilder|deck-builder|deckbuilding|deck\s*building|card|trading card|tcg)\b/.test(hay)) {
+                return "Deckbuilding";
+              }
+              if (/\b(roguelike|roguelite)\b/.test(hay)) {
+                return "Roguelike";
+              }
+              if (/\b(rpg|role[\s-]?playing|action rpg|jrpg|mmorpg)\b/.test(hay)) {
+                return "RPG";
+              }
+              if (/\b(strategy|tactical|tactics|4x|tower defense|auto battler)\b/.test(hay)) {
+                return "Strategy";
+              }
+              if (/\b(simulation|sim|management|tycoon|life sim|city builder)\b/.test(hay)) {
+                return "Simulation";
+              }
+              if (/\b(puzzle|match[\s-]?3|word|logic)\b/.test(hay)) {
+                return "Puzzle";
+              }
+              if (/\b(adventure|narrative|visual novel|story|mystery)\b/.test(hay)) {
+                return "Adventure";
+              }
+              if (/\b(arcade|rhythm|runner|casual|pinball)\b/.test(hay)) {
+                return "Arcade";
+              }
+              if (/\b(fighting|fighter|brawler|action|shooter|fps|tps|slash|platformer|combat|sport|racing|race|driving)\b/.test(hay)) {
+                return "Action";
+              }
+              for (const tag of ALLOWED_TAGS) {
+                if (hay.includes(tag.toLowerCase())) return tag;
+              }
               return "Action";
             }
 
