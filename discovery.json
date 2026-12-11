@@ -652,65 +652,6 @@
       },
       "isHero": false
     },
-    {
-    "title": "OKU",
-    "genre": {
-      "en": "Adventure",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "tag": {
-      "en": "COMING SOON",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "genreTag": "Adventure",
-    "date": {
-      "en": "2027 (Android)",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3590650/header.jpg",
-    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-    "rating": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "steamAppId": "3590650",
-    "iosAppId": "6805218244",
-    "androidPackage": "de.BRG.OKU",
-    "query": "OKU",
-    "storeUrl": "https://play.google.com/store/apps/details?id=de.BRG.OKU",
-    "iosStoreUrl": "https://apps.apple.com/us/app/oku/id6805218244?uo=4",
-    "googlePlayUrl": "https://play.google.com/store/apps/details?id=de.BRG.OKU",
-    "appStoreUrl": "https://apps.apple.com/us/app/oku/id6805218244?uo=4",
-    "linkStatus": {
-      "en": "Available",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "isHero": false,
       {
       "title": "Caves of Qud",
       "isHero": false,
