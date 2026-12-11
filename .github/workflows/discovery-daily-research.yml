@@ -1,0 +1,51 @@
+
+name: Daily Mobile Game Discovery Research
+
+on:
+  schedule:
+    # 05:00 Vietnam time = 22:00 UTC
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: discovery-daily-research
+  cancel-in-progress: false
+
+jobs:
+  research-and-email:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm install --no-save @google/genai nodemailer rss-parser
+
+      - name: Research mobile games and send report
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-2.5-flash
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASS: ${{ secrets.SMTP_PASS }}
+          REPORT_TO: hiepphamct@gmail.com
+          DISCOVERY_FILE: discovery.json
+        run: node scripts/discovery-research.mjs
+
+      - name: Save report as workflow artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: discovery-daily-report-${{ github.run_number }}
+          path: reports/daily/
+          if-no-files-found: ignore
+          retention-days: 30
