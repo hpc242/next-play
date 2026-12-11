@@ -91,6 +91,8 @@ jobs:
               .replace(/[^a-z0-9]+/g, "_")
               .replace(/^_+|_+$/g, "");
 
+          const todayIso = new Date().toISOString().slice(0, 10);
+
           for (const game of newGames) {
             const title = String(game.title).trim();
 
@@ -106,13 +108,22 @@ jobs:
                   ? game.genre
                   : (game.genre?.en || "");
 
-            const tagText = rawTag || "NEW";
             const dateText =
               typeof game.date === "string"
                 ? game.date
                 : (game.date?.en || "");
 
-            const detailLine = [rawTag, rawGenre, dateText]
+            const dateMatch = dateText.match(/\b(20\d{2}-\d{2}-\d{2})\b/);
+            let effectiveTag = rawTag || "NEW";
+            if (dateMatch) {
+              effectiveTag =
+                dateMatch[1] <= todayIso
+                  ? "RELEASED"
+                  : (rawTag || "PRE-ORDER");
+            }
+
+            const tagText = effectiveTag;
+            const detailLine = [tagText, rawGenre, dateText]
               .filter(Boolean)
               .join(" · ");
 
@@ -127,7 +138,7 @@ jobs:
             ];
 
             console.log(
-              `New game "${title}" -> tag "${rawTag}", genre "${rawGenre}" -> topics:`,
+              `New game "${title}" -> rawTag "${rawTag}", effectiveTag "${tagText}", genre "${rawGenre}" -> topics:`,
               topics
             );
 
@@ -139,7 +150,7 @@ jobs:
               steamAppId: String(game.steamAppId || ""),
               iosAppId: String(game.iosAppId || ""),
               androidPackage: String(game.androidPackage || ""),
-              releaseDate: String(game.releaseDate || ""),
+              releaseDate: String(game.releaseDate || dateText || ""),
             };
 
             for (const topic of topics) {
