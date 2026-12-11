@@ -480,7 +480,7 @@
       "iosStoreUrl": "https://apps.apple.com/us/app/planet-of-lana-ii/id6786351662",
       "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.snapbreak.planetoflana2",
       "appStoreUrl": "https://apps.apple.com/us/app/planet-of-lana-ii/id6786351662",
-      "isHero": true
+      "isHero": false
     },
     {
       "title": "DCKO",
@@ -532,6 +532,66 @@
       "appStoreUrl": "",
       "isHero": false
     },
+    {
+    "title": "Petit Planet",
+    "genre": {
+      "en": "Simulation",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "tag": {
+      "en": "PRE-ORDER",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "genreTag": "Simulation",
+    "date": {
+      "en": "2026-12-06 (iOS · Android)",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "cover": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/a7/25/1b/a7251bb7-66c6-f4f9-53db-052f4b7daddd/Placeholder.mill/1200x630wa.jpg",
+    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+    "rating": {
+      "en": "",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "steamAppId": "",
+    "iosAppId": "6776621908",
+    "androidPackage": "com.HoYoverse.Planet",
+    "query": "Petit Planet",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.HoYoverse.Planet",
+    "iosStoreUrl": "https://apps.apple.com/us/app/petit-planet/id6776621908?uo=4",
+    "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.HoYoverse.Planet",
+    "appStoreUrl": "https://apps.apple.com/us/app/petit-planet/id6776621908?uo=4",
+    "linkStatus": {
+      "en": "Available",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "isHero": true
+  },
     {
       "title": "Caves of Qud",
       "isHero": false,
