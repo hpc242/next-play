@@ -33,20 +33,43 @@ jobs:
 
           node --input-type=module - <<'EOF'
           import { execSync } from "node:child_process";
-          import admin from "firebase-admin";
+          import {
+            initializeApp,
+            getApps,
+            cert,
+          } from "firebase-admin/app";
+          import { getMessaging } from "firebase-admin/messaging";
 
+          // 1. Initialize Firebase Admin
           const rawKey = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+
           if (!rawKey) {
             throw new Error("Missing FIREBASE_SERVICE_ACCOUNT_JSON secret");
           }
 
-          if (!admin.apps.length) {
-            admin.initializeApp({
-              credential: admin.credential.cert(JSON.parse(rawKey)),
-            });
+          let serviceAccount;
+
+          try {
+            serviceAccount = JSON.parse(rawKey);
+          } catch (error) {
+            throw new Error(
+              `Invalid Firebase service account JSON: ${error.message}`
+            );
           }
 
-          let prevRaw = "{}";
+          const app = getApps().length
+            ? getApps()[0]
+            : initializeApp({
+                credential: cert(serviceAccount),
+              });
+
+          const messaging = getMessaging(app);
+
+          console.log("Firebase Admin initialized successfully.");
+
+          // 2. Read previous and current discovery.json
+          let prevRaw;
+
           try {
             prevRaw = execSync("git show HEAD~1:discovery.json", {
               encoding: "utf8",
@@ -71,22 +94,34 @@ jobs:
             ? currData
             : (currData.games || []);
 
+          // 3. Detect new game titles
           const prevTitles = new Set(
             prevGames
               .map((g) => (g?.title || "").trim().toLowerCase())
               .filter(Boolean)
           );
 
+          const seenTitles = new Set();
+
           const newGames = currGames.filter((g) => {
             const title = (g?.title || "").trim().toLowerCase();
-            return title && !prevTitles.has(title);
+
+            if (!title || prevTitles.has(title) || seenTitles.has(title)) {
+              return false;
+            }
+
+            seenTitles.add(title);
+            return true;
           });
+
+          console.log(`Detected ${newGames.length} new game(s).`);
 
           if (newGames.length === 0) {
             console.log("No new game titles detected.");
             process.exit(0);
           }
 
+          // 4. Helpers
           const toTopic = (part) =>
             "genre_" +
             String(part || "")
@@ -95,7 +130,6 @@ jobs:
               .replace(/[^a-z0-9]+/g, "_")
               .replace(/^_+|_+$/g, "");
 
-          // Supports both strings and arrays of genres.
           const splitGenres = (value) => {
             const values = Array.isArray(value) ? value : [value];
 
@@ -108,6 +142,7 @@ jobs:
 
           const todayIso = new Date().toISOString().slice(0, 10);
 
+          // 5. Send notifications
           for (const game of newGames) {
             const title = String(game.title).trim();
 
@@ -116,8 +151,7 @@ jobs:
                 ? game.tag
                 : (game.tag?.en || "");
 
-            // Combine genreTag and genre.en.
-            // This supports multiple genres without breaking old entries.
+            // Combine genreTag and genre.en
             const genreValues = [
               ...splitGenres(game.genreTag),
               ...splitGenres(
@@ -130,7 +164,6 @@ jobs:
               .filter(Boolean);
 
             const genreParts = [...new Set(genreValues)];
-
             const rawGenre = genreParts.join(", ");
 
             const dateText =
@@ -138,7 +171,9 @@ jobs:
                 ? game.date
                 : (game.date?.en || "");
 
-            const dateMatch = dateText.match(/\b(20\d{2}-\d{2}-\d{2})\b/);
+            const dateMatch = dateText.match(
+              /\b(20\d{2}-\d{2}-\d{2})\b/
+            );
 
             let effectiveTag = rawTag || "NEW";
 
@@ -155,8 +190,7 @@ jobs:
               .filter(Boolean)
               .join(" · ");
 
-            // Use every genre as a notification topic.
-            // Fall back to rawTag only if no genre exists.
+            // Use every genre as a notification topic
             const topicParts = genreParts.length
               ? genreParts
               : splitGenres(rawTag);
@@ -177,8 +211,16 @@ jobs:
             );
 
             if (topics.length === 0) {
-              console.log(`No valid topics for "${title}", skipping FCM.`);
+              console.log(
+                `No valid topics for "${title}", skipping FCM.`
+              );
               continue;
+            }
+
+            if (topics.length > 5) {
+              throw new Error(
+                `"${title}" has ${topics.length} topics. FCM conditions support a maximum of 5.`
+              );
             }
 
             const data = {
@@ -188,16 +230,17 @@ jobs:
               steamAppId: String(game.steamAppId || ""),
               iosAppId: String(game.iosAppId || ""),
               androidPackage: String(game.androidPackage || ""),
-              releaseDate: String(game.releaseDate || dateText || ""),
+              releaseDate: String(
+                game.releaseDate || dateText || ""
+              ),
             };
 
-            // One notification for subscribers of ANY listed topic.
-            // Subscribers of multiple topics still receive only one.
+            // One notification for subscribers of ANY listed topic
             const condition = topics
               .map((topic) => `'${topic}' in topics`)
               .join(" || ");
 
-            const msgId = await admin.messaging().send({
+            const message = {
               condition,
               notification: {
                 title: `${title} — ${tagText}`,
@@ -209,11 +252,16 @@ jobs:
               android: {
                 priority: "high",
               },
-            });
+            };
+
+            const msgId = await messaging.send(message);
 
             console.log(
-              `Sent "${title}" to condition: ${condition}`,
-              msgId
+              `Successfully sent "${title}"`,
+              `Condition: ${condition}`,
+              `Message ID: ${msgId}`
             );
           }
+
+          console.log("All FCM notifications processed successfully.");
           EOF
