@@ -952,67 +952,52 @@
       },
       "isHero": false
     },
-     {
-      "title": "Pocket Legend: Inventory",
-      "genre": {
-        "en": "Strategy · Roguelike",
-        "es": "Strategy · Roguelike",
-        "fr": "Strategy · Roguelike",
-        "ja": "Strategy · Roguelike",
-        "zh": "Strategy · Roguelike",
-        "vi": "Chiến thuật · Roguelike",
-        "ru": "Strategy · Roguelike"
-      },
-      "tag": {
-        "en": "COMING SOON",
-        "es": "PRÓXIMAMENTE",
-        "fr": "BIENTÔT DISPONIBLE",
-        "ja": "近日配信予定",
-        "zh": "即将推出",
-        "vi": "Sắp ra mắt",
-        "ru": "СКОРО"
-      },
-      "genreTag": "Strategy · Roguelike",
-      "date": {
-        "en": "2026-12-10 (iOS)",
-        "es": "2026-12-10 (iOS)",
-        "fr": "2026-12-10 (iOS)",
-        "ja": "2026-12-10 (iOS)",
-        "zh": "2026-12-10 (iOS)",
-        "vi": "2026-12-10 (iOS)",
-        "ru": "2026-12-10 (iOS)"
-      },
-      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3129790/header.jpg",
-      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-      "rating": {
-        "en": "Steam: 88% Very Positive",
-        "es": "Steam: 88% Muy positivas",
-        "fr": "Steam : 88% Très positive",
-        "ja": "Steam: 88% 非常に好評",
-        "zh": "Steam: 88% 特别好评",
-        "vi": "Steam: 88% Rất tích cực",
-        "ru": "Steam: 88% Очень положительные"
-      },
-      "steamAppId": "3129790",
-      "iosAppId": "6844351050",
-      "androidPackage": "",
-      "query": "Pocket Legend: Inventory",
-      "storeUrl": "",
-      "iosStoreUrl": "https://apps.apple.com/us/app/pocket-legend-inventory/id6844351050?uo=4",
-      "googlePlayUrl": "",
-      "appStoreUrl": "https://apps.apple.com/us/app/pocket-legend-inventory/id6844351050?uo=4",
-      "linkStatus": {
-        "en": "Available",
-        "es": "Disponible",
-        "fr": "Disponible",
-        "ja": "配信中",
-        "zh": "已上线",
-        "vi": "Có sẵn",
-        "ru": "Доступно"
-      },
-      "isHero": false
-    },
-       {
+    {
+  "genre": [
+    "Strategy",
+    "Roguelike"
+  ],
+  "genreTag": "Strategy · Roguelike",
+  "date": {
+    "en": "2026-12-10 (iOS)",
+    "es": "2026-12-10 (iOS)",
+    "fr": "2026-12-10 (iOS)",
+    "ja": "2026-12-10 (iOS)",
+    "zh": "2026-12-10 (iOS)",
+    "vi": "2026-12-10 (iOS)",
+    "ru": "2026-12-10 (iOS)"
+  },
+  "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3129790/header.jpg",
+  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+  "rating": {
+    "en": "Steam: 88% Very Positive",
+    "es": "Steam: 88% Muy positivas",
+    "fr": "Steam : 88% Très positive",
+    "ja": "Steam: 88% 非常に好評",
+    "zh": "Steam: 88% 特别好评",
+    "vi": "Steam: 88% Rất tích cực",
+    "ru": "Steam: 88% Очень положительные"
+  },
+  "steamAppId": "3129790",
+  "iosAppId": "6844351050",
+  "androidPackage": "",
+  "query": "Pocket Legend: Inventory",
+  "storeUrl": "",
+  "iosStoreUrl": "https://apps.apple.com/us/app/pocket-legend-inventory/id6844351050?uo=4",
+  "googlePlayUrl": "",
+  "appStoreUrl": "https://apps.apple.com/us/app/pocket-legend-inventory/id6844351050?uo=4",
+  "linkStatus": {
+    "en": "Available",
+    "es": "Disponible",
+    "fr": "Disponible",
+    "ja": "配信中",
+    "zh": "已上线",
+    "vi": "Có sẵn",
+    "ru": "Доступно"
+  },
+  "isHero": false
+},
+    {
       "title": "Caves of Qud",
       "isHero": false,
       "genre": {
