@@ -1,3 +1,4 @@
+
 name: Notify on discovery.json Update
 
 on:
@@ -19,7 +20,10 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "24"
+
+      - name: Validate discovery.json
+        run: jq empty discovery.json
 
       - name: Detect new games and send FCM topic notifications
         env:
@@ -91,6 +95,17 @@ jobs:
               .replace(/[^a-z0-9]+/g, "_")
               .replace(/^_+|_+$/g, "");
 
+          // Supports both strings and arrays of genres.
+          const splitGenres = (value) => {
+            const values = Array.isArray(value) ? value : [value];
+
+            return values.flatMap((item) =>
+              typeof item === "string"
+                ? item.split(/[·,|/]+/)
+                : []
+            );
+          };
+
           const todayIso = new Date().toISOString().slice(0, 10);
 
           for (const game of newGames) {
@@ -101,12 +116,22 @@ jobs:
                 ? game.tag
                 : (game.tag?.en || "");
 
-            const rawGenre =
-              typeof game.genreTag === "string" && game.genreTag.trim()
-                ? game.genreTag.trim()
-                : typeof game.genre === "string"
+            // Combine genreTag and genre.en.
+            // This supports multiple genres without breaking old entries.
+            const genreValues = [
+              ...splitGenres(game.genreTag),
+              ...splitGenres(
+                typeof game.genre === "string"
                   ? game.genre
-                  : (game.genre?.en || "");
+                  : game.genre?.en
+              ),
+            ]
+              .map((s) => s.trim())
+              .filter(Boolean);
+
+            const genreParts = [...new Set(genreValues)];
+
+            const rawGenre = genreParts.join(", ");
 
             const dateText =
               typeof game.date === "string"
@@ -114,7 +139,9 @@ jobs:
                 : (game.date?.en || "");
 
             const dateMatch = dateText.match(/\b(20\d{2}-\d{2}-\d{2})\b/);
+
             let effectiveTag = rawTag || "NEW";
+
             if (dateMatch) {
               effectiveTag =
                 dateMatch[1] <= todayIso
@@ -123,26 +150,37 @@ jobs:
             }
 
             const tagText = effectiveTag;
+
             const detailLine = [tagText, rawGenre, dateText]
               .filter(Boolean)
               .join(" · ");
 
-            const topicSource = rawGenre || rawTag;
-            const parts = topicSource
-              .split(/[·,|/]+/)
-              .map((s) => s.trim())
-              .filter(Boolean);
+            // Use every genre as a notification topic.
+            // Fall back to rawTag only if no genre exists.
+            const topicParts = genreParts.length
+              ? genreParts
+              : splitGenres(rawTag);
 
             const topics = [
-              ...new Set(parts.map(toTopic).filter((t) => t.length > 6)),
+              ...new Set(
+                topicParts
+                  .map(toTopic)
+                  .filter((t) => t.length > 6)
+              ),
             ];
 
             console.log(
-              `New game "${title}" -> rawTag "${rawTag}", effectiveTag "${tagText}", genre "${rawGenre}" -> topics:`,
+              `New game "${title}" -> genres:`,
+              genreParts,
+              "-> topics:",
               topics
             );
 
-            // FCM data values must all be strings.
+            if (topics.length === 0) {
+              console.log(`No valid topics for "${title}", skipping FCM.`);
+              continue;
+            }
+
             const data = {
               type: "discovery_game",
               gameTitle: title,
@@ -153,22 +191,29 @@ jobs:
               releaseDate: String(game.releaseDate || dateText || ""),
             };
 
-            for (const topic of topics) {
-              const msgId = await admin.messaging().send({
-                topic,
-                notification: {
-                  title: `${title} — ${tagText}`,
-                  body: detailLine
-                    ? `${detailLine}. Tap to check store links & details.`
-                    : "Tap to check store links & details.",
-                },
-                data,
-                android: {
-                  priority: "high",
-                },
-              });
+            // One notification for subscribers of ANY listed topic.
+            // Subscribers of multiple topics still receive only one.
+            const condition = topics
+              .map((topic) => `'${topic}' in topics`)
+              .join(" || ");
 
-              console.log(`Sent to ${topic}:`, msgId);
-            }
+            const msgId = await admin.messaging().send({
+              condition,
+              notification: {
+                title: `${title} — ${tagText}`,
+                body: detailLine
+                  ? `${detailLine}. Tap to check store links & details.`
+                  : "Tap to check store links & details.",
+              },
+              data,
+              android: {
+                priority: "high",
+              },
+            });
+
+            console.log(
+              `Sent "${title}" to condition: ${condition}`,
+              msgId
+            );
           }
           EOF
