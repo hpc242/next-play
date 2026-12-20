@@ -40,7 +40,8 @@ jobs:
           node <<'NODE'
           const crypto = require('crypto');
           const { execFileSync } = require('child_process');
-          const admin = require('firebase-admin');
+          const { initializeApp, cert } = require('firebase-admin/app');
+          const { getMessaging } = require('firebase-admin/messaging');
 
           function readJsonAtCommit(commit, file) {
             if (!commit || /^0+$/.test(commit)) return null;
@@ -173,8 +174,8 @@ jobs:
             }
 
             const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
-            admin.initializeApp({
-              credential: admin.credential.cert(serviceAccount)
+            initializeApp({
+              credential: cert(serviceAccount)
             });
             console.log('Firebase Admin initialized successfully.');
 
@@ -261,7 +262,7 @@ jobs:
                 releaseDate: getText(game.releaseDate, getText(game.date, ''))
               };
 
-              await admin.messaging().send({
+              await getMessaging().send({
                 condition,
                 notification: {
                   title: change.type === 'NEW_GAME'
