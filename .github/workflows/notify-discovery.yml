@@ -11,11 +11,12 @@ on:
 jobs:
   notify-new-games:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Checkout repository with previous commit
+      - name: Checkout repository with full history
         uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -25,14 +26,16 @@ jobs:
       - name: Validate discovery.json
         run: jq empty discovery.json
 
-      - name: Detect new games and send FCM topic notifications
+      - name: Detect Discovery changes and send FCM notifications
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
         run: |
           npm install --no-save firebase-admin
 
           node --input-type=module - <<'EOF'
-          import { execSync } from "node:child_process";
+          import { execFileSync } from "node:child_process";
           import {
             initializeApp,
             getApps,
@@ -67,34 +70,61 @@ jobs:
 
           console.log("Firebase Admin initialized successfully.");
 
-          // 2. Read previous and current discovery.json
-          let prevRaw;
+          // 2. Compare the exact push's before/after commits
+          const beforeSha = process.env.BEFORE_SHA;
+          const afterSha = process.env.AFTER_SHA;
 
-          try {
-            prevRaw = execSync("git show HEAD~1:discovery.json", {
-              encoding: "utf8",
-            });
-          } catch {
-            console.log("No previous discovery.json found, skipping diff.");
-            process.exit(0);
+          if (!afterSha) {
+            throw new Error("Missing AFTER_SHA.");
           }
 
-          const currRaw = execSync("git show HEAD:discovery.json", {
-            encoding: "utf8",
-          });
+          console.log("Comparing commits:");
+          console.log("Before:", beforeSha);
+          console.log("After:", afterSha);
 
-          const prevData = JSON.parse(prevRaw);
-          const currData = JSON.parse(currRaw);
+          const readDiscovery = (sha) => {
+            return execFileSync(
+              "git",
+              ["show", `${sha}:discovery.json`],
+              { encoding: "utf8" }
+            );
+          };
 
-          const prevGames = Array.isArray(prevData)
-            ? prevData
-            : (prevData.games || []);
+          let prevGames = [];
+
+          if (beforeSha && !/^0+$/.test(beforeSha)) {
+            try {
+              const prevData = JSON.parse(readDiscovery(beforeSha));
+
+              prevGames = Array.isArray(prevData)
+                ? prevData
+                : (prevData.games || []);
+
+              console.log(
+                `Previous commit contains ${prevGames.length} game(s).`
+              );
+            } catch (error) {
+              console.log(
+                "Previous discovery.json unavailable:",
+                error.message
+              );
+              console.log("Treating this as an initial Discovery import.");
+            }
+          } else {
+            console.log("Initial commit detected.");
+          }
+
+          const currData = JSON.parse(readDiscovery(afterSha));
 
           const currGames = Array.isArray(currData)
             ? currData
             : (currData.games || []);
 
-          // 3. Helpers for comparing meaningful game changes
+          console.log(
+            `Current commit contains ${currGames.length} game(s).`
+          );
+
+          // 3. Helpers for comparing games
           const getTitle = (g) =>
             String(g?.title || "").trim().toLowerCase();
 
@@ -103,24 +133,40 @@ jobs:
               .map((key) => String(g?.[key] || "").trim())
               .filter(Boolean);
 
+          // Prefer exact title matching.
+          // If title does not match, fall back to stable store IDs.
           const findPreviousGame = (game) => {
+            const title = getTitle(game);
+
+            if (title) {
+              const titleMatch = prevGames.find(
+                (oldGame) => getTitle(oldGame) === title
+              );
+
+              if (titleMatch) {
+                return {
+                  game: titleMatch,
+                  method: "title",
+                };
+              }
+            }
+
             const ids = getIds(game);
 
-            // Prefer matching by stable store IDs
             if (ids.length) {
-              const match = prevGames.find((oldGame) =>
+              const idMatch = prevGames.find((oldGame) =>
                 getIds(oldGame).some((id) => ids.includes(id))
               );
 
-              if (match) return match;
+              if (idMatch) {
+                return {
+                  game: idMatch,
+                  method: "store ID",
+                };
+              }
             }
 
-            // Fallback to title
-            const title = getTitle(game);
-
-            return prevGames.find(
-              (oldGame) => getTitle(oldGame) === title
-            );
+            return null;
           };
 
           const getGenreValue = (g) => {
@@ -165,6 +211,7 @@ jobs:
             storeLinks: getStoreLinks(g),
           });
 
+          // 4. Detect new and updated games
           const changedGames = [];
           const seenTitles = new Set();
 
@@ -175,10 +222,15 @@ jobs:
 
             seenTitles.add(title);
 
-            const previous = findPreviousGame(game);
+            const match = findPreviousGame(game);
+
+            console.log("");
+            console.log(`Checking game: ${game.title}`);
 
             // New game
-            if (!previous) {
+            if (!match) {
+              console.log("Result: NEW GAME");
+
               changedGames.push({
                 game,
                 type: "NEW_GAME",
@@ -188,8 +240,32 @@ jobs:
               continue;
             }
 
+            const previous = match.game;
+
+            console.log(`Matched by: ${match.method}`);
+
             const oldData = getTrackedData(previous);
             const newData = getTrackedData(game);
+
+            console.log(
+              "Old Google Play:",
+              oldData.storeLinks["Google Play"] || "(empty)"
+            );
+
+            console.log(
+              "New Google Play:",
+              newData.storeLinks["Google Play"] || "(empty)"
+            );
+
+            console.log(
+              "Old App Store:",
+              oldData.storeLinks["App Store"] || "(empty)"
+            );
+
+            console.log(
+              "New App Store:",
+              newData.storeLinks["App Store"] || "(empty)"
+            );
 
             const changedFields = Object.keys(newData).filter(
               (key) =>
@@ -197,8 +273,12 @@ jobs:
                 JSON.stringify(newData[key])
             );
 
-            // Ignore translation, image and title-only changes
-            if (changedFields.length === 0) continue;
+            if (changedFields.length === 0) {
+              console.log("Result: No meaningful changes.");
+              continue;
+            }
+
+            console.log("Changed fields:", changedFields);
 
             const oldLinks = oldData.storeLinks;
             const newLinks = newData.storeLinks;
@@ -206,6 +286,8 @@ jobs:
             const addedStores = Object.keys(newLinks).filter(
               (store) => !oldLinks[store] && newLinks[store]
             );
+
+            console.log("Newly available stores:", addedStores);
 
             changedGames.push({
               game,
@@ -217,6 +299,7 @@ jobs:
             });
           }
 
+          console.log("");
           console.log(
             `Detected ${changedGames.length} new or updated game(s).`
           );
@@ -226,7 +309,7 @@ jobs:
             process.exit(0);
           }
 
-          // 4. Helpers
+          // 5. Helpers for FCM topics
           const toTopic = (part) =>
             "genre_" +
             String(part || "")
@@ -247,7 +330,7 @@ jobs:
 
           const todayIso = new Date().toISOString().slice(0, 10);
 
-          // 5. Send notifications
+          // 6. Send notifications
           for (const change of changedGames) {
             const game = change.game;
             const title = String(game.title).trim();
