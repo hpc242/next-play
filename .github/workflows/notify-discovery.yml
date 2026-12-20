@@ -1,3 +1,4 @@
+```yaml
 name: Notify Discovery Updates
 
 on:
@@ -244,11 +245,11 @@ jobs:
 
               let body;
               if (change.type === 'NEW_GAME') {
-                body = `${title} has been added to Discovery.`;
+                body = `Coming soon: ${title}.`;
               } else if (change.type === 'AVAILABLE_NOW') {
                 body = `${change.stores.join(' and ')} link${change.stores.length > 1 ? 's are' : ' is'} now available for ${title}.`;
               } else {
-                body = `${title} has new Discovery information.`;
+                body = `${title} has new information.`;
               }
 
               const data = {
@@ -266,10 +267,10 @@ jobs:
                 condition,
                 notification: {
                   title: change.type === 'NEW_GAME'
-                    ? 'NEW GAME'
+                    ? 'COMING SOON'
                     : change.type === 'AVAILABLE_NOW'
-                      ? 'AVAILABLE NOW'
-                      : 'DISCOVERY UPDATE',
+                      ? 'NOW AVAILABLE'
+                      : 'GAME UPDATE',
                   body
                 },
                 data,
@@ -285,3 +286,4 @@ jobs:
             process.exitCode = 1;
           });
           NODE
+```
