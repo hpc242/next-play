@@ -1057,67 +1057,7 @@
       },
       "isHero": false
     },
-    {
-      "title": "Naruto: Ninja Duel",
-      "genre": {
-        "en": "Action",
-        "es": "Action",
-        "fr": "Action",
-        "ja": "Action",
-        "zh": "Action",
-        "vi": "Action",
-        "ru": "Action"
-      },
-      "tag": {
-        "en": "COMING SOON",
-        "es": "PRÓXIMAMENTE",
-        "fr": "BIENTÔT DISPONIBLE",
-        "ja": "近日配信予定",
-        "zh": "即将推出",
-        "vi": "Sắp ra mắt",
-        "ru": "СКОРО"
-      },
-      "genreTag": "Action",
-      "date": {
-        "en": "2027 (iOS · Android)",
-        "es": "2027 (iOS · Android)",
-        "fr": "2027 (iOS · Android)",
-        "ja": "2027 (iOS · Android)",
-        "zh": "2027 (iOS · Android)",
-        "vi": "2027 (iOS · Android)",
-        "ru": "2027 (iOS · Android)"
-      },
-      "cover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-      "rating": {
-        "en": "",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
-      },
-      "steamAppId": "",
-      "iosAppId": "",
-      "androidPackage": "",
-      "query": "Naruto: Ninja Duel",
-      "storeUrl": "",
-      "iosStoreUrl": "",
-      "googlePlayUrl": "",
-      "appStoreUrl": "",
-      "linkStatus": {
-        "en": "No store link yet",
-        "es": "Aún sin enlace a la tienda",
-        "fr": "Pas encore de lien vers la boutique",
-        "ja": "ストアリンクはまだありません",
-        "zh": "暂无商店链接",
-        "vi": "Chưa có liên kết cửa hàng",
-        "ru": "Ссылка на магазин пока отсутствует"
-      },
-      "isHero": false
-    },
-    {
+      {
       "title": "Caves of Qud",
       "isHero": false,
       "genre": {
