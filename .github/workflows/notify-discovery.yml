@@ -1,3 +1,4 @@
+```yaml
 name: Notify Discovery Updates
 
 on:
@@ -168,6 +169,34 @@ jobs:
             return fallback;
           }
 
+          // Convert ISO release dates such as 2026-12-10 (iOS)
+          // into the notification format 10-12-26.
+          function formatReleaseDate(value) {
+            const text = getText(value, '');
+            const match = text.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/);
+
+            if (!match) return '';
+
+            const year = Number(match[1]);
+            const month = Number(match[2]);
+            const day = Number(match[3]);
+            const date = new Date(Date.UTC(year, month - 1, day));
+
+            if (
+              date.getUTCFullYear() !== year ||
+              date.getUTCMonth() !== month - 1 ||
+              date.getUTCDate() !== day
+            ) {
+              return '';
+            }
+
+            return [
+              String(day).padStart(2, '0'),
+              String(month).padStart(2, '0'),
+              String(year).slice(-2)
+            ].join('-');
+          }
+
           async function main() {
             if (!process.env.FIREBASE_SERVICE_ACCOUNT_JSON) {
               throw new Error('Missing GitHub secret FIREBASE_SERVICE_ACCOUNT_JSON.');
@@ -244,7 +273,13 @@ jobs:
 
               let body;
               if (change.type === 'NEW_GAME') {
-                body = `Coming soon: ${title}.`;
+                const releaseDate = formatReleaseDate(
+                  getText(game.releaseDate, getText(game.date, ''))
+                );
+
+                body = releaseDate
+                  ? `${title} arrives on ${releaseDate}. Check it out now!`
+                  : `${title} is coming soon. Check it out now!`;
               } else if (change.type === 'AVAILABLE_NOW') {
                 body = `${change.stores.join(' and ')} link${change.stores.length > 1 ? 's are' : ' is'} now available for ${title}.`;
               } else {
@@ -285,3 +320,4 @@ jobs:
             process.exitCode = 1;
           });
           NODE
+```
