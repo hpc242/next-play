@@ -196,6 +196,36 @@ jobs:
             ].join('-');
           }
 
+          // Compare release dates against the current UTC calendar date.
+          // A release date strictly before today is treated as ARRIVED.
+          function isReleaseDatePast(value) {
+            const text = getText(value, '');
+            const match = text.match(/\b(\d{4})-(\d{1,2})-(\d{1,2})\b/);
+            if (!match) return false;
+
+            const year = Number(match[1]);
+            const month = Number(match[2]);
+            const day = Number(match[3]);
+            const releaseDate = new Date(Date.UTC(year, month - 1, day));
+
+            if (
+              releaseDate.getUTCFullYear() !== year ||
+              releaseDate.getUTCMonth() !== month - 1 ||
+              releaseDate.getUTCDate() !== day
+            ) {
+              return false;
+            }
+
+            const utcToday = new Date().toISOString().slice(0, 10);
+            const isoReleaseDate = [
+              String(year).padStart(4, '0'),
+              String(month).padStart(2, '0'),
+              String(day).padStart(2, '0')
+            ].join('-');
+
+            return isoReleaseDate < utcToday;
+          }
+
           async function main() {
             if (!process.env.FIREBASE_SERVICE_ACCOUNT_JSON) {
               throw new Error('Missing GitHub secret FIREBASE_SERVICE_ACCOUNT_JSON.');
@@ -230,7 +260,9 @@ jobs:
 
               if (!previousEntry) {
                 changedGames.push({
-                  type: 'NEW_GAME',
+                  type: isReleaseDatePast(
+                    getText(currentEntry.game.releaseDate, getText(currentEntry.game.date, ''))
+                  ) ? 'ARRIVED' : 'NEW_GAME',
                   game: currentEntry.game,
                   stores: []
                 });
@@ -271,13 +303,15 @@ jobs:
                 .join(' || ');
 
               let body;
-              if (change.type === 'NEW_GAME') {
+              if (change.type === 'NEW_GAME' || change.type === 'ARRIVED') {
                 const releaseDate = formatReleaseDate(
                   getText(game.releaseDate, getText(game.date, ''))
                 );
 
                 body = releaseDate
-                  ? `${title} arrives on ${releaseDate}. Check it out now!`
+                  ? change.type === 'ARRIVED'
+                    ? `${title} arrived on ${releaseDate}. Check it out now!`
+                    : `${title} arrives on ${releaseDate}. Check it out now!`
                   : `${title} is coming soon. Check it out now!`;
               } else if (change.type === 'AVAILABLE_NOW') {
                 body = `${change.stores.join(' and ')} link${change.stores.length > 1 ? 's are' : ' is'} now available for ${title}.`;
@@ -301,7 +335,9 @@ jobs:
                 notification: {
                   title: change.type === 'NEW_GAME'
                     ? 'COMING SOON'
-                    : change.type === 'AVAILABLE_NOW'
+                    : change.type === 'ARRIVED'
+                      ? 'ARRIVED'
+                      : change.type === 'AVAILABLE_NOW'
                       ? 'NOW AVAILABLE'
                       : 'GAME UPDATE',
                   body
