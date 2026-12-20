@@ -1,499 +1,286 @@
-
-name: Notify on discovery.json Update
+name: Notify Discovery Updates
 
 on:
   push:
     branches:
       - main
     paths:
-      - "discovery.json"
+      - discovery.json
+
+permissions:
+  contents: read
 
 jobs:
-  notify-new-games:
+  notify:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository with full history
+      - name: Checkout repository history
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      - name: Setup Node.js
+      - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: "24"
+          node-version: 24
+
+      - name: Install Firebase Admin
+        run: npm install --no-save firebase-admin
 
       - name: Validate discovery.json
         run: jq empty discovery.json
 
-      - name: Detect Discovery changes and send FCM notifications
+      - name: Detect changed games and send notifications
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
           BEFORE_SHA: ${{ github.event.before }}
           AFTER_SHA: ${{ github.sha }}
         run: |
-          npm install --no-save firebase-admin
+          node <<'NODE'
+          const crypto = require('crypto');
+          const { execFileSync } = require('child_process');
+          const admin = require('firebase-admin');
 
-          node --input-type=module - <<'EOF'
-          import { execFileSync } from "node:child_process";
-          import {
-            initializeApp,
-            getApps,
-            cert,
-          } from "firebase-admin/app";
-          import { getMessaging } from "firebase-admin/messaging";
-
-          // 1. Initialize Firebase Admin
-          const rawKey = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
-
-          if (!rawKey) {
-            throw new Error("Missing FIREBASE_SERVICE_ACCOUNT_JSON secret");
-          }
-
-          let serviceAccount;
-
-          try {
-            serviceAccount = JSON.parse(rawKey);
-          } catch (error) {
-            throw new Error(
-              `Invalid Firebase service account JSON: ${error.message}`
-            );
-          }
-
-          const app = getApps().length
-            ? getApps()[0]
-            : initializeApp({
-                credential: cert(serviceAccount),
-              });
-
-          const messaging = getMessaging(app);
-
-          console.log("Firebase Admin initialized successfully.");
-
-          // 2. Compare the exact push's before/after commits
-          const beforeSha = process.env.BEFORE_SHA;
-          const afterSha = process.env.AFTER_SHA;
-
-          if (!afterSha) {
-            throw new Error("Missing AFTER_SHA.");
-          }
-
-          console.log("Comparing commits:");
-          console.log("Before:", beforeSha);
-          console.log("After:", afterSha);
-
-          const readDiscovery = (sha) => {
-            return execFileSync(
-              "git",
-              ["show", `${sha}:discovery.json`],
-              { encoding: "utf8" }
-            );
-          };
-
-          let prevGames = [];
-
-          if (beforeSha && !/^0+$/.test(beforeSha)) {
+          function readJsonAtCommit(commit, file) {
+            if (!commit || /^0+$/.test(commit)) return null;
             try {
-              const prevData = JSON.parse(readDiscovery(beforeSha));
-
-              prevGames = Array.isArray(prevData)
-                ? prevData
-                : (prevData.games || []);
-
-              console.log(
-                `Previous commit contains ${prevGames.length} game(s).`
-              );
-            } catch (error) {
-              console.log(
-                "Previous discovery.json unavailable:",
-                error.message
-              );
-              console.log("Treating this as an initial Discovery import.");
-            }
-          } else {
-            console.log("Initial commit detected.");
-          }
-
-          const currData = JSON.parse(readDiscovery(afterSha));
-
-          const currGames = Array.isArray(currData)
-            ? currData
-            : (currData.games || []);
-
-          console.log(
-            `Current commit contains ${currGames.length} game(s).`
-          );
-
-          // 3. Helpers for comparing games
-          const getTitle = (g) =>
-            String(g?.title || "").trim().toLowerCase();
-
-          const getIds = (g) =>
-            ["steamAppId", "iosAppId", "androidPackage"]
-              .map((key) => String(g?.[key] || "").trim())
-              .filter(Boolean);
-
-          // Prefer exact title matching.
-          // If title does not match, fall back to stable store IDs.
-          const findPreviousGame = (game) => {
-            const title = getTitle(game);
-
-            if (title) {
-              const titleMatch = prevGames.find(
-                (oldGame) => getTitle(oldGame) === title
-              );
-
-              if (titleMatch) {
-                return {
-                  game: titleMatch,
-                  method: "title",
-                };
-              }
-            }
-
-            const ids = getIds(game);
-
-            if (ids.length) {
-              const idMatch = prevGames.find((oldGame) =>
-                getIds(oldGame).some((id) => ids.includes(id))
-              );
-
-              if (idMatch) {
-                return {
-                  game: idMatch,
-                  method: "store ID",
-                };
-              }
-            }
-
-            return null;
-          };
-
-          const getGenreValue = (g) => {
-            if (Array.isArray(g?.genre)) {
-              return [...g.genre].filter(Boolean).sort();
-            }
-
-            if (typeof g?.genre === "string") {
-              return g.genre;
-            }
-
-            return g?.genre?.en || "";
-          };
-
-          const getDateValue = (g) =>
-            typeof g?.date === "string"
-              ? g.date
-              : (g?.date?.en || "");
-
-          const getStoreLinks = (g) => ({
-            "App Store": String(
-              g?.iosStoreUrl || g?.appStoreUrl || ""
-            ).trim(),
-
-            "Google Play": String(
-              g?.googlePlayUrl || ""
-            ).trim(),
-
-            "Store": String(
-              g?.storeUrl || ""
-            ).trim(),
-          });
-
-          const getTrackedData = (g) => ({
-            genreTag: g?.genreTag || "",
-            genre: getGenreValue(g),
-            date: getDateValue(g),
-            releaseDate: g?.releaseDate || "",
-            steamAppId: g?.steamAppId || "",
-            iosAppId: g?.iosAppId || "",
-            androidPackage: g?.androidPackage || "",
-            storeLinks: getStoreLinks(g),
-          });
-
-          // 4. Detect new and updated games
-          const changedGames = [];
-          const seenTitles = new Set();
-
-          for (const game of currGames) {
-            const title = getTitle(game);
-
-            if (!title || seenTitles.has(title)) continue;
-
-            seenTitles.add(title);
-
-            const match = findPreviousGame(game);
-
-            console.log("");
-            console.log(`Checking game: ${game.title}`);
-
-            // New game
-            if (!match) {
-              console.log("Result: NEW GAME");
-
-              changedGames.push({
-                game,
-                type: "NEW_GAME",
-                stores: [],
+              const raw = execFileSync('git', ['show', `${commit}:${file}`], {
+                encoding: 'utf8',
+                stdio: ['ignore', 'pipe', 'ignore']
               });
+              return JSON.parse(raw);
+            } catch (error) {
+              if (error.status === 128) return null;
+              throw error;
+            }
+          }
 
-              continue;
+          function getGames(document, label) {
+            if (!document) return [];
+            const games = Array.isArray(document) ? document : document.games;
+            if (!Array.isArray(games)) {
+              throw new Error(`${label}: discovery.json must contain a games array.`);
+            }
+            return games;
+          }
+
+          // The normalized title is the identity key. `query` is a temporary
+          // fallback for existing records that do not yet contain `title`.
+          function getIdentity(game, index, label) {
+            const rawName = typeof game.title === 'string' && game.title.trim()
+              ? game.title
+              : game.query;
+
+            if (typeof rawName !== 'string' || !rawName.trim()) {
+              throw new Error(`${label}: game at index ${index} has neither title nor query.`);
             }
 
-            const previous = match.game;
+            return rawName.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ');
+          }
 
-            console.log(`Matched by: ${match.method}`);
-
-            const oldData = getTrackedData(previous);
-            const newData = getTrackedData(game);
-
-            console.log(
-              "Old Google Play:",
-              oldData.storeLinks["Google Play"] || "(empty)"
-            );
-
-            console.log(
-              "New Google Play:",
-              newData.storeLinks["Google Play"] || "(empty)"
-            );
-
-            console.log(
-              "Old App Store:",
-              oldData.storeLinks["App Store"] || "(empty)"
-            );
-
-            console.log(
-              "New App Store:",
-              newData.storeLinks["App Store"] || "(empty)"
-            );
-
-            const changedFields = Object.keys(newData).filter(
-              (key) =>
-                JSON.stringify(oldData[key]) !==
-                JSON.stringify(newData[key])
-            );
-
-            if (changedFields.length === 0) {
-              console.log("Result: No meaningful changes.");
-              continue;
+          // Stable serialization: object keys are sorted recursively so that
+          // merely changing JSON key order does not count as a game update.
+          function stableValue(value) {
+            if (Array.isArray(value)) return value.map(stableValue);
+            if (value && typeof value === 'object') {
+              return Object.keys(value).sort().reduce((result, key) => {
+                result[key] = stableValue(value[key]);
+                return result;
+              }, {});
             }
+            return value;
+          }
 
-            console.log("Changed fields:", changedFields);
+          function hashGame(game) {
+            const canonical = JSON.stringify(stableValue(game));
+            return crypto.createHash('sha256').update(canonical).digest('hex');
+          }
 
-            const oldLinks = oldData.storeLinks;
-            const newLinks = newData.storeLinks;
-
-            const addedStores = Object.keys(newLinks).filter(
-              (store) => !oldLinks[store] && newLinks[store]
-            );
-
-            console.log("Newly available stores:", addedStores);
-
-            changedGames.push({
-              game,
-              type: addedStores.length
-                ? "AVAILABLE_NOW"
-                : "DISCOVERY_UPDATE",
-              stores: addedStores,
-              changedFields,
+          function buildGameMap(games, label) {
+            const map = new Map();
+            games.forEach((game, index) => {
+              const key = getIdentity(game, index, label);
+              if (map.has(key)) {
+                throw new Error(`${label}: duplicate game identity after normalization: "${key}".`);
+              }
+              map.set(key, { game, hash: hashGame(game) });
             });
+            return map;
           }
 
-          console.log("");
-          console.log(
-            `Detected ${changedGames.length} new or updated game(s).`
-          );
+          function getStoreLinks(game) {
+            const links = {};
+            const ios = game.iosStoreUrl || game.appStoreUrl || '';
+            const google = game.googlePlayUrl || '';
+            const generic = game.storeUrl || '';
 
-          if (changedGames.length === 0) {
-            console.log("No meaningful Discovery changes detected.");
-            process.exit(0);
+            if (ios) links['App Store'] = ios;
+            if (google) links['Google Play'] = google;
+
+            // Keep the legacy generic store link detectable as well. Avoid
+            // duplicating it when it is already represented by a known store.
+            if (generic && generic !== ios && generic !== google) {
+              links['Store'] = generic;
+            }
+            return links;
           }
 
-          // 5. Helpers for FCM topics
-          const toTopic = (part) =>
-            "genre_" +
-            String(part || "")
-              .trim()
+          function getNewlyAvailableStores(previousGame, currentGame) {
+            const previousLinks = getStoreLinks(previousGame);
+            const currentLinks = getStoreLinks(currentGame);
+            return Object.entries(currentLinks)
+              .filter(([store, url]) => !previousLinks[store] && Boolean(url))
+              .map(([store]) => store);
+          }
+
+          function slug(value) {
+            return String(value)
+              .normalize('NFKD')
+              .replace(/[\u0300-\u036f]/g, '')
               .toLowerCase()
-              .replace(/[^a-z0-9]+/g, "_")
-              .replace(/^_+|_+$/g, "");
+              .trim()
+              .replace(/[^a-z0-9]+/g, '_')
+              .replace(/^_+|_+$/g, '');
+          }
 
-          const splitGenres = (value) => {
-            const values = Array.isArray(value) ? value : [value];
-
-            return values.flatMap((item) =>
-              typeof item === "string"
-                ? item.split(/[·,|/]+/)
-                : []
-            );
-          };
-
-          const todayIso = new Date().toISOString().slice(0, 10);
-
-          // 6. Send notifications
-          for (const change of changedGames) {
-            const game = change.game;
-            const title = String(game.title).trim();
-
-            const rawTag =
-              typeof game.tag === "string"
-                ? game.tag
-                : (game.tag?.en || "");
-
-            const genreValues = [
-              ...splitGenres(game.genreTag),
-              ...splitGenres(
-                typeof game.genre === "string"
-                  ? game.genre
-                  : Array.isArray(game.genre)
-                    ? game.genre
-                    : game.genre?.en
-              ),
-            ]
-              .map((s) => s.trim())
-              .filter(Boolean);
-
-            const genreParts = [...new Set(genreValues)];
-            const rawGenre = genreParts.join(", ");
-
-            const dateText =
-              typeof game.date === "string"
-                ? game.date
-                : (game.date?.en || "");
-
-            const dateMatch = dateText.match(
-              /\b(20\d{2}-\d{2}-\d{2})\b/
-            );
-
-            let effectiveTag = rawTag || "NEW";
-
-            if (dateMatch) {
-              effectiveTag =
-                dateMatch[1] <= todayIso
-                  ? "RELEASED"
-                  : (rawTag || "PRE-ORDER");
+          function getGenres(game) {
+            const values = [];
+            if (typeof game.genreTag === 'string') values.push(game.genreTag);
+            if (Array.isArray(game.genre)) values.push(...game.genre);
+            else if (game.genre && typeof game.genre === 'object') {
+              // English is the canonical localized genre field in this catalog.
+              if (typeof game.genre.en === 'string') values.push(game.genre.en);
+            } else if (typeof game.genre === 'string') {
+              values.push(game.genre);
             }
 
-            let notificationLabel;
-            let bodyText;
+            const parts = values.flatMap(value => String(value).split(/[·,/;|]+/));
+            return [...new Set(parts.map(slug).filter(Boolean))].slice(0, 5);
+          }
 
-            if (change.type === "NEW_GAME") {
-              notificationLabel = "NEW GAME";
+          function getText(value, fallback = '') {
+            if (typeof value === 'string') return value;
+            if (value && typeof value === 'object') {
+              return value.en || value.vi || fallback;
+            }
+            return fallback;
+          }
 
-              const detailLine = [
-                effectiveTag,
-                rawGenre,
-                dateText,
-              ].filter(Boolean).join(" · ");
+          async function main() {
+            if (!process.env.FIREBASE_SERVICE_ACCOUNT_JSON) {
+              throw new Error('Missing GitHub secret FIREBASE_SERVICE_ACCOUNT_JSON.');
+            }
 
-              bodyText = detailLine
-                ? `${detailLine}. Tap to check store links & details.`
-                : "Tap to check store links & details.";
+            const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
+            admin.initializeApp({
+              credential: admin.credential.cert(serviceAccount)
+            });
+            console.log('Firebase Admin initialized successfully.');
 
-            } else if (change.type === "AVAILABLE_NOW") {
-              notificationLabel = "AVAILABLE NOW";
+            const beforeSha = process.env.BEFORE_SHA;
+            const afterSha = process.env.AFTER_SHA;
+            const previousDocument = readJsonAtCommit(beforeSha, 'discovery.json');
+            const currentDocument = readJsonAtCommit(afterSha, 'discovery.json');
 
-              bodyText =
-                `${change.stores.join(" and ")} link is now available. ` +
-                "Tap to view the game in PriceScope.";
+            if (!currentDocument) {
+              throw new Error(`Could not read discovery.json at commit ${afterSha}.`);
+            }
 
-            } else {
-              notificationLabel = "DISCOVERY UPDATE";
+            const previousGames = getGames(previousDocument, 'Previous version');
+            const currentGames = getGames(currentDocument, 'Current version');
+            const previousMap = buildGameMap(previousGames, 'Previous version');
+            const currentMap = buildGameMap(currentGames, 'Current version');
 
-              const labels = {
-                genreTag: "genre",
-                genre: "genre",
-                date: "release date",
-                releaseDate: "release date",
-                steamAppId: "Steam store information",
-                iosAppId: "App Store information",
-                androidPackage: "Google Play information",
-                storeLinks: "store link",
+            console.log(`Previous games: ${previousMap.size}`);
+            console.log(`Current games: ${currentMap.size}`);
+
+            const changedGames = [];
+            for (const [key, currentEntry] of currentMap) {
+              const previousEntry = previousMap.get(key);
+
+              if (!previousEntry) {
+                changedGames.push({
+                  type: 'NEW_GAME',
+                  game: currentEntry.game,
+                  stores: []
+                });
+                continue;
+              }
+
+              if (previousEntry.hash === currentEntry.hash) continue;
+
+              const stores = getNewlyAvailableStores(previousEntry.game, currentEntry.game);
+              changedGames.push({
+                type: stores.length ? 'AVAILABLE_NOW' : 'DISCOVERY_UPDATE',
+                game: currentEntry.game,
+                stores
+              });
+            }
+
+            // Deleted games are intentionally not notified. If a deleted game
+            // is added again in a later commit, it will be detected as NEW_GAME.
+            console.log(`Changed/new games to process: ${changedGames.length}`);
+
+            if (changedGames.length === 0) {
+              console.log('No changed games. No notifications sent.');
+              return;
+            }
+
+            for (const change of changedGames) {
+              const game = change.game;
+              const title = getText(game.title, getText(game.query, 'New game'));
+              const topics = getGenres(game).map(value => `genre_${value}`);
+
+              if (topics.length === 0) {
+                console.log(`Skipping "${title}": no usable genre topic found.`);
+                continue;
+              }
+
+              const condition = topics
+                .map(topic => `'${topic}' in topics`)
+                .join(' || ');
+
+              let body;
+              if (change.type === 'NEW_GAME') {
+                body = `${title} has been added to Discovery.`;
+              } else if (change.type === 'AVAILABLE_NOW') {
+                body = `${change.stores.join(' and ')} link${change.stores.length > 1 ? 's are' : ' is'} now available for ${title}.`;
+              } else {
+                body = `${title} has new Discovery information.`;
+              }
+
+              const data = {
+                type: 'discovery_game',
+                eventType: change.type,
+                gameTitle: title,
+                query: getText(game.query, title),
+                steamAppId: String(game.steamAppId || ''),
+                iosAppId: String(game.iosAppId || ''),
+                androidPackage: String(game.androidPackage || ''),
+                releaseDate: getText(game.releaseDate, getText(game.date, ''))
               };
 
-              const details = [
-                ...new Set(
-                  (change.changedFields || []).map(
-                    (field) => labels[field] || field
-                  )
-                ),
-              ];
+              await admin.messaging().send({
+                condition,
+                notification: {
+                  title: change.type === 'NEW_GAME'
+                    ? 'NEW GAME'
+                    : change.type === 'AVAILABLE_NOW'
+                      ? 'AVAILABLE NOW'
+                      : 'DISCOVERY UPDATE',
+                  body
+                },
+                data,
+                android: { priority: 'high' }
+              });
 
-              bodyText =
-                `${details.join(", ")} updated. ` +
-                "Tap to view the game in PriceScope.";
+              console.log(`Sent ${change.type} notification for "${title}" to: ${topics.join(', ')}`);
             }
-
-            // Use every genre as a notification topic
-            const topicParts = genreParts.length
-              ? genreParts
-              : splitGenres(rawTag);
-
-            const topics = [
-              ...new Set(
-                topicParts
-                  .map(toTopic)
-                  .filter((t) => t.length > 6)
-              ),
-            ];
-
-            console.log(
-              `"${title}" -> type: ${change.type}`,
-              "genres:", genreParts,
-              "topics:", topics
-            );
-
-            if (topics.length === 0) {
-              console.log(
-                `No valid topics for "${title}", skipping FCM.`
-              );
-              continue;
-            }
-
-            if (topics.length > 5) {
-              throw new Error(
-                `"${title}" has ${topics.length} topics. FCM conditions support a maximum of 5.`
-              );
-            }
-
-            const data = {
-              type: "discovery_game",
-              gameTitle: title,
-              query: String(game.query || ""),
-              steamAppId: String(game.steamAppId || ""),
-              iosAppId: String(game.iosAppId || ""),
-              androidPackage: String(game.androidPackage || ""),
-              releaseDate: String(
-                game.releaseDate || dateText || ""
-              ),
-            };
-
-            // One notification for subscribers of ANY listed topic
-            const condition = topics
-              .map((topic) => `'${topic}' in topics`)
-              .join(" || ");
-
-            const message = {
-              condition,
-              notification: {
-                title: `${title} — ${notificationLabel}`,
-                body: bodyText,
-              },
-              data,
-              android: {
-                priority: "high",
-              },
-            };
-
-            const msgId = await messaging.send(message);
-
-            console.log(
-              `Successfully sent "${title}"`,
-              `Type: ${change.type}`,
-              `Condition: ${condition}`,
-              `Message ID: ${msgId}`
-            );
           }
 
-          console.log("All FCM notifications processed successfully.");
-          EOF
+          main().catch(error => {
+            console.error(error);
+            process.exitCode = 1;
+          });
+          NODE
