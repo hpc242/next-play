@@ -997,6 +997,66 @@
   },
   "isHero": false
 },
+    {
+    "title": "The Singular Ones",
+    "genre": {
+      "en": "puzzle",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "tag": {
+      "en": "COMING SOON",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "genreTag": "Puzzle",
+    "date": {
+      "en": "2027-03-21 (iOS · Android)",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4754310/header.jpg",
+    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+    "rating": {
+      "en": "",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "steamAppId": "4754310",
+    "iosAppId": "",
+    "androidPackage": "",
+    "query": "The Singular Ones",
+    "storeUrl": "",
+    "iosStoreUrl": "",
+    "googlePlayUrl": "",
+    "appStoreUrl": "",
+    "linkStatus": {
+      "en": "No store link yet",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "isHero": false
+  },
      {
       "title": "Caves of Qud",
       "isHero": false,
