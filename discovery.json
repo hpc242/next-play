@@ -981,10 +981,10 @@
   "steamAppId": "3129790",
   "iosAppId": "6844351050",
   "androidPackage": "3129790",
-  "query": "Pocket Legend: Inventory",
+  "title": "Pocket Legend: Inventory",
   "storeUrl": "",
   "iosStoreUrl": "https://apps.apple.com/us/app/pocket-legend-inventory/id6844351050?uo=4",
-  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.example213456.game",
+  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.example.game",
   "appStoreUrl": "https://apps.apple.com/us/app/pocket-legend-inventory/id6844351050?uo=4",
   "linkStatus": {
     "en": "Available",
