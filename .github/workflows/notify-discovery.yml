@@ -94,30 +94,135 @@ jobs:
             ? currData
             : (currData.games || []);
 
-          // 3. Detect new game titles
-          const prevTitles = new Set(
-            prevGames
-              .map((g) => (g?.title || "").trim().toLowerCase())
-              .filter(Boolean)
-          );
+          // 3. Helpers for comparing meaningful game changes
+          const getTitle = (g) =>
+            String(g?.title || "").trim().toLowerCase();
 
-          const seenTitles = new Set();
+          const getIds = (g) =>
+            ["steamAppId", "iosAppId", "androidPackage"]
+              .map((key) => String(g?.[key] || "").trim())
+              .filter(Boolean);
 
-          const newGames = currGames.filter((g) => {
-            const title = (g?.title || "").trim().toLowerCase();
+          const findPreviousGame = (game) => {
+            const ids = getIds(game);
 
-            if (!title || prevTitles.has(title) || seenTitles.has(title)) {
-              return false;
+            // Prefer matching by stable store IDs
+            if (ids.length) {
+              const match = prevGames.find((oldGame) =>
+                getIds(oldGame).some((id) => ids.includes(id))
+              );
+
+              if (match) return match;
             }
 
-            seenTitles.add(title);
-            return true;
+            // Fallback to title
+            const title = getTitle(game);
+
+            return prevGames.find(
+              (oldGame) => getTitle(oldGame) === title
+            );
+          };
+
+          const getGenreValue = (g) => {
+            if (Array.isArray(g?.genre)) {
+              return [...g.genre].filter(Boolean).sort();
+            }
+
+            if (typeof g?.genre === "string") {
+              return g.genre;
+            }
+
+            return g?.genre?.en || "";
+          };
+
+          const getDateValue = (g) =>
+            typeof g?.date === "string"
+              ? g.date
+              : (g?.date?.en || "");
+
+          const getStoreLinks = (g) => ({
+            "App Store": String(
+              g?.iosStoreUrl || g?.appStoreUrl || ""
+            ).trim(),
+
+            "Google Play": String(
+              g?.googlePlayUrl || ""
+            ).trim(),
+
+            "Store": String(
+              g?.storeUrl || ""
+            ).trim(),
           });
 
-          console.log(`Detected ${newGames.length} new game(s).`);
+          const getTrackedData = (g) => ({
+            genreTag: g?.genreTag || "",
+            genre: getGenreValue(g),
+            date: getDateValue(g),
+            releaseDate: g?.releaseDate || "",
+            steamAppId: g?.steamAppId || "",
+            iosAppId: g?.iosAppId || "",
+            androidPackage: g?.androidPackage || "",
+            storeLinks: getStoreLinks(g),
+          });
 
-          if (newGames.length === 0) {
-            console.log("No new game titles detected.");
+          const changedGames = [];
+          const seenTitles = new Set();
+
+          for (const game of currGames) {
+            const title = getTitle(game);
+
+            if (!title || seenTitles.has(title)) continue;
+
+            seenTitles.add(title);
+
+            const previous = findPreviousGame(game);
+
+            // New game
+            if (!previous) {
+              changedGames.push({
+                game,
+                type: "NEW_GAME",
+                stores: [],
+              });
+
+              continue;
+            }
+
+            const oldData = getTrackedData(previous);
+            const newData = getTrackedData(game);
+
+            const changedFields = Object.keys(newData).filter(
+              (key) =>
+                JSON.stringify(oldData[key]) !==
+                JSON.stringify(newData[key])
+            );
+
+            // Ignore translation, image and title-only changes
+            if (changedFields.length === 0) continue;
+
+            const oldLinks = oldData.storeLinks;
+            const newLinks = newData.storeLinks;
+
+            const addedStores = Object.keys(newLinks).filter(
+              (store) => !oldLinks[store] && newLinks[store]
+            );
+
+            changedGames.push({
+              game,
+              type: addedStores.length
+                ? "AVAILABLE_NOW"
+                : "DISCOVERY_UPDATE",
+              stores: addedStores,
+              changedFields,
+            });
+          }
+
+          console.log(
+            `Detected ${changedGames.length} new or updated game(s).`
+          );
+
+          if (changedGames.length === 0) {
+            console.log("No meaningful Discovery changes detected.");
             process.exit(0);
           }
 
@@ -143,7 +248,8 @@ jobs:
           const todayIso = new Date().toISOString().slice(0, 10);
 
           // 5. Send notifications
-          for (const game of newGames) {
+          for (const change of changedGames) {
+            const game = change.game;
             const title = String(game.title).trim();
 
             const rawTag =
@@ -151,13 +257,14 @@ jobs:
                 ? game.tag
                 : (game.tag?.en || "");
 
-            // Combine genreTag and genre.en
             const genreValues = [
               ...splitGenres(game.genreTag),
               ...splitGenres(
                 typeof game.genre === "string"
                   ? game.genre
-                  : game.genre?.en
+                  : Array.isArray(game.genre)
+                    ? game.genre
+                    : game.genre?.en
               ),
             ]
               .map((s) => s.trim())
@@ -184,11 +291,55 @@ jobs:
                   : (rawTag || "PRE-ORDER");
             }
 
-            const tagText = effectiveTag;
+            let notificationLabel;
+            let bodyText;
 
-            const detailLine = [tagText, rawGenre, dateText]
-              .filter(Boolean)
-              .join(" · ");
+            if (change.type === "NEW_GAME") {
+              notificationLabel = "NEW GAME";
+
+              const detailLine = [
+                effectiveTag,
+                rawGenre,
+                dateText,
+              ].filter(Boolean).join(" · ");
+
+              bodyText = detailLine
+                ? `${detailLine}. Tap to check store links & details.`
+                : "Tap to check store links & details.";
+
+            } else if (change.type === "AVAILABLE_NOW") {
+              notificationLabel = "AVAILABLE NOW";
+
+              bodyText =
+                `${change.stores.join(" and ")} link is now available. ` +
+                "Tap to view the game in PriceScope.";
+
+            } else {
+              notificationLabel = "DISCOVERY UPDATE";
+
+              const labels = {
+                genreTag: "genre",
+                genre: "genre",
+                date: "release date",
+                releaseDate: "release date",
+                steamAppId: "Steam store information",
+                iosAppId: "App Store information",
+                androidPackage: "Google Play information",
+                storeLinks: "store link",
+              };
+
+              const details = [
+                ...new Set(
+                  (change.changedFields || []).map(
+                    (field) => labels[field] || field
+                  )
+                ),
+              ];
+
+              bodyText =
+                `${details.join(", ")} updated. ` +
+                "Tap to view the game in PriceScope.";
+            }
 
             // Use every genre as a notification topic
             const topicParts = genreParts.length
@@ -204,10 +355,9 @@ jobs:
             ];
 
             console.log(
-              `New game "${title}" -> genres:`,
-              genreParts,
-              "-> topics:",
-              topics
+              `"${title}" -> type: ${change.type}`,
+              "genres:", genreParts,
+              "topics:", topics
             );
 
             if (topics.length === 0) {
@@ -243,10 +393,8 @@ jobs:
             const message = {
               condition,
               notification: {
-                title: `${title} — ${tagText}`,
-                body: detailLine
-                  ? `${detailLine}. Tap to check store links & details.`
-                  : "Tap to check store links & details.",
+                title: `${title} — ${notificationLabel}`,
+                body: bodyText,
               },
               data,
               android: {
@@ -258,6 +406,7 @@ jobs:
 
             console.log(
               `Successfully sent "${title}"`,
+              `Type: ${change.type}`,
               `Condition: ${condition}`,
               `Message ID: ${msgId}`
             );
