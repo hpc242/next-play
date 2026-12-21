@@ -1177,6 +1177,66 @@
       },
       "isHero": false
     },
+    {   
+    "title": "Suikoden STAR LEAP",
+    "genre": {
+      "en": "RPG",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "tag": {
+      "en": "COMING SOON",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "genreTag": "RPG",
+    "date": {
+      "en": "31-3-2027 (iOS · Android)",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3668850/header.jpg",
+    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+    "rating": {
+      "en": "",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "steamAppId": "3668850",
+    "iosAppId": "6746180100",
+    "androidPackage": "jp.konami.suikoden.starleap",
+    "query": "Suikoden STAR LEAP",
+    "storeUrl": "https://play.google.com/store/apps/details?id=jp.konami.suikoden.starleap",
+    "iosStoreUrl": "https://apps.apple.com/us/app/suikoden-star-leap-fantasy-rpg/id6746180100?uo=4",
+    "googlePlayUrl": "https://play.google.com/store/apps/details?id=jp.konami.suikoden.starleap",
+    "appStoreUrl": "https://apps.apple.com/us/app/suikoden-star-leap-fantasy-rpg/id6746180100?uo=4",
+    "linkStatus": {
+      "en": "Available",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "isHero": false
+  },
     {
       "title": "Caves of Qud",
       "isHero": false,
