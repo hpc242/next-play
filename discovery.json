@@ -1238,65 +1238,65 @@
       "isHero": false
     },
     {
-    "title": "Demon Slayer Mobile: Kengeki",
-    "genre": {
-      "en": "Action · RPG",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
+      "title": "Demon Slayer Mobile: Kengeki",
+      "genre": {
+        "en": "Action · RPG",
+        "es": "Action · RPG",
+        "fr": "Action · RPG",
+        "ja": "Action · RPG",
+        "zh": "Action · RPG",
+        "vi": "Action · RPG",
+        "ru": "Action · RPG"
+      },
+      "tag": {
+        "en": "COMING SOON",
+        "es": "PRÓXIMAMENTE",
+        "fr": "BIENTÔT DISPONIBLE",
+        "ja": "近日配信予定",
+        "zh": "即将推出",
+        "vi": "Sắp ra mắt",
+        "ru": "СКОРО"
+      },
+      "genreTag": "Action · RPG",
+      "date": {
+        "en": "2027-03-21 (iOS · Android)",
+        "es": "2027-03-21 (iOS · Android)",
+        "fr": "2027-03-21 (iOS · Android)",
+        "ja": "2027-03-21 (iOS · Android)",
+        "zh": "2027-03-21 (iOS · Android)",
+        "vi": "2027-03-21 (iOS · Android)",
+        "ru": "2027-03-21 (iOS · Android)"
+      },
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2c/67/99/2c679938-df8c-6da8-1ee7-f0d533cc151e/Placeholder.mill/1200x630wa.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "steamAppId": "",
+      "iosAppId": "6802253691",
+      "androidPackage": "com.aniplex.kimetsu.ww",
+      "query": "Demon Slayer Mobile: Kengeki",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.aniplex.kimetsu.ww",
+      "iosStoreUrl": "https://apps.apple.com/us/app/demon-slayer-mobile-kengeki/id6802253691?uo=4",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.aniplex.kimetsu.ww",
+      "appStoreUrl": "https://apps.apple.com/us/app/demon-slayer-mobile-kengeki/id6802253691?uo=4",
+      "linkStatus": {
+        "en": "Available",
+        "es": "Disponible",
+        "fr": "Disponible",
+        "ja": "利用可能",
+        "zh": "可用",
+        "vi": "Khả dụng",
+        "ru": "Доступно"
+      },
+      "isHero": false
     },
-    "tag": {
-      "en": "COMING SOON",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "genreTag": "Action · RPG",
-    "date": {
-      "en": "2027-03-21 (iOS · Android)",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "cover": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2c/67/99/2c679938-df8c-6da8-1ee7-f0d533cc151e/Placeholder.mill/1200x630wa.jpg",
-    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-    "rating": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "steamAppId": "",
-    "iosAppId": "6802253691",
-    "androidPackage": "com.aniplex.kimetsu.ww",
-    "query": "Demon Slayer Mobile: Kengeki",
-    "storeUrl": "https://play.google.com/store/apps/details?id=com.aniplex.kimetsu.ww",
-    "iosStoreUrl": "https://apps.apple.com/us/app/demon-slayer-mobile-kengeki/id6802253691?uo=4",
-    "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.aniplex.kimetsu.ww",
-    "appStoreUrl": "https://apps.apple.com/us/app/demon-slayer-mobile-kengeki/id6802253691?uo=4",
-    "linkStatus": {
-      "en": "Available",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "isHero": false
-  },
     {
       "title": "Caves of Qud",
       "isHero": false,
