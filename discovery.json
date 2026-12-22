@@ -590,7 +590,7 @@
         "vi": "Khả dụng",
         "ru": "Доступно"
       },
-      "isHero": true
+      "isHero": false
     },
     {
       "title": "Detective Cowlington and the Secrets of Blackwood",
@@ -1357,6 +1357,66 @@
       },
       "isHero": false
     },
+     {
+    "title": "ReStory: Chill Electronics Repairs",
+    "genre": {
+      "en": "Simulation",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "tag": {
+      "en": "RELEASED",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "genreTag": "Simulation",
+    "date": {
+      "en": "2026-12-21 (iOS · Android)",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3812600/header.jpg",
+    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+    "rating": {
+      "en": "Steam: 99% Overwhelmingly Positive",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "steamAppId": "3812600",
+    "iosAppId": "6831212598",
+    "androidPackage": "com.tinybuild.restory",
+    "query": "ReStory",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.tinybuild.restory",
+    "iosStoreUrl": "https://apps.apple.com/us/app/restory-chill-repair-shop/id6831212598?uo=4",
+    "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.tinybuild.restory",
+    "appStoreUrl": "https://apps.apple.com/us/app/restory-chill-repair-shop/id6831212598?uo=4",
+    "linkStatus": {
+      "en": "Available",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "isHero": true
+  },
     {
       "title": "Caves of Qud",
       "isHero": false,
