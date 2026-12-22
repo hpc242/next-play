@@ -179,13 +179,15 @@ jobs:
           }
 
           function slug(value) {
-            return String(value)
+            const result = String(value)
               .normalize('NFKD')
               .replace(/[\u0300-\u036f]/g, '')
               .toLowerCase()
               .trim()
               .replace(/[^a-z0-9]+/g, '_')
               .replace(/^_+|_+$/g, '');
+            if (result === 'deck_builder') return 'deckbuilder';
+            return result;
           }
 
           function getGenres(game) {
