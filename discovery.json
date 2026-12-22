@@ -1298,66 +1298,6 @@
       "isHero": false
     },
     {
-      "title": "MyriaSands",
-      "genre": {
-        "en": "RPG · strategy · roguelike",
-        "es": "RPG · Strategy · Roguelike",
-        "fr": "RPG · Strategy · Roguelike",
-        "ja": "RPG · Strategy · Roguelike",
-        "zh": "RPG · Strategy · Roguelike",
-        "vi": "RPG · Strategy · Roguelike",
-        "ru": "RPG · Strategy · Roguelike"
-      },
-      "tag": {
-        "en": "COMING SOON",
-        "es": "PRÓXIMAMENTE",
-        "fr": "BIENTÔT DISPONIBLE",
-        "ja": "近日配信予定",
-        "zh": "即将推出",
-        "vi": "Sắp ra mắt",
-        "ru": "СКОРО"
-      },
-      "genreTag": "RPG · strategy · roguelike",
-      "date": {
-        "en": "2027 (iOS · Android)",
-        "es": "2027 (iOS · Android)",
-        "fr": "2027 (iOS · Android)",
-        "ja": "2027年 (iOS · Android)",
-        "zh": "2027 (iOS · Android)",
-        "vi": "2027 (iOS · Android)",
-        "ru": "2027 (iOS · Android)"
-      },
-      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5736470/header.jpg",
-      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-      "rating": {
-        "en": "",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
-      },
-      "steamAppId": "5736470",
-      "iosAppId": "",
-      "androidPackage": "",
-      "query": "MyriaSands",
-      "storeUrl": "",
-      "iosStoreUrl": "",
-      "googlePlayUrl": "",
-      "appStoreUrl": "",
-      "linkStatus": {
-        "en": "No store link yet",
-        "es": "Enlace de tienda aún no disponible",
-        "fr": "Lien de la boutique non disponible",
-        "ja": "ストアリンクはまだありません",
-        "zh": "暂无商店链接",
-        "vi": "Chưa có liên kết cửa hàng",
-        "ru": "Ссылка на магазин пока отсутствует"
-      },
-      "isHero": false
-    },
-    {
       "title": "ReStory: Chill Electronics Repairs",
       "genre": {
         "en": "Simulation",
