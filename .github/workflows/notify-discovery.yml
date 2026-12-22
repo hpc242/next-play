@@ -8,7 +8,7 @@ on:
       - discovery.json
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   notify:
@@ -27,6 +27,49 @@ jobs:
 
       - name: Install Firebase Admin
         run: npm install --no-save firebase-admin
+
+      - name: Update discovery timestamp (UTC)
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const file = 'discovery.json';
+          const raw = fs.readFileSync(file, 'utf8');
+
+          // Validate first, then update only the top-level updatedAt value.
+          const document = JSON.parse(raw);
+          if (!document || Array.isArray(document) || typeof document !== 'object') {
+            throw new Error('discovery.json must be a JSON object.');
+          }
+          if (!Object.prototype.hasOwnProperty.call(document, 'updatedAt')) {
+            throw new Error('discovery.json is missing the top-level updatedAt field.');
+          }
+
+          const todayUtc = new Date().toISOString().slice(0, 10);
+          const match = raw.match(/(\"updatedAt\"\s*:\s*\")([^\"]*)(\")/);
+          if (!match) {
+            throw new Error('Could not locate the top-level updatedAt value.');
+          }
+          const updated = raw.replace(match[0], `${match[1]}${todayUtc}${match[3]}`);
+
+          // Ensure the edited file is still valid JSON.
+          JSON.parse(updated);
+          if (updated !== raw) {
+            fs.writeFileSync(file, updated, 'utf8');
+            console.log(`updatedAt set to ${todayUtc} (UTC).`);
+          } else {
+            console.log(`updatedAt is already ${todayUtc} (UTC).`);
+          }
+          NODE
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add discovery.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update discovery timestamp [skip ci]"
+            git push origin HEAD:main
+          else
+            echo "No timestamp change to commit."
+          fi
 
       - name: Validate discovery.json
         run: jq empty discovery.json
@@ -238,7 +281,7 @@ jobs:
             console.log('Firebase Admin initialized successfully.');
 
             const beforeSha = process.env.BEFORE_SHA;
-            const afterSha = process.env.AFTER_SHA;
+            const afterSha = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
             const previousDocument = readJsonAtCommit(beforeSha, 'discovery.json');
             const currentDocument = readJsonAtCommit(afterSha, 'discovery.json');
 
