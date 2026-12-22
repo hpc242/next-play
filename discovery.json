@@ -1357,7 +1357,66 @@
       },
       "isHero": false
     },
-  
+    {
+      "title": "ReStory: Chill Electronics Repairs",
+      "genre": {
+        "en": "Simulation",
+        "es": "Simulation",
+        "fr": "Simulation",
+        "ja": "Simulation",
+        "zh": "Simulation",
+        "vi": "Simulation",
+        "ru": "Simulation"
+      },
+      "tag": {
+        "en": "RELEASED",
+        "es": "LANZADO",
+        "fr": "DISPONIBLE",
+        "ja": "配信中",
+        "zh": "已上线",
+        "vi": "Đã ra mắt",
+        "ru": "ВЫШЕЛ"
+      },
+      "genreTag": "Simulation",
+      "date": {
+        "en": "2026-12-21 (iOS · Android)",
+        "es": "2026-12-21 (iOS · Android)",
+        "fr": "2026-12-21 (iOS · Android)",
+        "ja": "2026-12-21 (iOS · Android)",
+        "zh": "2026-12-21 (iOS · Android)",
+        "vi": "2026-12-21 (iOS · Android)",
+        "ru": "2026-12-21 (iOS · Android)"
+      },
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3812600/e99dc0e496e4e39fc6f80053ddfd4d5e38fc0125/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "Steam: 99% Overwhelmingly Positive",
+        "es": "Steam: 99% Abrumadoramente positivas",
+        "fr": "Steam : 99 % extrêmement positives",
+        "ja": "Steam: 99% 圧倒的な好評",
+        "zh": "Steam: 99% 好评如潮",
+        "vi": "Steam: 99% Cực kỳ tích cực",
+        "ru": "Steam: 99% Крайне положительные"
+      },
+      "steamAppId": "3812600",
+      "iosAppId": "6831212598",
+      "androidPackage": "com.tinybuild.restory",
+      "query": "ReStory: Chill Electronics Repairs",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.tinybuild.restory",
+      "iosStoreUrl": "https://apps.apple.com/us/app/restory-chill-repair-shop/id6831212598?uo=4",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.tinybuild.restory",
+      "appStoreUrl": "https://apps.apple.com/us/app/restory-chill-repair-shop/id6831212598?uo=4",
+      "linkStatus": {
+        "en": "Available",
+        "es": "Disponible",
+        "fr": "Disponible",
+        "ja": "利用可能",
+        "zh": "可用",
+        "vi": "Khả dụng",
+        "ru": "Доступно"
+      },
+      "isHero": true
+    },
     {
       "title": "Caves of Qud",
       "isHero": false,
