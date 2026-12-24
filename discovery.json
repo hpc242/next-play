@@ -36,6 +36,62 @@
   },
   "games": [
     {
+      "title": "Darkest Dungeon II",
+      "genre": {
+        "en": "Roguelike · Turn-Based RPG",
+        "es": "Roguelike · Turn-Based RPG",
+        "fr": "Roguelike · Turn-Based RPG",
+        "ja": "Roguelike · Turn-Based RPG",
+        "zh": "Roguelike · Turn-Based RPG",
+        "vi": "Roguelike · Turn-Based RPG",
+        "ru": "Roguelike · Turn-Based RPG"
+      },
+      "tag": {
+        "en": "COMING SOON",
+        "es": "PRÓXIMAMENTE",
+        "fr": "BIENTÔT DISPONIBLE",
+        "ja": "近日配信予定",
+        "zh": "即将推出",
+        "vi": "Sắp ra mắt",
+        "ru": "СКОРО"
+      },
+      "date": {
+        "en": "2027 (Mobile)",
+        "es": "2027 (Móvil)",
+        "fr": "2027 (Mobile)",
+        "ja": "2027 (モバイル)",
+        "zh": "2027 (移动端)",
+        "vi": "2027 (Di động)",
+        "ru": "2027 (Мобильные)"
+      },
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1940340/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "Steam: 75% Mostly Positive",
+        "es": "Steam: 75% Mayormente positivas",
+        "fr": "Steam : 75% Plutôt positive",
+        "ja": "Steam: 75% 非常に好評",
+        "zh": "Steam：75% 多 主要是好评",
+        "vi": "Steam: 75% Đa số Tích cực",
+        "ru": "Steam: 75% В основном положительные"
+      },
+      "steamAppId": "1940340",
+      "query": "Darkest Dungeon II",
+      "storeUrl": "",
+      "googlePlayUrl": "",
+      "appStoreUrl": "",
+      "linkStatus": {
+        "en": "No store link yet",
+        "es": "Aún no hay enlace de tienda",
+        "fr": "Pas encore de lien vers la boutique",
+        "ja": "ストアリンクはまだありません",
+        "zh": "暂无商店链接",
+        "vi": "Chưa có link",
+        "ru": "Ссылка на магазин пока отсутствует"
+      },
+      "isHero": false
+    },
+    {
       "title": "GigaBash Mobile",
       "genre": {
         "en": "action",
@@ -188,63 +244,7 @@
       "iosStoreUrl": "https://apps.apple.com/us/app/dispatch/id6803199638",
       "isHero": false
     },
-    {
-      "title": "Darkest Dungeon II",
-      "genre": {
-        "en": "Roguelike · Turn-Based RPG",
-        "es": "Roguelike · Turn-Based RPG",
-        "fr": "Roguelike · Turn-Based RPG",
-        "ja": "Roguelike · Turn-Based RPG",
-        "zh": "Roguelike · Turn-Based RPG",
-        "vi": "Roguelike · Turn-Based RPG",
-        "ru": "Roguelike · Turn-Based RPG"
-      },
-      "tag": {
-        "en": "COMING SOON",
-        "es": "PRÓXIMAMENTE",
-        "fr": "BIENTÔT DISPONIBLE",
-        "ja": "近日配信予定",
-        "zh": "即将推出",
-        "vi": "Sắp ra mắt",
-        "ru": "СКОРО"
-      },
-      "date": {
-        "en": "2027 (Mobile)",
-        "es": "2027 (Móvil)",
-        "fr": "2027 (Mobile)",
-        "ja": "2027 (モバイル)",
-        "zh": "2027 (移动端)",
-        "vi": "2027 (Di động)",
-        "ru": "2027 (Мобильные)"
-      },
-      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1940340/header.jpg",
-      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-      "rating": {
-        "en": "Steam: 75% Mostly Positive",
-        "es": "Steam: 75% Mayormente positivas",
-        "fr": "Steam : 75% Plutôt positive",
-        "ja": "Steam: 75% 非常に好評",
-        "zh": "Steam：75% 多 主要是好评",
-        "vi": "Steam: 75% Đa số Tích cực",
-        "ru": "Steam: 75% В основном положительные"
-      },
-      "steamAppId": "1940340",
-      "query": "Darkest Dungeon II",
-      "storeUrl": "",
-      "googlePlayUrl": "",
-      "appStoreUrl": "",
-      "linkStatus": {
-        "en": "No store link yet",
-        "es": "Aún no hay enlace de tienda",
-        "fr": "Pas encore de lien vers la boutique",
-        "ja": "ストアリンクはまだありません",
-        "zh": "暂无商店链接",
-        "vi": "Chưa có link",
-        "ru": "Ссылка на магазин пока отсутствует"
-      },
-      "isHero": false
-    },
-    {
+     {
       "title": "StarVaders",
       "genre": {
         "en": "Roguelike · Deckbuilder",
