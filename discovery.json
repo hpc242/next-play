@@ -58,23 +58,23 @@
       },
       "date": {
         "en": "2027",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
+        "es": "2027",
+        "fr": "2027",
+        "ja": "2027",
+        "zh": "2027",
+        "vi": "2027",
+        "ru": "2027"
       },
       "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2824490/header.jpg",
       "fallbackCover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2824490/header.jpg",
       "rating": {
         "en": "Steam: 87% Very Positive",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
+        "es": "Steam: 87% Muy positivas",
+        "fr": "Steam : 87% très positives",
+        "ja": "Steam: 87% 非常に好評",
+        "zh": "Steam: 87% 特别好评",
+        "vi": "Steam: 87% Rất tích cực",
+        "ru": "Steam: 87% Очень положительные"
       },
       "steamAppId": "2824490",
       "iosAppId": "",
@@ -295,7 +295,7 @@
       "iosStoreUrl": "https://apps.apple.com/us/app/dispatch/id6803199638",
       "isHero": false
     },
-     {
+    {
       "title": "StarVaders",
       "genre": {
         "en": "Roguelike · Deckbuilder",
@@ -440,7 +440,7 @@
       "appStoreUrl": "https://apps.apple.com/us/app/aquila-legion-tactics/id6835949489",
       "isHero": false
     },
-     {
+    {
       "title": "Diceomancer",
       "releaseDate": "2027-01-12",
       "genre": {
