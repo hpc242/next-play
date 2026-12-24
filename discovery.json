@@ -545,31 +545,31 @@
     {
       "title": "DCKO",
       "genre": {
-        "en": "Fighting",
-        "es": "Lucha",
-        "fr": "Combat",
-        "ja": "対戦格闘",
-        "zh": "格斗",
-        "vi": "Đối kháng",
-        "ru": "Файтинг"
+        "en": "Fighting · Action",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
       },
       "tag": {
-        "en": "Action",
-        "es": "Action",
-        "fr": "Action",
-        "ja": "Action",
-        "zh": "Action",
-        "vi": "Action",
-        "ru": "Action"
+        "en": "Fighting · Action",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
       },
       "date": {
-        "en": "2027 (iOS · Android)",
-        "es": "2027 (iOS · Android)",
-        "fr": "2027 (iOS · Android)",
-        "ja": "2027年 (iOS · Android)",
-        "zh": "2027年 (iOS · Android)",
-        "vi": "2027 (iOS · Android)",
-        "ru": "2027 (iOS · Android)"
+        "en": "2027-02-24 (iOS · Android)",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
       },
       "cover": "https://play-lh.googleusercontent.com/6qijviwRhHDkJxCfuqkWuPDvKXvXsjuSgBDTc53JHT3be44n0L-gztzDyvWpvdgJuqd6vGBkSTzMdGmooI8wrA=s0-br30",
       "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
@@ -587,9 +587,9 @@
       "androidPackage": "com.dropfake.wb.dcko",
       "query": "DCKO",
       "storeUrl": "https://play.google.com/store/apps/details?id=com.dropfake.wb.dcko",
-      "iosStoreUrl": "",
+      "iosStoreUrl": "https://apps.apple.com/us/app/dcko-super-hero-fighting-game/id6762230836",
       "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.dropfake.wb.dcko",
-      "appStoreUrl": "",
+      "appStoreUrl": "https://apps.apple.com/us/app/dcko-super-hero-fighting-game/id6762230836",
       "isHero": false
     },
     {
