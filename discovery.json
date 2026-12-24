@@ -389,58 +389,7 @@
       "appStoreUrl": "https://apps.apple.com/us/app/aquila-legion-tactics/id6835949489",
       "isHero": false
     },
-    {
-      "title": "He is Coming",
-      "releaseDate": "2025-07-17",
-      "genre": {
-        "en": "RPG · Strategy",
-        "es": "RPG · Strategy",
-        "fr": "RPG · Strategy",
-        "ja": "RPG · Strategy",
-        "zh": "RPG · Strategy",
-        "vi": "RPG · Strategy",
-        "ru": "RPG · Strategy"
-      },
-      "tag": {
-        "en": "EARLY ACCESS",
-        "es": "ACCESO ANTICIPADO",
-        "fr": "ACCÈS ANTICIPÉ",
-        "ja": "アーリーアクセス",
-        "zh": "抢先体验",
-        "vi": "TRUY CẬP SỚM",
-        "ru": "РАННИЙ ДОСТУП"
-      },
-      "date": {
-        "en": "Jul 17, 2025 (Early Access)",
-        "es": "17 jul. 2025 (Acceso anticipado)",
-        "fr": "17 juill. 2025 (Accès anticipé)",
-        "ja": "2025年7月17日 (アーリーアクセス)",
-        "zh": "2025年7月17日 (抢先体验)",
-        "vi": "17 Th7, 2025 (Truy cập sớm)",
-        "ru": "17 июл. 2025 г. (Ранний доступ)"
-      },
-      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2824490/header.jpg",
-      "fallbackCover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2824490/header.jpg",
-      "rating": {
-        "en": "Steam Early Access (PC)",
-        "es": "Steam Early Access (PC)",
-        "fr": "Steam Early Access (PC)",
-        "ja": "Steam Early Access (PC)",
-        "zh": "Steam Early Access (PC)",
-        "vi": "Steam Early Access (PC)",
-        "ru": "Steam Early Access (PC)"
-      },
-      "steamAppId": "2824490",
-      "iosAppId": "",
-      "androidPackage": "",
-      "query": "He is Coming",
-      "storeUrl": "https://store.steampowered.com/app/2824490/He_is_Coming/",
-      "iosStoreUrl": "",
-      "googlePlayUrl": "",
-      "appStoreUrl": "",
-      "isHero": false
-    },
-    {
+     {
       "title": "Diceomancer",
       "releaseDate": "2027-01-12",
       "genre": {
