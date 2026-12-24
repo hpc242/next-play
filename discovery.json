@@ -1418,66 +1418,6 @@
       "isHero": true
     },
     {
-      "title": "GigaBash Mobile",
-      "genre": {
-        "en": "action",
-        "es": "action",
-        "fr": "action",
-        "ja": "action",
-        "zh": "action",
-        "vi": "action",
-        "ru": "action"
-      },
-      "tag": {
-        "en": "RELEASED",
-        "es": "LANZADO",
-        "fr": "DISPONIBLE",
-        "ja": "配信中",
-        "zh": "已上线",
-        "vi": "Đã ra mắt",
-        "ru": "ВЫШЕЛ"
-      },
-      "genreTag": "Action",
-      "date": {
-        "en": "2026-12-23 (iOS · Android)",
-        "es": "2026-12-23 (iOS · Android)",
-        "fr": "2026-12-23 (iOS · Android)",
-        "ja": "2026-12-23 (iOS · Android)",
-        "zh": "2026-12-23 (iOS · Android)",
-        "vi": "2026-12-23 (iOS · Android)",
-        "ru": "2026-12-23 (iOS · Android)"
-      },
-      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1546400/ae0f1d006f8b75960ff860cb3e4a40dd629d78e7/header.jpg",
-      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-      "rating": {
-        "en": "Steam: 95% Overwhelmingly Positive",
-        "es": "Steam: 95% abrumadoramente positivas",
-        "fr": "Steam : 95 % extrêmement positives",
-        "ja": "Steam: 95% 圧倒的に好評",
-        "zh": "Steam: 95% 好评如潮",
-        "vi": "Steam: 95% Cực kỳ tích cực",
-        "ru": "Steam: 95% Крайне положительные"
-      },
-      "steamAppId": "",
-      "iosAppId": "",
-      "androidPackage": "...",
-      "query": "GigaBash Mobile",
-      "storeUrl": "https://play.google.com/store/apps/details?id=com.passionrepublicgames.gigabashmobile",
-      "iosStoreUrl": "https://apps.apple.com/us/app/gigabash-mobile/id6755032915",
-      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.passionrepublicgames.gigabashmobile",
-      "appStoreUrl": "https://apps.apple.com/us/app/gigabash-mobile/id6755032915",
-      "linkStatus": {
-        "en": "Available",
-        "es": "Disponible",
-        "fr": "Disponible",
-        "ja": "配信中",
-        "zh": "可用",
-        "vi": "Có sẵn",
-        "ru": "Доступно"
-      },
-      "isHero": false
-    },
-    {
       "title": "Caves of Qud",
       "isHero": false,
       "genre": {
