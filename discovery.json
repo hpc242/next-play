@@ -35,66 +35,7 @@
     "storeUrl": ""
   },
   "games": [
-    {
-      "title": "Hadean Tactics",
-      "genre": {
-        "en": "RPG · Deck Builder · Strategy",
-        "es": "RPG · Deckbuilding · Strategy",
-        "fr": "RPG · Deckbuilding · Strategy",
-        "ja": "RPG · Deckbuilding · Strategy",
-        "zh": "RPG · Deckbuilding · Strategy",
-        "vi": "RPG · Deckbuilding · Strategy",
-        "ru": "RPG · Deckbuilding · Strategy"
-      },
-      "tag": {
-        "en": "",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
-      },
-      "genreTag": "RPG · Deck Builder · Strategy",
-      "date": {
-        "en": "2027-01-26 (iOS · Android)",
-        "es": "2027-01-26 (iOS · Android)",
-        "fr": "2027-01-26 (iOS · Android)",
-        "ja": "2027-01-26 (iOS · Android)",
-        "zh": "2027-01-26 (iOS · Android)",
-        "vi": "2027-01-26 (iOS · Android)",
-        "ru": "2027-01-26 (iOS · Android)"
-      },
-      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1260590/d4498733d941656ba78d67c82eddd1e62d55840f/header.jpg",
-      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-      "rating": {
-        "en": "Steam: 89% Very Positive",
-        "es": "Steam: 89% Muy positivas",
-        "fr": "Steam : 89% Très positif",
-        "ja": "Steam: 89% 非常に好評",
-        "zh": "Steam: 89% 好评如潮",
-        "vi": "Steam: 89% Rất tích cực",
-        "ru": "Steam: 89% Очень положительные"
-      },
-      "steamAppId": "",
-      "iosAppId": "6819177802",
-      "androidPackage": "com.EmberFishGames.HadeanTactics",
-      "query": "Hadean Tactics",
-      "storeUrl": "https://play.google.com/store/apps/details?id=com.EmberFishGames.HadeanTactics",
-      "iosStoreUrl": "https://apps.apple.com/us/app/hadean-tactics/id6840990106",
-      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.EmberFishGames.HadeanTactics",
-      "appStoreUrl": "https://apps.apple.com/us/app/hadean-tactics/id6840990106?l=vi",
-      "linkStatus": {
-        "en": "",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
-      },
-      "isHero": false
-    },
+    
     {
       "title": "He is Coming",
       "releaseDate": "2027",
