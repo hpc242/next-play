@@ -35,66 +35,7 @@
     "storeUrl": ""
   },
   "games": [
-    {
-      "title": "Gundam Blitz Order",
-      "genre": {
-        "en": "RPG · Simulator · Strategy",
-        "es": "RPG · Simulator · Strategy",
-        "fr": "RPG · Simulator · Strategy",
-        "ja": "RPG · Simulator · Strategy",
-        "zh": "RPG · Simulator · Strategy",
-        "vi": "RPG · Simulator · Strategy",
-        "ru": "RPG · Simulator · Strategy"
-      },
-      "tag": {
-        "en": "",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
-      },
-      "genreTag": "RPG · Simulator · Strategy",
-      "date": {
-        "en": "2027-02-28 (iOS · Android)",
-        "es": "2027-02-28 (iOS · Android)",
-        "fr": "2027-02-28 (iOS · Android)",
-        "ja": "2027-02-28 (iOS · Android)",
-        "zh": "2027-02-28 (iOS · Android)",
-        "vi": "2027-02-28 (iOS · Android)",
-        "ru": "2027-02-28 (iOS · Android)"
-      },
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/de/78/43/de7843b8-a762-3ae8-36c3-70c88f32d7b9/Placeholder.mill/1200x630wa.jpg",
-      "fallbackCover": "https://play-lh.googleusercontent.com/pcsb/AEecphZ7V_zrH2ih4n-ZJQwQktsk8bBWKxZR69fVW9tsZvNPm_6MllRDAUr3cC2bpYv8Qxac1JsYH6l5b_X1gI1mrm9vWV_t9Q=w480-h960-rw",
-      "rating": {
-        "en": "",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
-      },
-      "steamAppId": "",
-      "iosAppId": "6809360644",
-      "androidPackage": "com.bandainamcoent.gundamblitzorder_ww",
-      "query": "Gundam Blitz Order",
-      "storeUrl": "https://play.google.com/store/apps/details?id=com.bandainamcoent.gundamblitzorder_ww",
-      "iosStoreUrl": "https://apps.apple.com/us/app/gundam-blitz-order/id6809360644?uo=4",
-      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.bandainamcoent.gundamblitzorder_ww",
-      "appStoreUrl": "https://apps.apple.com/us/app/gundam-blitz-order/id6809360644?uo=4",
-      "linkStatus": {
-        "en": "",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
-      },
-      "isHero": false
-    },
+    
     {
       "title": "Hadean Tactics",
       "genre": {
