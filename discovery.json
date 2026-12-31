@@ -36,6 +36,66 @@
   },
   "games": [
     {
+    "title": "The Lighthouse: Signal Down",
+    "genre": {
+      "en": "Adventure · Puzzle",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "tag": {
+      "en": "",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "genreTag": "Adventure · Puzzle",
+    "date": {
+      "en": "2027-01-17 (iOS · Android)",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/5763910/4e359aa342e6c15154efd721a03dc87640cf8771/header.jpg",
+    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+    "rating": {
+      "en": "",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "steamAppId": "",
+    "iosAppId": "6839138729",
+    "androidPackage": "com.glitchgames.lighthouse",
+    "query": "The Lighthouse: Signal Down",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.glitchgames.lighthouse",
+    "iosStoreUrl": "https://apps.apple.com/us/app/the-lighthouse-signal-down/id6839138729",
+    "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.glitchgames.lighthouse",
+    "appStoreUrl": "https://apps.apple.com/us/app/the-lighthouse-signal-down/id6839138729",
+    "linkStatus": {
+      "en": "",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "isHero": false
+  },
+    {
       "title": "ANANTA",
       "genre": {
         "en": "Action · RPG",
