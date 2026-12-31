@@ -36,65 +36,65 @@
   },
   "games": [
     {
-    "title": "Climb to the King",
-    "genre": {
-      "en": "Action · Roguelike",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
+      "title": "Climb to the King",
+      "genre": {
+        "en": "Action · Roguelike",
+        "es": "Action · Roguelike",
+        "fr": "Action · Roguelike",
+        "ja": "Action · Roguelike",
+        "zh": "Action · Roguelike",
+        "vi": "Action · Roguelike",
+        "ru": "Action · Roguelike"
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "genreTag": "Action · Roguelike",
+      "date": {
+        "en": "2027-01-12 (iOS · Android)",
+        "es": "2027-01-12 (iOS · Android)",
+        "fr": "2027-01-12 (iOS · Android)",
+        "ja": "2027-01-12 (iOS · Android)",
+        "zh": "2027-01-12 (iOS · Android)",
+        "vi": "2027-01-12 (iOS · Android)",
+        "ru": "2027-01-12 (iOS · Android)"
+      },
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5808900/deef03d5b6a26f586e3650c91b25db138345c900/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "steamAppId": "5808900",
+      "iosAppId": "6823392146",
+      "androidPackage": "com.climbtotheking.game",
+      "query": "Climb to the King",
+      "storeUrl": "",
+      "iosStoreUrl": "https://apps.apple.com/us/app/climb-to-the-king/id6823392146",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.climbtotheking.game",
+      "appStoreUrl": "https://apps.apple.com/us/app/climb-to-the-king/id6823392146",
+      "linkStatus": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "isHero": false
     },
-    "tag": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "genreTag": "Action · Roguelike",
-    "date": {
-      "en": "2027-01-12 (iOS · Android)",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5808900/deef03d5b6a26f586e3650c91b25db138345c900/header.jpg",
-    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-    "rating": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "steamAppId": "5808900",
-    "iosAppId": "6823392146",
-    "androidPackage": "com.climbtotheking.game",
-    "query": "Climb to the King",
-    "storeUrl": "",
-    "iosStoreUrl": "https://apps.apple.com/us/app/climb-to-the-king/id6823392146",
-    "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.climbtotheking.game",
-    "appStoreUrl": "https://apps.apple.com/us/app/climb-to-the-king/id6823392146",
-    "linkStatus": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "isHero": false
-  },
     {
       "title": "Sticky Snap!",
       "genre": {
