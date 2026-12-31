@@ -36,65 +36,65 @@
   },
   "games": [
     {
-    "title": "Genesis War: Idle RPG",
-    "genre": {
-      "en": "RPG",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
+      "title": "Genesis War: Idle RPG",
+      "genre": {
+        "en": "RPG",
+        "es": "RPG",
+        "fr": "RPG",
+        "ja": "RPG",
+        "zh": "RPG",
+        "vi": "RPG",
+        "ru": "RPG"
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "genreTag": "RPG",
+      "date": {
+        "en": "2027-01-20 (iOS · Android)",
+        "es": "2027-01-20 (iOS · Android)",
+        "fr": "2027-01-20 (iOS · Android)",
+        "ja": "2027-01-20 (iOS · Android)",
+        "zh": "2027-01-20 (iOS · Android)",
+        "vi": "2027-01-20 (iOS · Android)",
+        "ru": "2027-01-20 (iOS · Android)"
+      },
+      "cover": "https://static.line.games/official/202611/game/game_1794376170674.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "steamAppId": "",
+      "iosAppId": "6805117419",
+      "androidPackage": "com.linegames.gmi",
+      "query": "Cauldron: The Minigame RPG",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.linegames.gmi",
+      "iosStoreUrl": "https://apps.apple.com/us/app/genesis-war-idle-rpg/id6805117419",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.linegames.gmi",
+      "appStoreUrl": "https://apps.apple.com/us/app/genesis-war-idle-rpg/id6805117419",
+      "linkStatus": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "isHero": false
     },
-    "tag": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "genreTag": "RPG",
-    "date": {
-      "en": "2027-01-20 (iOS · Android)",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "cover": "https://static.line.games/official/202611/game/game_1794376170674.jpg",
-    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-    "rating": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "steamAppId": "",
-    "iosAppId": "6805117419",
-    "androidPackage": "com.linegames.gmi",
-    "query": "Cauldron: The Minigame RPG",
-    "storeUrl": "https://play.google.com/store/apps/details?id=com.linegames.gmi",
-    "iosStoreUrl": "https://apps.apple.com/us/app/genesis-war-idle-rpg/id6805117419",
-    "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.linegames.gmi",
-    "appStoreUrl": "https://apps.apple.com/us/app/genesis-war-idle-rpg/id6805117419",
-    "linkStatus": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "isHero": false
-  },
     {
       "title": "Cauldron: The Minigame RPG",
       "genre": {
