@@ -35,126 +35,126 @@
     "storeUrl": ""
   },
   "games": [
-     {
-    "title": "MiSide",
-    "genre": {
-      "en": "RPG · Adventure · Simulation",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
+    {
+      "title": "MiSide",
+      "genre": {
+        "en": "RPG · Adventure · Simulation",
+        "es": "RPG · Adventure · Simulation",
+        "fr": "RPG · Adventure · Simulation",
+        "ja": "RPG · Adventure · Simulation",
+        "zh": "RPG · Adventure · Simulation",
+        "vi": "RPG · Adventure · Simulation",
+        "ru": "RPG · Adventure · Simulation"
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "genreTag": "RPG · Adventure · Simulation",
+      "date": {
+        "en": "2027-01-06 (iOS · Android)",
+        "es": "2027-01-06 (iOS · Android)",
+        "fr": "2027-01-06 (iOS · Android)",
+        "ja": "2027-01-06 (iOS · Android)",
+        "zh": "2027-01-06 (iOS · Android)",
+        "vi": "2027-01-06 (iOS · Android)",
+        "ru": "2027-01-06 (iOS · Android)"
+      },
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2527500/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "Steam: 95% Overwhelmingly Positive",
+        "es": "Steam: 95% Abrumadoramente positivas",
+        "fr": "Steam : 95% extrêmement positives",
+        "ja": "Steam: 95% 圧倒的に好評",
+        "zh": "Steam：95% 好评如潮",
+        "vi": "Steam: 95% Cực kỳ tích cực",
+        "ru": "Steam: 95% Крайне положительные"
+      },
+      "steamAppId": "2527500",
+      "iosAppId": "6464297796",
+      "androidPackage": "com.aihasto.miside.android",
+      "query": "MiSide",
+      "storeUrl": "",
+      "iosStoreUrl": "https://apps.apple.com/us/app/miside/id6464297796",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.aihasto.miside.android",
+      "appStoreUrl": "https://apps.apple.com/us/app/miside/id6464297796",
+      "linkStatus": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "isHero": false
     },
-    "tag": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
+    {
+      "title": "Wheelie King 9",
+      "genre": {
+        "en": "Action · Arcade",
+        "es": "Action · Arcade",
+        "fr": "Action · Arcade",
+        "ja": "Action · Arcade",
+        "zh": "Action · Arcade",
+        "vi": "Action · Arcade",
+        "ru": "Action · Arcade"
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "genreTag": "Action · Arcade",
+      "date": {
+        "en": "2027-01-04 (iOS · Android)",
+        "es": "2027-01-04 (iOS · Android)",
+        "fr": "2027-01-04 (iOS · Android)",
+        "ja": "2027-01-04 (iOS · Android)",
+        "zh": "2027-01-04 (iOS · Android)",
+        "vi": "2027-01-04 (iOS · Android)",
+        "ru": "2027-01-04 (iOS · Android)"
+      },
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5386830/40ec32bd900aec0affffe8a5d65c71469315c31b/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "steamAppId": "5386830",
+      "iosAppId": "6803070312",
+      "androidPackage": "com.kimblegames.wheelieking9",
+      "query": "Wheelie King 9",
+      "storeUrl": "",
+      "iosStoreUrl": "https://apps.apple.com/us/app/wheelie-king-9/id6803070312",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.kimblegames.wheelieking9",
+      "appStoreUrl": "https://apps.apple.com/us/app/wheelie-king-9/id6803070312",
+      "linkStatus": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "isHero": false
     },
-    "genreTag": "RPG · Adventure · Simulation",
-    "date": {
-      "en": "2027-01-06 (iOS · Android)",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2527500/header.jpg",
-    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-    "rating": {
-      "en": "Steam: 95% Overwhelmingly Positive",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "steamAppId": "2527500",
-    "iosAppId": "6464297796",
-    "androidPackage": "com.aihasto.miside.android",
-    "query": "MiSide",
-    "storeUrl": "",
-    "iosStoreUrl": "https://apps.apple.com/us/app/miside/id6464297796",
-    "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.aihasto.miside.android",
-    "appStoreUrl": "https://apps.apple.com/us/app/miside/id6464297796",
-    "linkStatus": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "isHero": false
-  },
-     {
-    "title": "Wheelie King 9",
-    "genre": {
-      "en": "Action · Arcade",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "tag": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "genreTag": "Action · Arcade",
-    "date": {
-      "en": "2027-01-04 (iOS · Android)",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5386830/40ec32bd900aec0affffe8a5d65c71469315c31b/header.jpg",
-    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-    "rating": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "steamAppId": "5386830",
-    "iosAppId": "6803070312",
-    "androidPackage": "com.kimblegames.wheelieking9",
-    "query": "Wheelie King 9",
-    "storeUrl": "",
-    "iosStoreUrl": "https://apps.apple.com/us/app/wheelie-king-9/id6803070312",
-    "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.kimblegames.wheelieking9",
-    "appStoreUrl": "https://apps.apple.com/us/app/wheelie-king-9/id6803070312",
-    "linkStatus": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "isHero": false
-  },
     {
       "title": "Gundam Blitz Order",
       "genre": {
