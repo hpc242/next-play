@@ -36,65 +36,65 @@
   },
   "games": [
     {
-    "title": "Cauldron: The Minigame RPG",
-    "genre": {
-      "en": "RPG",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
+      "title": "Cauldron: The Minigame RPG",
+      "genre": {
+        "en": "RPG",
+        "es": "RPG",
+        "fr": "RPG",
+        "ja": "RPG",
+        "zh": "RPG",
+        "vi": "RPG",
+        "ru": "RPG"
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "genreTag": "RPG",
+      "date": {
+        "en": "2027-01-19 (iOS · Android)",
+        "es": "2027-01-19 (iOS · Android)",
+        "fr": "2027-01-19 (iOS · Android)",
+        "ja": "2027-01-19 (iOS · Android)",
+        "zh": "2027-01-19 (iOS · Android)",
+        "vi": "2027-01-19 (iOS · Android)",
+        "ru": "2027-01-19 (iOS · Android)"
+      },
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2619650/header.jpg?t=1796216721",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "Steam: 92% Very Positive",
+        "es": "Steam: 92% Muy positivas",
+        "fr": "Steam : 92 % très positives",
+        "ja": "Steam: 92% 非常に好評",
+        "zh": "Steam：92% 好评如潮",
+        "vi": "Steam: 92% Rất tích cực",
+        "ru": "Steam: 92% Очень положительные"
+      },
+      "steamAppId": "",
+      "iosAppId": "6764055160",
+      "androidPackage": "com.snapbreak.cauldron",
+      "query": "Cauldron: The Minigame RPG",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.snapbreak.cauldron",
+      "iosStoreUrl": "https://apps.apple.com/us/app/cauldron-the-minigame-rpg/id6764055160",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.snapbreak.cauldron",
+      "appStoreUrl": "https://apps.apple.com/us/app/cauldron-the-minigame-rpg/id6764055160",
+      "linkStatus": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "isHero": false
     },
-    "tag": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "genreTag": "RPG",
-    "date": {
-      "en": "2027-01-19 (iOS · Android)",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2619650/header.jpg?t=1796216721",
-    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-    "rating": {
-      "en": "Steam: 92% Very Positive",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "steamAppId": "",
-    "iosAppId": "6764055160",
-    "androidPackage": "com.snapbreak.cauldron",
-    "query": "Cauldron: The Minigame RPG",
-    "storeUrl": "https://play.google.com/store/apps/details?id=com.snapbreak.cauldron",
-    "iosStoreUrl": "https://apps.apple.com/us/app/cauldron-the-minigame-rpg/id6764055160",
-    "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.snapbreak.cauldron",
-    "appStoreUrl": "https://apps.apple.com/us/app/cauldron-the-minigame-rpg/id6764055160",
-    "linkStatus": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "isHero": false
-  },
     {
       "title": "The Lighthouse: Signal Down",
       "genre": {
