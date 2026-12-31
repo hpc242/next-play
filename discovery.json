@@ -35,6 +35,66 @@
     "storeUrl": ""
   },
   "games": [
+     {
+    "title": "ANANTA",
+    "genre": {
+      "en": "Action · RPG",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "tag": {
+      "en": "",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "genreTag": "Action · RPG",
+    "date": {
+      "en": "2027-01-15 (iOS · Android)",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "cover": "https://r.res.easebar.com/pic/20250922/9433ec74-365e-4231-b3c5-e6ec05de22db.jpg",
+    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+    "rating": {
+      "en": "",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "steamAppId": "",
+    "iosAppId": "6776533126",
+    "androidPackage": "com.netease.anantana",
+    "query": "ANANTA",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.netease.anantana",
+    "iosStoreUrl": "https://apps.apple.com/us/app/ananta/id6776533126",
+    "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.netease.anantana",
+    "appStoreUrl": "https://apps.apple.com/us/app/ananta/id6776533126",
+    "linkStatus": {
+      "en": "",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "isHero": false
+  },
     {
       "title": "Sanrio Kawaii Me Live!",
       "genre": {
