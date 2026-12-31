@@ -35,6 +35,66 @@
     "storeUrl": ""
   },
   "games": [
+     {
+    "title": "Wheelie King 9",
+    "genre": {
+      "en": "Action · Arcade",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "tag": {
+      "en": "",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "genreTag": "Action · Arcade",
+    "date": {
+      "en": "2027-01-04 (iOS · Android)",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5386830/40ec32bd900aec0affffe8a5d65c71469315c31b/header.jpg",
+    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+    "rating": {
+      "en": "",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "steamAppId": "5386830",
+    "iosAppId": "6803070312",
+    "androidPackage": "com.kimblegames.wheelieking9",
+    "query": "Wheelie King 9",
+    "storeUrl": "",
+    "iosStoreUrl": "https://apps.apple.com/us/app/wheelie-king-9/id6803070312",
+    "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.kimblegames.wheelieking9",
+    "appStoreUrl": "https://apps.apple.com/us/app/wheelie-king-9/id6803070312",
+    "linkStatus": {
+      "en": "",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "isHero": false
+  },
     {
       "title": "Gundam Blitz Order",
       "genre": {
