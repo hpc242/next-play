@@ -35,6 +35,66 @@
     "storeUrl": ""
   },
   "games": [
+      {
+    "title": "Sticky Snap!",
+    "genre": {
+      "en": "Adventure · Puzzle",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "tag": {
+      "en": "",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "genreTag": "Adventure · Puzzle",
+    "date": {
+      "en": "2027-01-06 (iOS · Android)",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "cover": "https://media.pocketgamer.com/artwork/na-38941-1795712995/sticky-snap-keyart.jpg",
+    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+    "rating": {
+      "en": "",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "steamAppId": "",
+    "iosAppId": "6818789457",
+    "androidPackage": "com.crevasse.stickysnap",
+    "query": "Sticky Snap",
+    "storeUrl": "",
+    "iosStoreUrl": "https://apps.apple.com/us/app/sticky-snap/id6818789457",
+    "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.crevasse.stickysnap",
+    "appStoreUrl": "https://apps.apple.com/us/app/sticky-snap/id6818789457",
+    "linkStatus": {
+      "en": "",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "isHero": false
+  },
     {
       "title": "MiSide",
       "genre": {
