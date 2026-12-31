@@ -36,65 +36,65 @@
   },
   "games": [
     {
-    "title": "Sanrio Kawaii Me Live!",
-    "genre": {
-      "en": "Music",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
+      "title": "Sanrio Kawaii Me Live!",
+      "genre": {
+        "en": "Music",
+        "es": "Música",
+        "fr": "Musique",
+        "ja": "音楽",
+        "zh": "音乐",
+        "vi": "Âm nhạc",
+        "ru": "Музыка"
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "genreTag": "Music",
+      "date": {
+        "en": "2027-01-14 (iOS · Android)",
+        "es": "2027-01-14 (iOS · Android)",
+        "fr": "2027-01-14 (iOS · Android)",
+        "ja": "2027-01-14 (iOS · Android)",
+        "zh": "2027-01-14 (iOS · Android)",
+        "vi": "2027-01-14 (iOS · Android)",
+        "ru": "2027-01-14 (iOS · Android)"
+      },
+      "cover": "https://media.pocketgamer.com/artwork/na-38761-1790033680/sanrio-kawaii-me-live-announcement-header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "steamAppId": "",
+      "iosAppId": "6749342133",
+      "androidPackage": "jp.co.sanrio.kawaiimelive",
+      "query": "Sanrio Kawaii Me Live!",
+      "storeUrl": "https://play.google.com/store/apps/details?id=jp.co.sanrio.kawaiimelive",
+      "iosStoreUrl": "https://apps.apple.com/us/app/sanrio-kawaii-me-live/id6749342133",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=jp.co.sanrio.kawaiimelive",
+      "appStoreUrl": "https://apps.apple.com/us/app/bobium-brawlers/id6745410801",
+      "linkStatus": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "isHero": false
     },
-    "tag": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "genreTag": "Music",
-    "date": {
-      "en": "2027-01-14 (iOS · Android)",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "cover": "https://media.pocketgamer.com/artwork/na-38761-1790033680/sanrio-kawaii-me-live-announcement-header.jpg",
-    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-    "rating": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "steamAppId": "",
-    "iosAppId": "6749342133",
-    "androidPackage": "jp.co.sanrio.kawaiimelive",
-    "query": "Sanrio Kawaii Me Live!",
-    "storeUrl": "https://play.google.com/store/apps/details?id=jp.co.sanrio.kawaiimelive",
-    "iosStoreUrl": "https://apps.apple.com/us/app/sanrio-kawaii-me-live/id6749342133",
-    "googlePlayUrl": "https://play.google.com/store/apps/details?id=jp.co.sanrio.kawaiimelive",
-    "appStoreUrl": "https://apps.apple.com/us/app/bobium-brawlers/id6745410801",
-    "linkStatus": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "isHero": false
-  },
     {
       "title": "Bobium Brawlers",
       "genre": {
