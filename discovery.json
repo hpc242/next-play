@@ -36,65 +36,65 @@
   },
   "games": [
     {
-    "title": "Dragon Nest World",
-    "genre": {
-      "en": "Action · RPG",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
+      "title": "Dragon Nest World",
+      "genre": {
+        "en": "Action · RPG",
+        "es": "Action · RPG",
+        "fr": "Action · RPG",
+        "ja": "Action · RPG",
+        "zh": "Action · RPG",
+        "vi": "Action · RPG",
+        "ru": "Action · RPG"
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "genreTag": "Action · RPG",
+      "date": {
+        "en": "2027-01-21 (iOS · Android)",
+        "es": "2027-01-21 (iOS · Android)",
+        "fr": "2027-01-21 (iOS · Android)",
+        "ja": "2027-01-21 (iOS · Android)",
+        "zh": "2027-01-21 (iOS · Android)",
+        "vi": "2027-01-21 (iOS · Android)",
+        "ru": "2027-01-21 (iOS · Android)"
+      },
+      "cover": "https://play-lh.googleusercontent.com/cF1IJB--DytterIBF4GhdvpE3PTgPXYPhKt05GhT5sq9NpDIrMWaFwJj2kYqI72KNkXzjG8jR4OF1mPM7TXBfQ=w5120-h2880-rw",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "steamAppId": "",
+      "iosAppId": "6820901127",
+      "androidPackage": "eyedentity.dnw.us",
+      "query": "Dragon Nest World",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.eyedentity.dnw.us",
+      "iosStoreUrl": "https://apps.apple.com/us/app/dragon-nest-world/id6820901127",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.eyedentity.dnw.us",
+      "appStoreUrl": "https://apps.apple.com/us/app/dragon-nest-world/id6820901127",
+      "linkStatus": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "isHero": false
     },
-    "tag": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "genreTag": "Action · RPG",
-    "date": {
-      "en": "2027-01-21 (iOS · Android)",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "cover": "https://play-lh.googleusercontent.com/cF1IJB--DytterIBF4GhdvpE3PTgPXYPhKt05GhT5sq9NpDIrMWaFwJj2kYqI72KNkXzjG8jR4OF1mPM7TXBfQ=w5120-h2880-rw",
-    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-    "rating": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "steamAppId": "",
-    "iosAppId": "6820901127",
-    "androidPackage": "eyedentity.dnw.us",
-    "query": "Dragon Nest World",
-    "storeUrl": "https://play.google.com/store/apps/details?id=com.eyedentity.dnw.us",
-    "iosStoreUrl": "https://apps.apple.com/us/app/dragon-nest-world/id6820901127",
-    "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.eyedentity.dnw.us",
-    "appStoreUrl": "https://apps.apple.com/us/app/dragon-nest-world/id6820901127",
-    "linkStatus": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "isHero": false
-  },
     {
       "title": "Genesis War: Idle RPG",
       "genre": {
