@@ -36,65 +36,65 @@
   },
   "games": [
     {
-    "title": "Bobium Brawlers",
-    "genre": {
-      "en": "Deck Builder · ",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
+      "title": "Bobium Brawlers",
+      "genre": {
+        "en": "Deck Builder · ",
+        "es": "Deckbuilding ·",
+        "fr": "Deckbuilding ·",
+        "ja": "Deckbuilding ·",
+        "zh": "Deckbuilding ·",
+        "vi": "Deckbuilding ·",
+        "ru": "Deckbuilding ·"
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "genreTag": "Deck Builder · ",
+      "date": {
+        "en": "2027-01-12 (iOS · )",
+        "es": "2027-01-12 (iOS · )",
+        "fr": "2027-01-12 (iOS · )",
+        "ja": "2027-01-12 (iOS · )",
+        "zh": "2027-01-12 (iOS · )",
+        "vi": "2027-01-12 (iOS · )",
+        "ru": "2027-01-12 (iOS · )"
+      },
+      "cover": "https://media.pocketgamer.com/artwork/na-38175-1789127909/bobium-brawlers-keyart-new-1-.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "steamAppId": "",
+      "iosAppId": "6745410801",
+      "androidPackage": "",
+      "query": "Bobium Brawlers",
+      "storeUrl": "",
+      "iosStoreUrl": "https://apps.apple.com/us/app/bobium-brawlers/id6745410801",
+      "googlePlayUrl": "",
+      "appStoreUrl": "https://apps.apple.com/us/app/bobium-brawlers/id6745410801",
+      "linkStatus": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "isHero": false
     },
-    "tag": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "genreTag": "Deck Builder · ",
-    "date": {
-      "en": "2027-01-12 (iOS · )",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "cover": "https://media.pocketgamer.com/artwork/na-38175-1789127909/bobium-brawlers-keyart-new-1-.jpg",
-    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-    "rating": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "steamAppId": "",
-    "iosAppId": "6745410801",
-    "androidPackage": "",
-    "query": "Bobium Brawlers",
-    "storeUrl": "",
-    "iosStoreUrl": "https://apps.apple.com/us/app/bobium-brawlers/id6745410801",
-    "googlePlayUrl": "",
-    "appStoreUrl": "https://apps.apple.com/us/app/bobium-brawlers/id6745410801",
-    "linkStatus": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "isHero": false
-  },
     {
       "title": "Climb to the King",
       "genre": {
