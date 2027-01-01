@@ -35,66 +35,66 @@
     "storeUrl": ""
   },
   "games": [
-      {
-    "title": "PaPa Paladin: OG Idle RPG",
-    "genre": {
-      "en": "Action · RPG",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
+    {
+      "title": "PaPa Paladin: OG Idle RPG",
+      "genre": {
+        "en": "Action · RPG",
+        "es": "Action · RPG",
+        "fr": "Action · RPG",
+        "ja": "Action · RPG",
+        "zh": "Action · RPG",
+        "vi": "Action · RPG",
+        "ru": "Action · RPG"
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "genreTag": "Action · RPG",
+      "date": {
+        "en": "2027-01-29 (iOS · Android)",
+        "es": "2027-01-29 (iOS · Android)",
+        "fr": "2027-01-29 (iOS · Android)",
+        "ja": "2027-01-29 (iOS · Android)",
+        "zh": "2027-01-29 (iOS · Android)",
+        "vi": "2027-01-29 (iOS · Android)",
+        "ru": "2027-01-29 (iOS · Android)"
+      },
+      "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbnF9evaBF61ENwC0K4hY-8aTH26GTiMF0OsWjfoFC1g&s=10",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "steamAppId": "",
+      "iosAppId": "6762336894",
+      "androidPackage": "com.naddic.bongsik2",
+      "query": "PaPa Paladin: OG Idle RPG",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.naddic.bongsik2",
+      "iosStoreUrl": "https://apps.apple.com/in/app/papa-paladin-og-idle-rpg/id6762336894",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.naddic.bongsik2",
+      "appStoreUrl": "https://apps.apple.com/in/app/papa-paladin-og-idle-rpg/id6762336894",
+      "linkStatus": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "isHero": false
     },
-    "tag": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "genreTag": "Action · RPG",
-    "date": {
-      "en": "2027-01-29 (iOS · Android)",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "cover": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbnF9evaBF61ENwC0K4hY-8aTH26GTiMF0OsWjfoFC1g&s=10",
-    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-    "rating": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "steamAppId": "",
-    "iosAppId": "6762336894",
-    "androidPackage": "com.naddic.bongsik2",
-    "query": "PaPa Paladin: OG Idle RPG",
-    "storeUrl": "https://play.google.com/store/apps/details?id=com.naddic.bongsik2",
-    "iosStoreUrl": "https://apps.apple.com/in/app/papa-paladin-og-idle-rpg/id6762336894",
-    "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.naddic.bongsik2",
-    "appStoreUrl": "https://apps.apple.com/in/app/papa-paladin-og-idle-rpg/id6762336894",
-    "linkStatus": {
-      "en": "",
-      "es": "",
-      "fr": "",
-      "ja": "",
-      "zh": "",
-      "vi": "",
-      "ru": ""
-    },
-    "isHero": false
-  },
     {
       "title": "Turbo Dismount 2",
       "genre": {
@@ -154,7 +154,7 @@
         "ru": ""
       },
       "isHero": false
-    },    
+    },
     {
       "title": "Tree of Savior M",
       "genre": {
