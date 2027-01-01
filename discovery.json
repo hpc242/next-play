@@ -34,68 +34,68 @@
     "query": "Blasphemous 2",
     "storeUrl": ""
   },
-  "games": [ 
+  "games": [
     {
-  "title": "Balatro",
-  "genre": {
-    "en": "Roguelike · Deck Builder · Strategy",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "tag": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "genreTag": "Roguelike · Deck Builder · Strategy",
-  "date": {
-    "en": "2024-09-26 (iOS · Android)",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2379780/7a85430784e4d613cdb0547414d8cf16ffa45747/header.jpg",
-  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-  "rating": {
-    "en": "Steam: 92% Overwhelmingly Positive",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "steamAppId": "2379780",
-  "iosAppId": "6502453075",
-  "androidPackage": "com.playstack.balatro.android",
-  "query": "Balatro",
-  "storeUrl": "https://play.google.com/store/apps/details?id=com.playstack.balatro.android",
-  "iosStoreUrl": "https://apps.apple.com/vn/app/balatro/id6502453075",
-  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.playstack.balatro.android",
-  "appStoreUrl": "https://apps.apple.com/vn/app/balatro/id6502453075",
-  "linkStatus": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "isHero": false
-},
-  {
+      "title": "Balatro",
+      "genre": {
+        "en": "Roguelike · Deck Builder · Strategy",
+        "es": "Roguelike · Deckbuilding · Strategy",
+        "fr": "Roguelike · Deckbuilding · Strategy",
+        "ja": "Roguelike · Deckbuilding · Strategy",
+        "zh": "Roguelike · Deckbuilding · Strategy",
+        "vi": "Roguelike · Deckbuilding · Strategy",
+        "ru": "Roguelike · Deckbuilding · Strategy"
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "genreTag": "Roguelike · Deck Builder · Strategy",
+      "date": {
+        "en": "2024-09-26 (iOS · Android)",
+        "es": "2024-09-26 (iOS · Android)",
+        "fr": "2024-09-26 (iOS · Android)",
+        "ja": "2024-09-26 (iOS · Android)",
+        "zh": "2024-09-26 (iOS · Android)",
+        "vi": "2024-09-26 (iOS · Android)",
+        "ru": "2024-09-26 (iOS · Android)"
+      },
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2379780/7a85430784e4d613cdb0547414d8cf16ffa45747/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "Steam: 92% Overwhelmingly Positive",
+        "es": "Steam: 92% Abrumadoramente positiva",
+        "fr": "Steam : 92 % extrêmement positif",
+        "ja": "Steam: 92% 圧倒的に好評",
+        "zh": "Steam: 92% 好评如潮",
+        "vi": "Steam: 92% Cực kỳ tích cực",
+        "ru": "Steam: 92% Крайне положительные"
+      },
+      "steamAppId": "2379780",
+      "iosAppId": "6502453075",
+      "androidPackage": "com.playstack.balatro.android",
+      "query": "Balatro",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.playstack.balatro.android",
+      "iosStoreUrl": "https://apps.apple.com/vn/app/balatro/id6502453075",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.playstack.balatro.android",
+      "appStoreUrl": "https://apps.apple.com/vn/app/balatro/id6502453075",
+      "linkStatus": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "isHero": false
+    },
+    {
       "title": "Card Werewolf: Buzzrow Academy",
       "genre": {
         "en": "Deck Builder · Strategy",
