@@ -36,65 +36,65 @@
   },
   "games": [
     {
-  "title": "Monster Train",
-  "genre": {
-    "en": "Roguelike · Deck Builder · Strategy",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "tag": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "genreTag": "Roguelike · Deck Builder · Strategy",
-  "date": {
-    "en": "2022-10-27 (iOS · Android)",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1102190/header.jpg",
-  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-  "rating": {
-    "en": "Steam: 96% Overwhelmingly Positive",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "steamAppId": "1102190",
-  "iosAppId": "1577392165",
-  "androidPackage": "com.ShinyShoe.MonsterTrain",
-  "query": "Monster Train",
-  "storeUrl": "https://play.google.com/store/apps/details?id=com.ShinyShoe.MonsterTrain",
-  "iosStoreUrl": "https://apps.apple.com/us/app/monster-train/id1577392165",
-  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.ShinyShoe.MonsterTrain",
-  "appStoreUrl": "https://apps.apple.com/us/app/monster-train/id1577392165",
-  "linkStatus": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "isHero": false
-},
+      "title": "Monster Train",
+      "genre": {
+        "en": "Roguelike · Deck Builder · Strategy",
+        "es": "Roguelike · Deckbuilding · Strategy",
+        "fr": "Roguelike · Deckbuilding · Strategy",
+        "ja": "Roguelike · Deckbuilding · Strategy",
+        "zh": "Roguelike · Deckbuilding · Strategy",
+        "vi": "Roguelike · Deckbuilding · Strategy",
+        "ru": "Roguelike · Deckbuilding · Strategy"
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "genreTag": "Roguelike · Deck Builder · Strategy",
+      "date": {
+        "en": "2022-10-27 (iOS · Android)",
+        "es": "2022-10-27 (iOS · Android)",
+        "fr": "2022-10-27 (iOS · Android)",
+        "ja": "2022-10-27 (iOS · Android)",
+        "zh": "2022-10-27 (iOS · Android)",
+        "vi": "2022-10-27 (iOS · Android)",
+        "ru": "2022-10-27 (iOS · Android)"
+      },
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1102190/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "Steam: 96% Overwhelmingly Positive",
+        "es": "Steam: 96% Extremadamente positivas",
+        "fr": "Steam : 96% extrêmement positive",
+        "ja": "Steam: 96% 圧倒的に好評",
+        "zh": "Steam: 96% 好评如潮",
+        "vi": "Steam: 96% Cực kỳ tích cực",
+        "ru": "Steam: 96% Кем угодно положительные"
+      },
+      "steamAppId": "1102190",
+      "iosAppId": "1577392165",
+      "androidPackage": "com.ShinyShoe.MonsterTrain",
+      "query": "Monster Train",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.ShinyShoe.MonsterTrain",
+      "iosStoreUrl": "https://apps.apple.com/us/app/monster-train/id1577392165",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.ShinyShoe.MonsterTrain",
+      "appStoreUrl": "https://apps.apple.com/us/app/monster-train/id1577392165",
+      "linkStatus": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "isHero": false
+    },
     {
       "title": "Slay the Spire",
       "genre": {
