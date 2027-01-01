@@ -35,6 +35,66 @@
     "storeUrl": ""
   },
   "games": [
+    {
+    "title": "Tree of Savior M",
+    "genre": {
+      "en": "Action · RPG",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "tag": {
+      "en": "",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "genreTag": "Action · RPG",
+    "date": {
+      "en": "2027-01-21 (iOS · Android)",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2752610/cb99e512752e93aa5bc148de091cc4e907907b7a/header.jpg",
+    "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+    "rating": {
+      "en": "",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "steamAppId": "2752610",
+    "iosAppId": "6475395335",
+    "androidPackage": "com.imc.mtos.gl",
+    "query": "Tree of Savior M",
+    "storeUrl": "https://play.google.com/store/apps/details?id=com.imc.mtos.gl",
+    "iosStoreUrl": "https://apps.apple.com/us/app/tree-of-savior-m/id6475395335",
+    "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.imc.mtos.gl",
+    "appStoreUrl": "https://apps.apple.com/us/app/tree-of-savior-m/id6475395335",
+    "linkStatus": {
+      "en": "",
+      "es": "",
+      "fr": "",
+      "ja": "",
+      "zh": "",
+      "vi": "",
+      "ru": ""
+    },
+    "isHero": false
+  },
      {
       "title": "Dragon Nest World",
       "genre": {
