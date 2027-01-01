@@ -1650,56 +1650,66 @@
       "appStoreUrl": "https://apps.apple.com/us/app/sol-cesto/id6753793164",
       "isHero": false
     },
-    {
-      "title": "Aquila: Legion Tactics",
-      "genre": {
-        "en": "Roguelike · Strategy",
-        "es": "Roguelike · Strategy",
-        "fr": "Roguelike · Strategy",
-        "ja": "Roguelike · Strategy",
-        "zh": "Roguelike · Strategy",
-        "vi": "Roguelike · Strategy",
-        "ru": "Roguelike · Strategy"
-      },
-      "tag": {
-        "en": "COMING SOON",
-        "es": "PRÓXIMAMENTE",
-        "fr": "BIENTÔT DISPONIBLE",
-        "ja": "近日配信予定",
-        "zh": "即将推出",
-        "vi": "Sắp ra mắt",
-        "ru": "СКОРО"
-      },
-      "date": {
-        "en": "Dec 10, 2026 (iOS)",
-        "es": "10 de dic. de 2026 (iOS)",
-        "fr": "10 déc. 2026 (iOS)",
-        "ja": "2026年12月10日 (iOS)",
-        "zh": "2026年12月10日 (iOS)",
-        "vi": "10 Th12, 2026 (iOS)",
-        "ru": "10 дек. 2026 г. (iOS)"
-      },
-      "cover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-      "rating": {
-        "en": "iOS Pre-Order ($2.99)",
-        "es": "Reserva de iOS ($2.99)",
-        "fr": "Précommande iOS ($2.99)",
-        "ja": "iOS事前登録 ($2.99)",
-        "zh": "iOS 预订 ($2.99)",
-        "vi": "Đặt trước trên iOS ($2.99)",
-        "ru": "Предзаказ для iOS ($2.99)"
-      },
-      "steamAppId": "",
-      "iosAppId": "6835949489",
-      "androidPackage": "",
-      "query": "Aquila: Legion Tactics",
-      "storeUrl": "https://apps.apple.com/us/app/aquila-legion-tactics/id6835949489",
-      "iosStoreUrl": "https://apps.apple.com/us/app/aquila-legion-tactics/id6835949489",
-      "googlePlayUrl": "",
-      "appStoreUrl": "https://apps.apple.com/us/app/aquila-legion-tactics/id6835949489",
-      "isHero": false
-    },
+   {
+  "title": "Aquila: Legion Tactics",
+  "genre": {
+    "en": "Roguelike · Strategy",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "tag": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "genreTag": "Roguelike · Strategy",
+  "date": {
+    "en": "2026-10-10 (iOS)",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/5a/b9/09/5ab9090e-879d-45f8-575b-cc74140d52b4/Placeholder.mill/400x400Icon.ApSiOS01-75.webp",
+  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+  "rating": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "steamAppId": "",
+  "iosAppId": "6835949489",
+  "androidPackage": "",
+  "query": "Aquila: Legion Tactics",
+  "storeUrl": "https://apps.apple.com/us/app/aquila-legion-tactics/id6835949489",
+  "iosStoreUrl": "https://apps.apple.com/us/app/aquila-legion-tactics/id6835949489",
+  "googlePlayUrl": "",
+  "appStoreUrl": "https://apps.apple.com/us/app/aquila-legion-tactics/id6835949489",
+  "linkStatus": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "isHero": false
+},
     {
       "title": "Diceomancer",
       "releaseDate": "2027-01-12",
