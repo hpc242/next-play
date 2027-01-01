@@ -36,65 +36,65 @@
   },
   "games": [
     {
-  "title": "Slay the Spire",
-  "genre": {
-    "en": "Roguelike · Deck Builder · Strategy",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "tag": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "genreTag": "Roguelike · Deck Builder · Strategy",
-  "date": {
-    "en": "2020-06-13 (iOS · Android)",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/646570/header.jpg",
-  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-  "rating": {
-    "en": "Steam: 97% Overwhelmingly Positive",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "steamAppId": "646570",
-  "iosAppId": "1491530147",
-  "androidPackage": "com.humble.SlayTheSpire",
-  "query": "Slay the Spire",
-  "storeUrl": "https://play.google.com/store/apps/details?id=com.humble.SlayTheSpire",
-  "iosStoreUrl": "https://apps.apple.com/us/app/slay-the-spire/id1491530147",
-  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.humble.SlayTheSpire",
-  "appStoreUrl": "https://apps.apple.com/us/app/slay-the-spire/id1491530147",
-  "linkStatus": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "isHero": false
-},
+      "title": "Slay the Spire",
+      "genre": {
+        "en": "Roguelike · Deck Builder · Strategy",
+        "es": "Roguelike · Deckbuilding · Strategy",
+        "fr": "Roguelike · Deckbuilding · Strategy",
+        "ja": "Roguelike · Deckbuilding · Strategy",
+        "zh": "Roguelike · Deckbuilding · Strategy",
+        "vi": "Roguelike · Deckbuilding · Strategy",
+        "ru": "Roguelike · Deckbuilding · Strategy"
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "genreTag": "Roguelike · Deck Builder · Strategy",
+      "date": {
+        "en": "2020-06-13 (iOS · Android)",
+        "es": "2020-06-13 (iOS · Android)",
+        "fr": "2020-06-13 (iOS · Android)",
+        "ja": "2020-06-13 (iOS · Android)",
+        "zh": "2020-06-13 (iOS · Android)",
+        "vi": "2020-06-13 (iOS · Android)",
+        "ru": "2020-06-13 (iOS · Android)"
+      },
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/646570/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "Steam: 97% Overwhelmingly Positive",
+        "es": "Steam: 97% Abrumadoramente positivas",
+        "fr": "Steam : 97% extrêmement positif",
+        "ja": "Steam: 97% 圧倒的に好評",
+        "zh": "Steam: 97% 好评如潮",
+        "vi": "Steam: 97% Cực kỳ tích cực",
+        "ru": "Steam: 97% Крайне положительные"
+      },
+      "steamAppId": "646570",
+      "iosAppId": "1491530147",
+      "androidPackage": "com.humble.SlayTheSpire",
+      "query": "Slay the Spire",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.humble.SlayTheSpire",
+      "iosStoreUrl": "https://apps.apple.com/us/app/slay-the-spire/id1491530147",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.humble.SlayTheSpire",
+      "appStoreUrl": "https://apps.apple.com/us/app/slay-the-spire/id1491530147",
+      "linkStatus": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "isHero": false
+    },
     {
       "title": "Balatro",
       "genre": {
