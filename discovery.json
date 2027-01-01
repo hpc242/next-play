@@ -36,6 +36,66 @@
   },
   "games": [
     {
+  "title": "Wildfrost",
+  "genre": {
+    "en": "Roguelike · Deck Builder · Strategy",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "tag": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "genreTag": "Roguelike · Deck Builder · Strategy",
+  "date": {
+    "en": "2024-04-11 (iOS · Android)",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1811990/dd2032e0f2caab9c6ba560ab988cdec8d1ab3f24/header.jpg",
+  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+  "rating": {
+    "en": "Steam: 91%  Very Positive",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "steamAppId": "1811990",
+  "iosAppId": "6462882621",
+  "androidPackage": "com.DeadpanGames.Wildfrost",
+  "query": "Wildfrost",
+  "storeUrl": "https://play.google.com/store/apps/details?id=com.DeadpanGames.Wildfrost",
+  "iosStoreUrl": "https://apps.apple.com/us/app/wildfrost/id6462882621",
+  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.DeadpanGames.Wildfrost",
+  "appStoreUrl": "https://apps.apple.com/us/app/wildfrost/id6462882621",
+  "linkStatus": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "isHero": false
+},
+    {
       "title": "Monster Train",
       "genre": {
         "en": "Roguelike · Deck Builder · Strategy",
