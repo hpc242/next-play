@@ -35,66 +35,7 @@
     "storeUrl": ""
   },
   "games": [
-    {
-      "title": "Turbo Dismount 2",
-      "genre": {
-        "en": "Arcade · Simulation",
-        "es": "Arcade · Simulation",
-        "fr": "Arcade · Simulation",
-        "ja": "Arcade · Simulation",
-        "zh": "Arcade · Simulation",
-        "vi": "Arcade · Simulation",
-        "ru": "Arcade · Simulation"
-      },
-      "tag": {
-        "en": "",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
-      },
-      "genreTag": "Arcade · Simulation",
-      "date": {
-        "en": "2027-01-22 (iOS · Android)",
-        "es": "2027-01-22 (iOS · Android)",
-        "fr": "2027-01-22 (iOS · Android)",
-        "ja": "2027-01-22 (iOS · Android)",
-        "zh": "2027-01-22 (iOS · Android)",
-        "vi": "2027-01-22 (iOS · Android)",
-        "ru": "2027-01-22 (iOS · Android)"
-      },
-      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2280350/2632b2fb08e708e5901d3a7fa6f43d489b1e7f33/header.jpg",
-      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-      "rating": {
-        "en": "Steam: 95% Overwhelmingly Positive",
-        "es": "Steam: 95% Abrumadoramente positivas",
-        "fr": "Steam : 95 % extrêmement positives",
-        "ja": "Steam: 95% 圧倒的に好評",
-        "zh": "Steam: 95% 好评如潮",
-        "vi": "Steam: 95% Cực kỳ tích cực",
-        "ru": "Steam: 95% Крайне положительные"
-      },
-      "steamAppId": "2752610",
-      "iosAppId": "756904831",
-      "androidPackage": "com.secretexit.turbodismount2",
-      "query": "Turbo Dismount 2",
-      "storeUrl": "https://play.google.com/store/apps/details?id=com.secretexit.turbodismount2",
-      "iosStoreUrl": "https://apps.apple.com/in/app/turbo-dismount-2/id756904831",
-      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.secretexit.turbodismount2",
-      "appStoreUrl": "https://apps.apple.com/in/app/turbo-dismount-2/id756904831",
-      "linkStatus": {
-        "en": "",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
-      },
-      "isHero": false
-    },
+    
     {
       "title": "Tree of Savior M",
       "genre": {
