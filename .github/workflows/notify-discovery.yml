@@ -98,6 +98,9 @@ jobs:
       - name: Validate discovery.json
         run: jq empty discovery.json
 
+      - name: Wait before Firebase notification
+        run: sleep 150
+
       - name: Detect changed games and send notifications
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
