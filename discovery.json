@@ -35,6 +35,66 @@
     "storeUrl": ""
   },
   "games": [
+    {
+  "title": "Card Werewolf: Buzzrow Academy",
+  "genre": {
+    "en": "Deck Builder · Strategy",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "tag": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "genreTag": "Deck Builder · Strategy",
+  "date": {
+    "en": "2026-12-23 (iOS · Android)",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5633030/9ca76eded0c1ec58730505b4bdb306b173b41d08/header.jpg?t=1798536790",
+  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+  "rating": {
+    "en": "Steam: 84% Positive",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "steamAppId": "5633030",
+  "iosAppId": "6835096166",
+  "androidPackage": "com.gigabit.buzzrow",
+  "query": "Card Werewolf: Buzzrow Academy",
+  "storeUrl": "https://play.google.com/store/apps/details?id=com.gigabit.buzzrow",
+  "iosStoreUrl": "https://apps.apple.com/us/app/card-werewolf-buzzrow-academy/id6835096166",
+  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.gigabit.buzzrow",
+  "appStoreUrl": "https://apps.apple.com/us/app/card-werewolf-buzzrow-academy/id6835096166",
+  "linkStatus": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "isHero": false
+},
      {
       "title": "PaPa Paladin: OG Idle RPG",
       "genre": {
