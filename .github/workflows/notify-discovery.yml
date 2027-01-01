@@ -97,10 +97,7 @@ jobs:
 
       - name: Validate discovery.json
         run: jq empty discovery.json
-
-      - name: Wait before Firebase notification
-        run: sleep 160
-
+        
       - name: Detect changed games and send notifications
         env:
           FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
@@ -393,6 +390,8 @@ jobs:
 
               const data = {
                 type: 'discovery_game',
+                sha: afterSha,
+                sentAt: String(Date.now()),
                 eventType: change.type,
                 gameTitle: title,
                 query: getText(game.query, title),
