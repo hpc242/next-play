@@ -35,7 +35,67 @@
     "storeUrl": ""
   },
   "games": [ 
-     {
+    {
+  "title": "Balatro",
+  "genre": {
+    "en": "Roguelike · Deck Builder · Strategy",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "tag": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "genreTag": "Roguelike · Deck Builder · Strategy",
+  "date": {
+    "en": "2024-09-26 (iOS · Android)",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2379780/7a85430784e4d613cdb0547414d8cf16ffa45747/header.jpg",
+  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+  "rating": {
+    "en": "Steam: 92% Overwhelmingly Positive",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "steamAppId": "2379780",
+  "iosAppId": "6502453075",
+  "androidPackage": "com.playstack.balatro.android",
+  "query": "Balatro",
+  "storeUrl": "https://play.google.com/store/apps/details?id=com.playstack.balatro.android",
+  "iosStoreUrl": "https://apps.apple.com/vn/app/balatro/id6502453075",
+  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.playstack.balatro.android",
+  "appStoreUrl": "https://apps.apple.com/vn/app/balatro/id6502453075",
+  "linkStatus": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "isHero": false
+},
+  {
       "title": "Card Werewolf: Buzzrow Academy",
       "genre": {
         "en": "Deck Builder · Strategy",
