@@ -34,7 +34,67 @@
     "query": "Blasphemous 2",
     "storeUrl": ""
   },
-  "games": [    
+  "games": [ 
+    {
+      "title": "Wildfrost",
+      "genre": {
+        "en": "Roguelike · Deck Builder · Strategy",
+        "es": "Roguelike · Deckbuilding · Strategy",
+        "fr": "Roguelike · Deckbuilding · Strategy",
+        "ja": "Roguelike · Deckbuilding · Strategy",
+        "zh": "Roguelike · Deckbuilding · Strategy",
+        "vi": "Roguelike · Deckbuilding · Strategy",
+        "ru": "Roguelike · Deckbuilding · Strategy"
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "genreTag": "Roguelike · Deck Builder · Strategy",
+      "date": {
+        "en": "2024-04-11 (iOS · Android)",
+        "es": "2024-04-11 (iOS · Android)",
+        "fr": "2024-04-11 (iOS · Android)",
+        "ja": "2024-04-11 (iOS · Android)",
+        "zh": "2024-04-11 (iOS · Android)",
+        "vi": "2024-04-11 (iOS · Android)",
+        "ru": "2024-04-11 (iOS · Android)"
+      },
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1811990/dd2032e0f2caab9c6ba560ab988cdec8d1ab3f24/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "Steam: 91%  Very Positive",
+        "es": "Steam: 91% Muy positivo",
+        "fr": "Steam: 91% Très positif",
+        "ja": "Steam: 91% 非常に好評",
+        "zh": "Steam: 91% 好评如潮",
+        "vi": "Steam: 91% Rất tích cực",
+        "ru": "Steam: 91% Очень положительные"
+      },
+      "steamAppId": "1811990",
+      "iosAppId": "6462882621",
+      "androidPackage": "com.DeadpanGames.Wildfrost",
+      "query": "Wildfrost",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.DeadpanGames.Wildfrost",
+      "iosStoreUrl": "https://apps.apple.com/us/app/wildfrost/id6462882621",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.DeadpanGames.Wildfrost",
+      "appStoreUrl": "https://apps.apple.com/us/app/wildfrost/id6462882621",
+      "linkStatus": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "isHero": false
+    },
     {
       "title": "Monster Train",
       "genre": {
