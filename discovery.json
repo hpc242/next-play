@@ -34,7 +34,7 @@
     "query": "Blasphemous 2",
     "storeUrl": ""
   },
-  "games": [ 
+  "games": [
     {
       "title": "Wildfrost",
       "genre": {
@@ -2043,65 +2043,65 @@
       "isHero": false
     },
     {
-  "title": "Ghost on the Shore",
-  "genre": {
-    "en": "Adventure · Simulation",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "tag": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "genreTag": "Adventure · Simulation",
-  "date": {
-    "en": "2026-12-15 (iOS)",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1211930/header.jpg",
-  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-  "rating": {
-    "en": "Steam: 81% positive",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "steamAppId": "1211930",
-  "iosAppId": "1535605629",
-  "androidPackage": "",
-  "query": "Ghost on the Shore",
-  "storeUrl": "",
-  "iosStoreUrl": "https://apps.apple.com/us/app/ghost-on-the-shore-mobile/id1535605629",
-  "googlePlayUrl": "",
-  "appStoreUrl": "https://apps.apple.com/us/app/ghost-on-the-shore-mobile/id1535605629",
-  "linkStatus": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "isHero": false
-},
+      "title": "Ghost on the Shore",
+      "genre": {
+        "en": "Adventure · Simulation",
+        "es": "Adventure · Simulation",
+        "fr": "Adventure · Simulation",
+        "ja": "Adventure · Simulation",
+        "zh": "Adventure · Simulation",
+        "vi": "Adventure · Simulation",
+        "ru": "Adventure · Simulation"
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "genreTag": "Adventure · Simulation",
+      "date": {
+        "en": "2026-12-15 (iOS)",
+        "es": "2026-12-15 (iOS)",
+        "fr": "2026-12-15 (iOS)",
+        "ja": "2026-12-15 (iOS)",
+        "zh": "2026-12-15 (iOS)",
+        "vi": "2026-12-15 (iOS)",
+        "ru": "2026-12-15 (iOS)"
+      },
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1211930/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "Steam: 81% positive",
+        "es": "Steam: 81% positivo",
+        "fr": "Steam : 81 % positif",
+        "ja": "Steam: 81% 肯定的な",
+        "zh": "Steam: 81% 好评",
+        "vi": "Steam: 81% tích cực",
+        "ru": "Steam: 81% положительных"
+      },
+      "steamAppId": "1211930",
+      "iosAppId": "1535605629",
+      "androidPackage": "",
+      "query": "Ghost on the Shore",
+      "storeUrl": "",
+      "iosStoreUrl": "https://apps.apple.com/us/app/ghost-on-the-shore-mobile/id1535605629",
+      "googlePlayUrl": "",
+      "appStoreUrl": "https://apps.apple.com/us/app/ghost-on-the-shore-mobile/id1535605629",
+      "linkStatus": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "isHero": false
+    },
     {
       "title": "Lost Order",
       "genre": {
