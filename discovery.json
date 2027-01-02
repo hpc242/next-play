@@ -1403,65 +1403,65 @@
       "isHero": false
     },
     {
-  "title": "GigaBash Mobile",
-  "genre": {
-    "en": "Action",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "tag": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "genreTag": "Action",
-  "date": {
-    "en": "2026-12-23 (iOS · Android)",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1546400/ae0f1d006f8b75960ff860cb3e4a40dd629d78e7/header.jpg",
-  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-  "rating": {
-    "en": "Steam: 95% Overwhelmingly Positive",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "steamAppId": "1546400",
-  "iosAppId": "6755032915",
-  "androidPackage": "com.passionrepublicgames.gigabashmobile",
-  "query": "GigaBash Mobile",
-  "storeUrl": "https://play.google.com/store/apps/details?id=com.passionrepublicgames.gigabashmobile",
-  "iosStoreUrl": "https://apps.apple.com/us/app/gigabash-mobile/id6755032915",
-  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.passionrepublicgames.gigabashmobile",
-  "appStoreUrl": "https://apps.apple.com/us/app/gigabash-mobile/id6755032915",
-  "linkStatus": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "isHero": false
-},
+      "title": "GigaBash Mobile",
+      "genre": {
+        "en": "Action",
+        "es": "Action",
+        "fr": "Action",
+        "ja": "Action",
+        "zh": "Action",
+        "vi": "Action",
+        "ru": "Action"
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "genreTag": "Action",
+      "date": {
+        "en": "2026-12-23 (iOS · Android)",
+        "es": "2026-12-23 (iOS · Android)",
+        "fr": "2026-12-23 (iOS · Android)",
+        "ja": "2026-12-23 (iOS · Android)",
+        "zh": "2026-12-23 (iOS · Android)",
+        "vi": "2026-12-23 (iOS · Android)",
+        "ru": "2026-12-23 (iOS · Android)"
+      },
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1546400/ae0f1d006f8b75960ff860cb3e4a40dd629d78e7/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "Steam: 95% Overwhelmingly Positive",
+        "es": "Steam: 95% Extremadamente positivas",
+        "fr": "Steam : 95 % extrêmement positives",
+        "ja": "Steam: 95% 圧倒的に好評",
+        "zh": "Steam：95% 好评如潮",
+        "vi": "Steam: 95% Cực kỳ tích cực",
+        "ru": "Steam: 95% Крайне положительные"
+      },
+      "steamAppId": "1546400",
+      "iosAppId": "6755032915",
+      "androidPackage": "com.passionrepublicgames.gigabashmobile",
+      "query": "GigaBash Mobile",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.passionrepublicgames.gigabashmobile",
+      "iosStoreUrl": "https://apps.apple.com/us/app/gigabash-mobile/id6755032915",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.passionrepublicgames.gigabashmobile",
+      "appStoreUrl": "https://apps.apple.com/us/app/gigabash-mobile/id6755032915",
+      "linkStatus": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "isHero": false
+    },
     {
       "title": "Blasphemous 2",
       "genre": {
@@ -1508,185 +1508,185 @@
       "isHero": false
     },
     {
-  "title": "Dispatch",
-  "genre": {
-    "en": "Adventure · Strategy",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "tag": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "genreTag": "Adventure · Strategy",
-  "date": {
-    "en": "2026-12-09 (iOS · Android)",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2592160/header.jpg",
-  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-  "rating": {
-    "en": "Steam: 97% Overwhelmingly Positive",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "steamAppId": "2592160",
-  "iosAppId": "6803199638",
-  "androidPackage": "com.adhoc.dispatch",
-  "query": "Dispatch",
-  "storeUrl": "https://play.google.com/store/apps/details?id=com.adhoc.dispatch",
-  "iosStoreUrl": "https://apps.apple.com/us/app/dispatch/id6803199638",
-  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.adhoc.dispatch",
-  "appStoreUrl": "https://apps.apple.com/us/app/dispatch/id6803199638",
-  "linkStatus": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "isHero": false
-},
+      "title": "Dispatch",
+      "genre": {
+        "en": "Adventure · Strategy",
+        "es": "Adventure · Strategy",
+        "fr": "Adventure · Strategy",
+        "ja": "Adventure · Strategy",
+        "zh": "Adventure · Strategy",
+        "vi": "Adventure · Strategy",
+        "ru": "Adventure · Strategy"
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "genreTag": "Adventure · Strategy",
+      "date": {
+        "en": "2026-12-09 (iOS · Android)",
+        "es": "2026-12-09 (iOS · Android)",
+        "fr": "2026-12-09 (iOS · Android)",
+        "ja": "2026-12-09 (iOS · Android)",
+        "zh": "2026-12-09 (iOS · Android)",
+        "vi": "2026-12-09 (iOS · Android)",
+        "ru": "2026-12-09 (iOS · Android)"
+      },
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2592160/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "Steam: 97% Overwhelmingly Positive",
+        "es": "Steam: 97% Abrumadoramente positivas",
+        "fr": "Steam : 97 % extrêmement positives",
+        "ja": "Steam: 97% 圧倒的好評",
+        "zh": "Steam: 97% 好评如潮",
+        "vi": "Steam: 97% Cực kỳ tích cực",
+        "ru": "Steam: 97% Крайне положительные"
+      },
+      "steamAppId": "2592160",
+      "iosAppId": "6803199638",
+      "androidPackage": "com.adhoc.dispatch",
+      "query": "Dispatch",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.adhoc.dispatch",
+      "iosStoreUrl": "https://apps.apple.com/us/app/dispatch/id6803199638",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.adhoc.dispatch",
+      "appStoreUrl": "https://apps.apple.com/us/app/dispatch/id6803199638",
+      "linkStatus": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "isHero": false
+    },
     {
-  "title": "StarVaders",
-  "genre": {
-    "en": "Roguelike · Deck Builder · Strategy",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "tag": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "genreTag": "Roguelike · Deck Builder · Strategy",
-  "date": {
-    "en": "2027 (iOS · Android)",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2097570/header.jpg",
-  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-  "rating": {
-    "en": "Steam: 97% Overwhelmingly Positive",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "steamAppId": "2097570",
-  "iosAppId": "",
-  "androidPackage": "",
-  "query": "StarVaders",
-  "storeUrl": "",
-  "iosStoreUrl": "",
-  "googlePlayUrl": "",
-  "appStoreUrl": "",
-  "linkStatus": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "isHero": false
-},
+      "title": "StarVaders",
+      "genre": {
+        "en": "Roguelike · Deck Builder · Strategy",
+        "es": "Roguelike · Deckbuilding · Strategy",
+        "fr": "Roguelike · Deckbuilding · Strategy",
+        "ja": "Roguelike · Deckbuilding · Strategy",
+        "zh": "Roguelike · Deckbuilding · Strategy",
+        "vi": "Roguelike · Deckbuilding · Strategy",
+        "ru": "Roguelike · Deckbuilding · Strategy"
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "genreTag": "Roguelike · Deck Builder · Strategy",
+      "date": {
+        "en": "2027 (iOS · Android)",
+        "es": "2027 (iOS · Android)",
+        "fr": "2027 (iOS · Android)",
+        "ja": "2027 (iOS · Android)",
+        "zh": "2027 (iOS · Android)",
+        "vi": "2027 (iOS · Android)",
+        "ru": "2027 (iOS · Android)"
+      },
+      "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2097570/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "Steam: 97% Overwhelmingly Positive",
+        "es": "Steam: 97% Extremadamente positivas",
+        "fr": "Steam : 97% extrêmement positives",
+        "ja": "Steam: 97% 圧倒的に好評",
+        "zh": "Steam: 97% 好评如潮",
+        "vi": "Steam: 97% Cực kỳ tích cực",
+        "ru": "Steam: 97% Крайне положительные"
+      },
+      "steamAppId": "2097570",
+      "iosAppId": "",
+      "androidPackage": "",
+      "query": "StarVaders",
+      "storeUrl": "",
+      "iosStoreUrl": "",
+      "googlePlayUrl": "",
+      "appStoreUrl": "",
+      "linkStatus": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "isHero": false
+    },
     {
-  "title": "Sol Cesto",
-  "genre": {
-    "en": "Roguelike · Strategy",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "tag": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "genreTag": "Roguelike · Strategy",
-  "date": {
-    "en": "2026-12-10 (iOS · Android)",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2738490/header.jpg",
-  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-  "rating": {
-    "en": "Steam: 90% Very Positive",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "steamAppId": "2738490",
-  "iosAppId": "6753793164",
-  "androidPackage": "com.snapbreak.solcesto",
-  "query": "Sol Cesto",
-  "storeUrl": "https://play.google.com/store/apps/details?id=com.snapbreak.solcesto",
-  "iosStoreUrl": "https://apps.apple.com/us/app/sol-cesto/id6753793164",
-  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.snapbreak.solcesto",
-  "appStoreUrl": "https://apps.apple.com/us/app/sol-cesto/id6753793164",
-  "linkStatus": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "isHero": false
-},   
+      "title": "Sol Cesto",
+      "genre": {
+        "en": "Roguelike · Strategy",
+        "es": "Roguelike · Strategy",
+        "fr": "Roguelike · Strategy",
+        "ja": "Roguelike · Strategy",
+        "zh": "Roguelike · Strategy",
+        "vi": "Roguelike · Strategy",
+        "ru": "Roguelike · Strategy"
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "genreTag": "Roguelike · Strategy",
+      "date": {
+        "en": "2026-12-10 (iOS · Android)",
+        "es": "2026-12-10 (iOS · Android)",
+        "fr": "2026-12-10 (iOS · Android)",
+        "ja": "2026-12-10 (iOS · Android)",
+        "zh": "2026-12-10 (iOS · Android)",
+        "vi": "2026-12-10 (iOS · Android)",
+        "ru": "2026-12-10 (iOS · Android)"
+      },
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2738490/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "Steam: 90% Very Positive",
+        "es": "Steam: 90% Muy positivas",
+        "fr": "Steam : 90% Très positif",
+        "ja": "Steam: 90% 非常に好評",
+        "zh": "Steam: 90% 好评如潮",
+        "vi": "Steam: 90% Rất Tích Cực",
+        "ru": "Steam: 90% Очень положительные"
+      },
+      "steamAppId": "2738490",
+      "iosAppId": "6753793164",
+      "androidPackage": "com.snapbreak.solcesto",
+      "query": "Sol Cesto",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.snapbreak.solcesto",
+      "iosStoreUrl": "https://apps.apple.com/us/app/sol-cesto/id6753793164",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.snapbreak.solcesto",
+      "appStoreUrl": "https://apps.apple.com/us/app/sol-cesto/id6753793164",
+      "linkStatus": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "isHero": false
+    },
     {
       "title": "Aquila: Legion Tactics",
       "genre": {
@@ -2319,66 +2319,66 @@
       },
       "isHero": false
     },
-   {
-  "title": "Pocket Legend: Inventory",
-  "genre": {
-    "en": "Roguelike · Deck Builder · Strategy",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "tag": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "genreTag": "Roguelike · Deck Builder · Strategy",
-  "date": {
-    "en": "2026-12-10 (iOS · Android)",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3129790/header.jpg",
-  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-  "rating": {
-    "en": "Steam: 88% Very Positive",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "steamAppId": "3129790",
-  "iosAppId": "6844351050",
-  "androidPackage": "com.example.game",
-  "query": "Pocket Legend: Inventory",
-  "storeUrl": "https://play.google.com/store/apps/details?id=com.example.game",
-  "iosStoreUrl": "https://apps.apple.com/us/app/pocket-legend-inventory/id6844351050",
-  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.example.game",
-  "appStoreUrl": "https://apps.apple.com/us/app/pocket-legend-inventory/id6844351050",
-  "linkStatus": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "isHero": false
-},
+    {
+      "title": "Pocket Legend: Inventory",
+      "genre": {
+        "en": "Roguelike · Deck Builder · Strategy",
+        "es": "Roguelike · Deckbuilding · Strategy",
+        "fr": "Roguelike · Deckbuilding · Strategy",
+        "ja": "Roguelike · Deckbuilding · Strategy",
+        "zh": "Roguelike · Deckbuilding · Strategy",
+        "vi": "Roguelike · Deckbuilding · Strategy",
+        "ru": "Roguelike · Deckbuilding · Strategy"
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "genreTag": "Roguelike · Deck Builder · Strategy",
+      "date": {
+        "en": "2026-12-10 (iOS · Android)",
+        "es": "2026-12-10 (iOS · Android)",
+        "fr": "2026-12-10 (iOS · Android)",
+        "ja": "2026-12-10 (iOS · Android)",
+        "zh": "2026-12-10 (iOS · Android)",
+        "vi": "2026-12-10 (iOS · Android)",
+        "ru": "2026-12-10 (iOS · Android)"
+      },
+      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3129790/header.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "Steam: 88% Very Positive",
+        "es": "Steam: 88% Muy positivas",
+        "fr": "Steam : 88% Très positives",
+        "ja": "Steam: 88% 非常に好評",
+        "zh": "Steam: 88% 特别好评",
+        "vi": "Steam: 88% Rất tích cực",
+        "ru": "Steam: 88% Очень положительные"
+      },
+      "steamAppId": "3129790",
+      "iosAppId": "6844351050",
+      "androidPackage": "com.example.game",
+      "query": "Pocket Legend: Inventory",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.example.game",
+      "iosStoreUrl": "https://apps.apple.com/us/app/pocket-legend-inventory/id6844351050",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.example.game",
+      "appStoreUrl": "https://apps.apple.com/us/app/pocket-legend-inventory/id6844351050",
+      "linkStatus": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "isHero": false
+    },
     {
       "title": "The Singular Ones",
       "genre": {
@@ -2500,65 +2500,65 @@
       "isHero": false
     },
     {
-  "title": "Ashbell: The Endless Roll",
-  "genre": {
-    "en": "Roguelike",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "tag": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "genreTag": "Roguelike",
-  "date": {
-    "en": "2026-12-14 (iOS · Android)",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "cover": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8f/ca/ce/8fcace7d-2be4-fa15-d045-24e09816ef84/Placeholder.mill/1200x630wa.jpg",
-  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-  "rating": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "steamAppId": "",
-  "iosAppId": "6833347650",
-  "androidPackage": "com.studioashbell.endlessroll",
-  "query": "Ashbell: The Endless Roll",
-  "storeUrl": "https://play.google.com/store/apps/details?id=com.studioashbell.endlessroll",
-  "iosStoreUrl": "https://apps.apple.com/us/app/ashbell-the-endless-roll/id6833347650?uo=4",
-  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.studioashbell.endlessroll",
-  "appStoreUrl": "https://apps.apple.com/us/app/ashbell-the-endless-roll/id6833347650?uo=4",
-  "linkStatus": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "isHero": false
-},
+      "title": "Ashbell: The Endless Roll",
+      "genre": {
+        "en": "Roguelike",
+        "es": "Roguelike",
+        "fr": "Roguelike",
+        "ja": "Roguelike",
+        "zh": "Roguelike",
+        "vi": "Roguelike",
+        "ru": "Roguelike"
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "genreTag": "Roguelike",
+      "date": {
+        "en": "2026-12-14 (iOS · Android)",
+        "es": "2026-12-14 (iOS · Android)",
+        "fr": "2026-12-14 (iOS · Android)",
+        "ja": "2026-12-14 (iOS · Android)",
+        "zh": "2026-12-14 (iOS · Android)",
+        "vi": "2026-12-14 (iOS · Android)",
+        "ru": "2026-12-14 (iOS · Android)"
+      },
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/8f/ca/ce/8fcace7d-2be4-fa15-d045-24e09816ef84/Placeholder.mill/1200x630wa.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "steamAppId": "",
+      "iosAppId": "6833347650",
+      "androidPackage": "com.studioashbell.endlessroll",
+      "query": "Ashbell: The Endless Roll",
+      "storeUrl": "https://play.google.com/store/apps/details?id=com.studioashbell.endlessroll",
+      "iosStoreUrl": "https://apps.apple.com/us/app/ashbell-the-endless-roll/id6833347650?uo=4",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.studioashbell.endlessroll",
+      "appStoreUrl": "https://apps.apple.com/us/app/ashbell-the-endless-roll/id6833347650?uo=4",
+      "linkStatus": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "isHero": false
+    },
     {
       "title": "Suikoden STAR LEAP",
       "genre": {
