@@ -2560,245 +2560,245 @@
       "isHero": false
     },
     {
-      "title": "Suikoden STAR LEAP",
-      "genre": {
-        "en": "RPG",
-        "es": "RPG",
-        "fr": "RPG",
-        "ja": "RPG",
-        "zh": "RPG",
-        "vi": "RPG",
-        "ru": "RPG"
-      },
-      "tag": {
-        "en": "COMING SOON",
-        "es": "PRÓXIMAMENTE",
-        "fr": "BIENTÔT DISPONIBLE",
-        "ja": "近日配信予定",
-        "zh": "即将推出",
-        "vi": "Sắp ra mắt",
-        "ru": "СКОРО"
-      },
-      "genreTag": "RPG",
-      "date": {
-        "en": "31-3-2027 (iOS · Android)",
-        "es": "31-3-2027 (iOS · Android)",
-        "fr": "31-3-2027 (iOS · Android)",
-        "ja": "31-3-2027 (iOS · Android)",
-        "zh": "31-3-2027 (iOS · Android)",
-        "vi": "31-3-2027 (iOS · Android)",
-        "ru": "31-3-2027 (iOS · Android)"
-      },
-      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3668850/header.jpg",
-      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-      "rating": {
-        "en": "",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
-      },
-      "steamAppId": "3668850",
-      "iosAppId": "6746180100",
-      "androidPackage": "jp.konami.suikoden.starleap",
-      "query": "Suikoden STAR LEAP",
-      "storeUrl": "https://play.google.com/store/apps/details?id=jp.konami.suikoden.starleap",
-      "iosStoreUrl": "https://apps.apple.com/us/app/suikoden-star-leap-fantasy-rpg/id6746180100?uo=4",
-      "googlePlayUrl": "https://play.google.com/store/apps/details?id=jp.konami.suikoden.starleap",
-      "appStoreUrl": "https://apps.apple.com/us/app/suikoden-star-leap-fantasy-rpg/id6746180100?uo=4",
-      "linkStatus": {
-        "en": "Available",
-        "es": "Disponible",
-        "fr": "Disponible",
-        "ja": "配信中",
-        "zh": "可获取",
-        "vi": "Có sẵn",
-        "ru": "Доступно"
-      },
-      "isHero": false
-    },
+  "title": "Suikoden STAR LEAP",
+  "genre": {
+    "en": "RPG",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "tag": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "genreTag": "RPG",
+  "date": {
+    "en": "2027-03-31 (iOS · Android)",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "cover": "https://www.konami.com/games/suikoden/star_leap/s/images/mainv_pc.jpg",
+  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+  "rating": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "steamAppId": "3668850",
+  "iosAppId": "6746180100",
+  "androidPackage": "jp.konami.suikoden.starleap",
+  "query": "Suikoden STAR LEAP",
+  "storeUrl": "https://play.google.com/store/apps/details?id=jp.konami.suikoden.starleap",
+  "iosStoreUrl": "https://apps.apple.com/us/app/suikoden-star-leap-fantasy-rpg/id6746180100",
+  "googlePlayUrl": "https://play.google.com/store/apps/details?id=jp.konami.suikoden.starleap",
+  "appStoreUrl": "https://apps.apple.com/us/app/suikoden-star-leap-fantasy-rpg/id6746180100",
+  "linkStatus": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "isHero": false
+},
     {
-      "title": "Demon Slayer Mobile: Kengeki",
-      "genre": {
-        "en": "Action · RPG",
-        "es": "Action · RPG",
-        "fr": "Action · RPG",
-        "ja": "Action · RPG",
-        "zh": "Action · RPG",
-        "vi": "Action · RPG",
-        "ru": "Action · RPG"
-      },
-      "tag": {
-        "en": "COMING SOON",
-        "es": "PRÓXIMAMENTE",
-        "fr": "BIENTÔT DISPONIBLE",
-        "ja": "近日配信予定",
-        "zh": "即将推出",
-        "vi": "Sắp ra mắt",
-        "ru": "СКОРО"
-      },
-      "genreTag": "Action · RPG",
-      "date": {
-        "en": "2027-03-21 (iOS · Android)",
-        "es": "2027-03-21 (iOS · Android)",
-        "fr": "2027-03-21 (iOS · Android)",
-        "ja": "2027-03-21 (iOS · Android)",
-        "zh": "2027-03-21 (iOS · Android)",
-        "vi": "2027-03-21 (iOS · Android)",
-        "ru": "2027-03-21 (iOS · Android)"
-      },
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2c/67/99/2c679938-df8c-6da8-1ee7-f0d533cc151e/Placeholder.mill/1200x630wa.jpg",
-      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-      "rating": {
-        "en": "",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
-      },
-      "steamAppId": "",
-      "iosAppId": "6802253691",
-      "androidPackage": "com.aniplex.kimetsu.ww",
-      "query": "Demon Slayer Mobile: Kengeki",
-      "storeUrl": "https://play.google.com/store/apps/details?id=com.aniplex.kimetsu.ww",
-      "iosStoreUrl": "https://apps.apple.com/us/app/demon-slayer-mobile-kengeki/id6802253691?uo=4",
-      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.aniplex.kimetsu.ww",
-      "appStoreUrl": "https://apps.apple.com/us/app/demon-slayer-mobile-kengeki/id6802253691?uo=4",
-      "linkStatus": {
-        "en": "Available",
-        "es": "Disponible",
-        "fr": "Disponible",
-        "ja": "利用可能",
-        "zh": "可用",
-        "vi": "Khả dụng",
-        "ru": "Доступно"
-      },
-      "isHero": false
-    },
-    {
-      "title": "MyriaSands",
-      "genre": {
-        "en": "RPG · strategy · roguelike · Deck builder",
-        "es": "RPG · Strategy · Roguelike",
-        "fr": "RPG · Strategy · Roguelike",
-        "ja": "RPG · Strategy · Roguelike",
-        "zh": "RPG · Strategy · Roguelike",
-        "vi": "RPG · Strategy · Roguelike",
-        "ru": "RPG · Strategy · Roguelike"
-      },
-      "tag": {
-        "en": "COMING SOON",
-        "es": "PRÓXIMAMENTE",
-        "fr": "BIENTÔT DISPONIBLE",
-        "ja": "近日配信予定",
-        "zh": "即将推出",
-        "vi": "Sắp ra mắt",
-        "ru": "СКОРО"
-      },
-      "genreTag": "RPG · strategy · roguelike · Deck builder",
-      "date": {
-        "en": "2027 (iOS · Android)",
-        "es": "2027 (iOS · Android)",
-        "fr": "2027 (iOS · Android)",
-        "ja": "2027年 (iOS · Android)",
-        "zh": "2027 (iOS · Android)",
-        "vi": "2027 (iOS · Android)",
-        "ru": "2027 (iOS · Android)"
-      },
-      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5736470/6d8cb1c54aec2901f5399e47fbea6e323ee084d5/header.jpg",
-      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-      "rating": {
-        "en": "",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
-      },
-      "steamAppId": "5736470",
-      "iosAppId": "",
-      "androidPackage": "",
-      "query": "MyriaSands",
-      "storeUrl": "",
-      "iosStoreUrl": "",
-      "googlePlayUrl": "",
-      "appStoreUrl": "",
-      "linkStatus": {
-        "en": "No store link yet",
-        "es": "Enlace de tienda aún no disponible",
-        "fr": "Lien de la boutique non disponible",
-        "ja": "ストアリンクはまだありません",
-        "zh": "暂无商店链接",
-        "vi": "Chưa có liên kết cửa hàng",
-        "ru": "Ссылка на магазин пока отсутствует"
-      },
-      "isHero": false
-    },
-    {
-      "title": "ReStory: Chill Electronics Repairs",
-      "genre": {
-        "en": "Simulation",
-        "es": "Simulation",
-        "fr": "Simulation",
-        "ja": "Simulation",
-        "zh": "Simulation",
-        "vi": "Simulation",
-        "ru": "Simulation"
-      },
-      "tag": {
-        "en": "RELEASED",
-        "es": "LANZADO",
-        "fr": "DISPONIBLE",
-        "ja": "配信中",
-        "zh": "已上线",
-        "vi": "Đã ra mắt",
-        "ru": "ВЫШЕЛ"
-      },
-      "genreTag": "Simulation",
-      "date": {
-        "en": "2026-12-21 (iOS · Android)",
-        "es": "2026-12-21 (iOS · Android)",
-        "fr": "2026-12-21 (iOS · Android)",
-        "ja": "2026-12-21 (iOS · Android)",
-        "zh": "2026-12-21 (iOS · Android)",
-        "vi": "2026-12-21 (iOS · Android)",
-        "ru": "2026-12-21 (iOS · Android)"
-      },
-      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3812600/e99dc0e496e4e39fc6f80053ddfd4d5e38fc0125/header.jpg",
-      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-      "rating": {
-        "en": "Steam: 99% Overwhelmingly Positive",
-        "es": "Steam: 99% Abrumadoramente positivas",
-        "fr": "Steam : 99 % extrêmement positives",
-        "ja": "Steam: 99% 圧倒的な好評",
-        "zh": "Steam: 99% 好评如潮",
-        "vi": "Steam: 99% Cực kỳ tích cực",
-        "ru": "Steam: 99% Крайне положительные"
-      },
-      "steamAppId": "3812600",
-      "iosAppId": "6831212598",
-      "androidPackage": "com.tinybuild.restory",
-      "query": "ReStory: Chill Electronics Repairs",
-      "storeUrl": "https://play.google.com/store/apps/details?id=com.tinybuild.restory",
-      "iosStoreUrl": "https://apps.apple.com/us/app/restory-chill-repair-shop/id6831212598?uo=4",
-      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.tinybuild.restory",
-      "appStoreUrl": "https://apps.apple.com/us/app/restory-chill-repair-shop/id6831212598?uo=4",
-      "linkStatus": {
-        "en": "Available",
-        "es": "Disponible",
-        "fr": "Disponible",
-        "ja": "利用可能",
-        "zh": "可用",
-        "vi": "Khả dụng",
-        "ru": "Доступно"
-      },
-      "isHero": true
-    },
+  "title": "Demon Slayer Mobile: Kengeki",
+  "genre": {
+    "en": "Action · RPG",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "tag": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "genreTag": "Action · RPG",
+  "date": {
+    "en": "2027-03-21 (iOS · Android)",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/2c/67/99/2c679938-df8c-6da8-1ee7-f0d533cc151e/Placeholder.mill/1200x630wa.jpg",
+  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+  "rating": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "steamAppId": "",
+  "iosAppId": "6802253691",
+  "androidPackage": "com.aniplex.kimetsu.ww",
+  "query": "Demon Slayer Mobile: Kengeki",
+  "storeUrl": "https://play.google.com/store/apps/details?id=com.aniplex.kimetsu.ww",
+  "iosStoreUrl": "https://apps.apple.com/us/app/demon-slayer-mobile-kengeki/id6802253691?uo=4",
+  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.aniplex.kimetsu.ww",
+  "appStoreUrl": "https://apps.apple.com/us/app/demon-slayer-mobile-kengeki/id6802253691?uo=4",
+  "linkStatus": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "isHero": false
+},   
+   {
+  "title": "MyriaSands",
+  "genre": {
+    "en": "RPG · Roguelike · Deck Builder · Strategy",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "tag": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "genreTag": "RPG · Roguelike · Deck Builder · Strategy",
+  "date": {
+    "en": "2027-02-15 (iOS · Android)",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/5736470/6d8cb1c54aec2901f5399e47fbea6e323ee084d5/header.jpg",
+  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+  "rating": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "steamAppId": "5736470",
+  "iosAppId": "",
+  "androidPackage": "",
+  "query": "MyriaSands",
+  "storeUrl": "",
+  "iosStoreUrl": "",
+  "googlePlayUrl": "",
+  "appStoreUrl": "",
+  "linkStatus": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "isHero": false
+}, 
+{
+  "title": "ReStory: Chill Electronics Repairs",
+  "genre": {
+    "en": "Simulation",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "tag": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "genreTag": "Simulation",
+  "date": {
+    "en": "2026-12-21 (iOS · Android)",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3812600/e99dc0e496e4e39fc6f80053ddfd4d5e38fc0125/header.jpg",
+  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+  "rating": {
+    "en": "Steam: 99% Overwhelmingly Positive",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "steamAppId": "3812600",
+  "iosAppId": "6831212598",
+  "androidPackage": "com.tinybuild.restory",
+  "query": "ReStory: Chill Electronics Repairs",
+  "storeUrl": "https://play.google.com/store/apps/details?id=com.tinybuild.restory",
+  "iosStoreUrl": "https://apps.apple.com/us/app/restory-chill-repair-shop/id6831212598?uo=4",
+  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.tinybuild.restory",
+  "appStoreUrl": "https://apps.apple.com/us/app/restory-chill-repair-shop/id6831212598?uo=4",
+  "linkStatus": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "isHero": true
+},
     {
       "title": "Caves of Qud",
       "isHero": false,
