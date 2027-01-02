@@ -2139,186 +2139,186 @@
       },
       "isHero": false
     },
+   {
+  "title": "Lost Order",
+  "genre": {
+    "en": "RPG · Strategy",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "tag": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "genreTag": "RPG · Strategy",
+  "date": {
+    "en": "2027 (iOS · Android)",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "cover": "https://www.cygameseurope.com/v=1797930367/files/topics/192_ext_04_0.png",
+  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+  "rating": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "steamAppId": "2467240",
+  "iosAppId": "",
+  "androidPackage": "",
+  "query": "Lost Order",
+  "storeUrl": "",
+  "iosStoreUrl": "",
+  "googlePlayUrl": "",
+  "appStoreUrl": "",
+  "linkStatus": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "isHero": false
+},
     {
-      "title": "Lost Order",
-      "genre": {
-        "en": "Strategy RPG",
-        "es": "Strategy RPG",
-        "fr": "Strategy RPG",
-        "ja": "Strategy RPG",
-        "zh": "Strategy RPG",
-        "vi": "Strategy RPG",
-        "ru": "Strategy RPG"
-      },
-      "tag": {
-        "en": "COMING SOON",
-        "es": "PRÓXIMAMENTE",
-        "fr": "BIENTÔT DISPONIBLE",
-        "ja": "近日配信予定",
-        "zh": "即将推出",
-        "vi": "Sắp ra mắt",
-        "ru": "СКОРО"
-      },
-      "genreTag": "RPG",
-      "date": {
-        "en": "Unknown (iOS · Android)",
-        "es": "Desconocido (iOS · Android)",
-        "fr": "Inconnu (iOS · Android)",
-        "ja": "未定 (iOS · Android)",
-        "zh": "未知 (iOS · Android)",
-        "vi": "Chưa rõ (iOS · Android)",
-        "ru": "Неизвестно (iOS · Android)"
-      },
-      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2467240/header.jpg",
-      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-      "rating": {
-        "en": "",
-        "es": "",
-        "fr": "",
-        "ja": "",
-        "zh": "",
-        "vi": "",
-        "ru": ""
-      },
-      "steamAppId": "2467240",
-      "iosAppId": "",
-      "androidPackage": "",
-      "query": "Lost Order",
-      "storeUrl": "",
-      "iosStoreUrl": "",
-      "googlePlayUrl": "",
-      "appStoreUrl": "",
-      "linkStatus": {
-        "en": "No store link yet",
-        "es": "Aún sin enlace a la tienda",
-        "fr": "Aucun lien vers le store pour l'instant",
-        "ja": "ストアリンクなし",
-        "zh": "暂无商店链接",
-        "vi": "Chưa có liên kết cửa hàng",
-        "ru": "Ссылка на магазин пока отсутствует"
-      },
-      "isHero": false
-    },
+  "title": "Tiny Lands Deluxe Edition",
+  "genre": {
+    "en": "Puzzle",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "tag": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "genreTag": "Puzzle",
+  "date": {
+    "en": "2027-03-02 (iOS · Android)",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "cover": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f2/73/6e/f2736e94-29ab-b455-56ef-a0ed21830a27/Placeholder.mill/1200x630wa.jpg",
+  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+  "rating": {
+    "en": "Steam: 92% Very Positive",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "steamAppId": "1354910",
+  "iosAppId": "6830177754",
+  "androidPackage": "com.pid.tinylands",
+  "query": "Tiny Lands Deluxe Edition",
+  "storeUrl": "https://play.google.com/store/apps/details?id=com.pid.tinylands",
+  "iosStoreUrl": "https://apps.apple.com/us/app/tiny-lands-deluxe-edition/id6830177754",
+  "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.pid.tinylands",
+  "appStoreUrl": "https://apps.apple.com/us/app/tiny-lands-deluxe-edition/id6830177754",
+  "linkStatus": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "isHero": false
+},   
     {
-      "title": "Tiny Lands Deluxe Edition",
-      "genre": {
-        "en": "puzzle",
-        "es": "Puzzle",
-        "fr": "Puzzle",
-        "ja": "Puzzle",
-        "zh": "Puzzle",
-        "vi": "Puzzle",
-        "ru": "Puzzle"
-      },
-      "tag": {
-        "en": "COMING SOON",
-        "es": "PRÓXIMAMENTE",
-        "fr": "BIENTÔT DISPONIBLE",
-        "ja": "近日配信予定",
-        "zh": "即将推出",
-        "vi": "Sắp ra mắt",
-        "ru": "СКОРО"
-      },
-      "genreTag": "Puzzle",
-      "date": {
-        "en": "Unknown (iOS · Android)",
-        "es": "Desconocido (iOS · Android)",
-        "fr": "Inconnu (iOS · Android)",
-        "ja": "不明 (iOS · Android)",
-        "zh": "未知 (iOS · Android)",
-        "vi": "Không rõ (iOS · Android)",
-        "ru": "Неизвестно (iOS · Android)"
-      },
-      "cover": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource211/v4/f2/73/6e/f2736e94-29ab-b455-56ef-a0ed21830a27/Placeholder.mill/1200x630wa.jpg",
-      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-      "rating": {
-        "en": "Steam: 92% Very Positive",
-        "es": "92 % Muy positivo",
-        "fr": "92 % Très positif",
-        "ja": "92% 非常に好評",
-        "zh": "92% 好评如潮",
-        "vi": "92 % Rất tích cực",
-        "ru": "92 % Очень положительно"
-      },
-      "steamAppId": "",
-      "iosAppId": "6830177754",
-      "androidPackage": "com.pid.tinylands",
-      "query": "Tiny Lands Deluxe Edition",
-      "storeUrl": "https://play.google.com/store/apps/details?id=com.pid.tinylands",
-      "iosStoreUrl": "https://apps.apple.com/us/app/tiny-lands-deluxe-edition/id6830177754?uo=4",
-      "googlePlayUrl": "https://play.google.com/store/apps/details?id=com.pid.tinylands",
-      "appStoreUrl": "https://apps.apple.com/us/app/tiny-lands-deluxe-edition/id6830177754?uo=4",
-      "linkStatus": {
-        "en": "Available",
-        "es": "Disponible",
-        "fr": "Disponible",
-        "ja": "利用可能",
-        "zh": "可用",
-        "vi": "Khả dụng",
-        "ru": "Доступно"
-      },
-      "isHero": false
-    },
-    {
-      "title": "OKU",
-      "genre": {
-        "en": "adventure",
-        "es": "adventure",
-        "fr": "adventure",
-        "ja": "adventure",
-        "zh": "adventure",
-        "vi": "adventure",
-        "ru": "adventure"
-      },
-      "tag": {
-        "en": "COMING SOON",
-        "es": "PRÓXIMAMENTE",
-        "fr": "BIENTÔT DISPONIBLE",
-        "ja": "近日配信予定",
-        "zh": "即将推出",
-        "vi": "Sắp ra mắt",
-        "ru": "СКОРО"
-      },
-      "genreTag": "Adventure",
-      "date": {
-        "en": "2027 (Android)",
-        "es": "2027 (Android)",
-        "fr": "2027 (Android)",
-        "ja": "2027 (Android)",
-        "zh": "2027 (Android)",
-        "vi": "2027 (Android)",
-        "ru": "2027 (Android)"
-      },
-      "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3590650/header.jpg",
-      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-      "rating": {
-        "en": "Steam: No rating yet",
-        "es": "Steam: Sin calificación aún",
-        "fr": "Steam : Aucune évaluation pour l'instant",
-        "ja": "Steam: 評価なし",
-        "zh": "Steam：暂无评价",
-        "vi": "Steam: Chưa có đánh giá",
-        "ru": "Steam: Пока нет оценок"
-      },
-      "steamAppId": "3590650",
-      "iosAppId": "6805218244",
-      "androidPackage": "de.BRG.OKU",
-      "query": "OKU",
-      "storeUrl": "https://play.google.com/store/apps/details?id=de.BRG.OKU",
-      "iosStoreUrl": "",
-      "googlePlayUrl": "https://play.google.com/store/apps/details?id=de.BRG.OKU",
-      "appStoreUrl": "",
-      "linkStatus": {
-        "en": "Available",
-        "es": "Disponible",
-        "fr": "Disponible",
-        "ja": "配信中",
-        "zh": "可用",
-        "vi": "Có sẵn",
-        "ru": "Доступно"
-      },
-      "isHero": false
-    },
+  "title": "OKU",
+  "genre": {
+    "en": "Adventure",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "tag": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "genreTag": "Adventure",
+  "date": {
+    "en": "2027 (Android)",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3590650/cea92a63fc537b892f2856793af4e2ba50977e05/header.jpg",
+  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+  "rating": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "steamAppId": "3590650",
+  "iosAppId": "",
+  "androidPackage": "de.BRG.OKU",
+  "query": "OKU",
+  "storeUrl": "https://play.google.com/store/apps/details?id=de.BRG.OKU",
+  "iosStoreUrl": "",
+  "googlePlayUrl": "https://play.google.com/store/apps/details?id=de.BRG.OKU",
+  "appStoreUrl": "",
+  "linkStatus": {
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "zh": "",
+    "vi": "",
+    "ru": ""
+  },
+  "isHero": false
+},   
     {
       "title": "Pocket Legend: Inventory",
       "genre": {
