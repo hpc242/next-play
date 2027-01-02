@@ -1923,65 +1923,65 @@
       "isHero": false
     },
     {
-  "title": "Detective Cowlington and the Secrets of Blackwood",
-  "genre": {
-    "en": "Adventure · Puzzle",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "tag": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "genreTag": "Adventure · Puzzle",
-  "date": {
-    "en": "2026-12-18 (iOS · Android)",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "cover": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f8/04/dc/f804dcf7-87a6-a031-2a62-e1f4f1a8906f/Placeholder.mill/1200x630wa.jpg",
-  "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
-  "rating": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "steamAppId": "",
-  "iosAppId": "6841621175",
-  "androidPackage": "app.mercuriolabs.detectivecowlington",
-  "query": "Detective Cowlington and the Secrets of Blackwood",
-  "storeUrl": "https://play.google.com/store/apps/details?id=app.mercuriolabs.detectivecowlington",
-  "iosStoreUrl": "https://apps.apple.com/us/app/detective-cowlington/id6841621175?uo=4",
-  "googlePlayUrl": "https://play.google.com/store/apps/details?id=app.mercuriolabs.detectivecowlington",
-  "appStoreUrl": "https://apps.apple.com/us/app/detective-cowlington/id6841621175?uo=4",
-  "linkStatus": {
-    "en": "",
-    "es": "",
-    "fr": "",
-    "ja": "",
-    "zh": "",
-    "vi": "",
-    "ru": ""
-  },
-  "isHero": false
-},
+      "title": "Detective Cowlington and the Secrets of Blackwood",
+      "genre": {
+        "en": "Adventure · Puzzle",
+        "es": "Adventure · Puzzle",
+        "fr": "Adventure · Puzzle",
+        "ja": "Adventure · Puzzle",
+        "zh": "Adventure · Puzzle",
+        "vi": "Adventure · Puzzle",
+        "ru": "Adventure · Puzzle"
+      },
+      "tag": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "genreTag": "Adventure · Puzzle",
+      "date": {
+        "en": "2026-12-18 (iOS · Android)",
+        "es": "2026-12-18 (iOS · Android)",
+        "fr": "2026-12-18 (iOS · Android)",
+        "ja": "2026-12-18 (iOS · Android)",
+        "zh": "2026-12-18 (iOS · Android)",
+        "vi": "2026-12-18 (iOS · Android)",
+        "ru": "2026-12-18 (iOS · Android)"
+      },
+      "cover": "https://is1-ssl.mzstatic.com/image/thumb/PurpleSource221/v4/f8/04/dc/f804dcf7-87a6-a031-2a62-e1f4f1a8906f/Placeholder.mill/1200x630wa.jpg",
+      "fallbackCover": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=700&q=80",
+      "rating": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "steamAppId": "",
+      "iosAppId": "6841621175",
+      "androidPackage": "app.mercuriolabs.detectivecowlington",
+      "query": "Detective Cowlington and the Secrets of Blackwood",
+      "storeUrl": "https://play.google.com/store/apps/details?id=app.mercuriolabs.detectivecowlington",
+      "iosStoreUrl": "https://apps.apple.com/us/app/detective-cowlington/id6841621175?uo=4",
+      "googlePlayUrl": "https://play.google.com/store/apps/details?id=app.mercuriolabs.detectivecowlington",
+      "appStoreUrl": "https://apps.apple.com/us/app/detective-cowlington/id6841621175?uo=4",
+      "linkStatus": {
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "zh": "",
+        "vi": "",
+        "ru": ""
+      },
+      "isHero": false
+    },
     {
       "title": "Silver Palace",
       "genre": {
